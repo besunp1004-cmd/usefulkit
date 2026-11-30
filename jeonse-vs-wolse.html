@@ -900,8 +900,8 @@ function jwManExact(n){
     setPct(el.simYield, Math.min(oc, 8) / 8 * 100);
     setPct(el.simShare, share);
 
-    el.simRateOut.textContent = fmt1(rate) + '%';
-    el.simYieldOut.textContent = fmt1(oc) + '%';
+    el.simRateOut.textContent = fmt2(rate) + '%';
+    el.simYieldOut.textContent = fmt2(oc) + '%';
     el.simShareOut.textContent = fmt1(share) + '%';
 
     el.simState.textContent = on ? '시뮬레이션 적용 중' : '입력값 기준';
@@ -909,7 +909,7 @@ function jwManExact(n){
     el.simReset.disabled = !on;
 
     if (base.jRateBlank){
-      el.simRateSub.innerHTML = '대출금리를 비워 두어 <b>연 ' + fmt1(SIM_DEFAULT_RATE) + '%</b>로 계산합니다. 0을 넣으면 0%입니다.';
+      el.simRateSub.innerHTML = '대출금리를 비워 두어 <b>연 ' + fmt2(SIM_DEFAULT_RATE) + '%</b>로 계산합니다. 0을 넣으면 0%입니다.';
     } else {
       var dr = rate - base.jRate;
       var rSub = '입력값 ' + fmt2(base.jRate) + '%' +
@@ -927,8 +927,8 @@ function jwManExact(n){
     }
 
     var ySub = '세후 <b>' + netOf(oc).toFixed(2) + '%</b> · 이자소득세 15.4% 차감';
-    if (base.jYieldBlank) ySub += ' · 예금 금리를 비워 두어 ' + fmt1(SIM_DEFAULT_OC) + '%로 계산';
-    else ySub += ' · ' + (sim.oc === null ? '입력값 ' + fmt2(base.jYield) + '%' : '적용 ' + fmt1(oc) + '%');
+    if (base.jYieldBlank) ySub += ' · 예금 금리를 비워 두어 ' + fmt2(SIM_DEFAULT_OC) + '%로 계산';
+    else ySub += ' · ' + (sim.oc === null ? '입력값 ' + fmt2(base.jYield) + '%' : '적용 ' + fmt2(oc) + '%');
     if (sim.oc === null && base.jYield > 8) ySub += ' · 슬라이더 상한(8%)을 넘는 입력이라 계산에만 반영됩니다';
     el.simYieldSub.innerHTML = ySub;
 
@@ -985,7 +985,7 @@ function jwManExact(n){
     if (el.wRateTip){
       if (base.wLoan > 0 && base.wRateBlank){
         el.wRateTip.hidden = false;
-        el.wRateTip.textContent = '월세 보증금 대출금리가 비어 있어 기본 연 ' + fmt1(SIM_DEFAULT_RATE) +
+        el.wRateTip.textContent = '월세 보증금 대출금리가 비어 있어 기본 연 ' + fmt2(SIM_DEFAULT_RATE) +
           '%로 계산합니다. 무이자라면 0을 입력하세요.';
       } else {
         el.wRateTip.hidden = true;
