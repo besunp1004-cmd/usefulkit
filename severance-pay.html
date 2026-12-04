@@ -84,7 +84,7 @@
       "name": "퇴직소득세가 생각보다 적게 나오는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "근속연수만큼 나눠 계산하는 연분연승 방식이기 때문입니다. 근속연수공제와 환산급여공제를 두 번 빼고, 남은 금액에 세율을 적용한 뒤 다시 12로 나누고 근속연수를 곱합니다. 장기 근속자의 실효세율은 1~3% 수준입니다."
+        "text": "근속연수만큼 나눠 계산하는 연분연승 방식이기 때문입니다. 근속연수공제와 환산급여공제를 두 번 빼고, 남은 금액에 세율을 적용한 뒤 다시 12로 나누고 근속연수를 곱합니다. 근속 20~30년·퇴직금 1억~2억원이면 실효세율이 대체로 4% 이하입니다(근속 10년·3억원이면 약 14%)."
       }
     },
     {
@@ -209,7 +209,7 @@
       <p>이렇게 나눴다 곱하는 방식을 <b>연분연승</b>이라고 합니다. 한꺼번에 받은 돈에 높은 세율이 몰리지 않도록 만든 장치라서, 근속 10년·퇴직금 5,000만원의 세금은 약 74만 8,000원(실효 1.5%)입니다.</p>
 
       <h2>3단계 — 근속연수는 어떻게 세나</h2>
-      <p>근속연수는 <b>총근속월수 ÷ 12</b>로 계산하고, 1개월 미만의 일수는 1개월로, 1년 미만의 월수는 1년으로 봅니다. 예를 들어 2018년 3월 2일 입사해 2026년 11월 20일 퇴사하면 8년 9개월(8.75년)입니다. 이 값이 근속연수공제와 환산급여 양쪽에 쓰이므로, 입사일을 정확히 넣는 것이 중요합니다.</p>
+      <p>세금 계산용 <b>근속연수</b>는 재직 기간에서 1개월 미만의 일수는 1개월로, <b>1년 미만의 기간은 1년으로 올려</b> 셉니다(소득세법 제48조 제1항). 예를 들어 2018년 3월 2일 입사해 2026년 11월 20일 퇴사하면 재직 기간은 8년 9개월이지만 근속연수는 <b>9년</b>입니다. 이 값이 근속연수공제와 환산급여 양쪽에 쓰이므로, 입사일을 정확히 넣는 것이 중요합니다. 퇴직금 자체는 근속연수가 아니라 실제 재직일수(÷365)로 계산합니다.</p>
     </section>
 
     <!-- ================= 계산기 ================= -->
@@ -318,7 +318,7 @@
       <details class="calc-card calc-basis">
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
-          <p><b>퇴직금</b> — 근로자퇴직급여 보장법 제8조: 1일 평균임금 × 30일 × (재직일수 ÷ 365). 평균임금은 근로기준법 시행령 제2조에 따라 퇴직 전 3개월 임금총액을 그 기간 총일수로 나눕니다.</p>
+          <p><b>퇴직금</b> — 근로자퇴직급여 보장법 제8조: 1일 평균임금 × 30일 × (재직일수 ÷ 365). 평균임금은 근로기준법 제2조 제1항 제6호에 따라 퇴직 전 3개월 임금총액을 그 기간 총일수로 나눕니다(제외 기간·임금은 같은 법 시행령 제2조).</p>
           <p><b>퇴직소득세</b> — 소득세법 제48조(근속연수공제·환산급여공제), 제55조(기본세율). 환산급여 = (퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12, 산출세액 = (환산급여 − 환산급여공제) × 기본세율 ÷ 12 × 근속연수. 지방소득세 10%를 더합니다.</p>
           <p><b>포함하지 않은 것</b> — 비과세 퇴직소득(장해보상금 등), 중간정산 이력, 임원 퇴직금 한도 초과분, 퇴직연금 DC형 적립금 운용수익, 2015년 이전 근속분의 경과규정(2016년 이후 퇴직자 기준으로 계산)은 반영하지 않았습니다.</p>
           <p><b>주의</b> — 퇴직소득세는 회사가 원천징수하고, 다음 연도 5월에 확정신고로 정산됩니다. 실제 금액은 회사 급여 담당자나 홈택스에서 확인하세요.</p>
@@ -333,21 +333,22 @@
       <p>퇴직금을 <b>IRP(개인형 퇴직연금)</b>에 넣으면 그때는 퇴직소득세를 내지 않습니다(과세이연, 소득세법 제146조 제2항). 이후 55세 이후 연금으로 나눠 받으면 <b>연금 실제 수령연차</b>에 따라 퇴직소득세의 <b>70%(10년 이하)·60%(10년 초과~20년 이하)·50%(20년 초과)</b>만 냅니다. 20년 초과 50% 구간은 <b>2026년 1월 1일 이후 지급분</b>부터 적용됩니다(소득세법 제129조 제1항 제5호의3). 나머지는 감면입니다.</p>
       <div class="table-wrap">
         <table>
-          <caption>위 계산기 사례(퇴직금 3,785만원, 8.75년) 기준</caption>
+          <caption>위 계산기 사례(퇴직금 3,785만원, 재직 8년 9개월 → 근속연수 9년) 기준</caption>
           <thead>
             <tr><th>수령 방법</th><th>내는 세금</th><th>세후 수령액</th><th>절약</th></tr>
           </thead>
           <tbody>
-            <tr><td>즉시 일시금 수령</td><td class="num">51만 5,405원</td><td class="num">3,734만 879원</td><td class="num">—</td></tr>
-            <tr><td>IRP 이체 후 10년 이하 연금수령</td><td class="num">36만 783원 (70%)</td><td class="num">3,749만 5,501원</td><td class="num">15만 4,622원</td></tr>
-            <tr><td>IRP 이체 후 10년 초과~20년 이하 수령</td><td class="num">30만 9,243원 (60%)</td><td class="num">3,754만 7,041원</td><td class="num">20만 6,162원</td></tr>
-            <tr><td>IRP 이체 후 20년 초과 수령</td><td class="num">25만 7,702원 (50%)</td><td class="num">3,759만 8,582원</td><td class="num">25만 7,703원</td></tr>
+            <tr><td>즉시 일시금 수령</td><td class="num">49만 7,805원</td><td class="num">3,735만 8,479원</td><td class="num">—</td></tr>
+            <tr><td>IRP 이체 후 연금 1~10년차에 수령</td><td class="num">34만 8,463원 (70%)</td><td class="num">3,750만 7,821원</td><td class="num">14만 9,342원</td></tr>
+            <tr><td>IRP 이체 후 연금 11~20년차에 수령</td><td class="num">29만 8,683원 (60%)</td><td class="num">3,755만 7,601원</td><td class="num">19만 9,122원</td></tr>
+            <tr><td>IRP 이체 후 연금 21년차 이후 수령</td><td class="num">24만 8,902원 (50%)</td><td class="num">3,760만 7,382원</td><td class="num">24만 8,903원</td></tr>
           </tbody>
         </table>
       </div>
+      <p style="font-size:13.5px;color:#6B7684;">※ 퇴직금 전액을 같은 연차에 연금으로 받는다고 단순 가정한 비교입니다. 세율은 해마다 인출하는 금액에 그 해의 <b>실제 연금수령 연차</b>로 적용되므로, 계좌에 오래 두었다가 처음 받는 해는 1년차입니다.</p>
       <div class="callout warn">
         <span class="callout-title">중간에 깨면 감면이 사라집니다</span>
-        IRP를 연금이 아닌 <b>일시금으로 해지</b>하면 과세이연된 퇴직소득세를 그대로 내고, 운용수익에는 기타소득세 16.5%가 붙습니다. 연금수령 요건(55세 이후 연금 개시 신청, 해마다 연금수령한도 안에서 인출)을 확인하고 넣으세요. 연금수령한도는 금액이 아니라 <b>평가액 ÷ (11 − 연금수령연차) × 120%</b>로 정해집니다. 운용수익·세액공제분은 다른 사적연금과 합쳐 <b>연 1,500만원</b>을 넘으면 종합과세를 고를 수 있고, 퇴직금 원금은 이 판정에서 빠집니다.
+        IRP를 연금이 아닌 <b>일시금으로 해지</b>하면 과세이연된 퇴직소득세를 그대로 내고, 운용수익에는 기타소득세 16.5%가 붙습니다. 연금수령 요건(55세 이후 연금 개시 신청, 해마다 연금수령한도 안에서 인출)을 확인하고 넣으세요. 연금수령한도는 금액이 아니라 <b>평가액 ÷ (11 − 연금수령연차) × 120%</b>로 정해지고, 연금수령연차 11년차부터는 한도가 없습니다. 운용수익·세액공제분은 다른 사적연금과 합쳐 <b>연 1,500만원</b>을 넘으면 종합과세와 15% 분리과세(지방소득세 포함 16.5%) 중 고를 수 있고, 퇴직금 원금은 이 판정에서 빠집니다.
       </div>
       <p>퇴직금이 크지 않다면 IRP의 세금 감면액은 수십만원 수준입니다. 반대로 <b>퇴직금이 1억원을 넘으면</b> 감면액이 수백만원으로 커지므로 IRP 이체를 진지하게 검토할 만합니다.</p>
     </section>
@@ -386,7 +387,7 @@
         <details>
           <summary><span class="q">Q</span>퇴직소득세가 생각보다 적게 나오는 이유는 무엇인가요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>근속연수만큼 나눠 계산하는 연분연승 방식이기 때문입니다. 근속연수공제와 환산급여공제를 두 번 빼고, 남은 금액에 세율을 적용한 뒤 다시 12로 나누고 근속연수를 곱합니다. 장기 근속자의 실효세율은 1~3% 수준입니다.</p>
+            <p>근속연수만큼 나눠 계산하는 연분연승 방식이기 때문입니다. 근속연수공제와 환산급여공제를 두 번 빼고, 남은 금액에 세율을 적용한 뒤 다시 12로 나누고 근속연수를 곱합니다. 근속 20~30년·퇴직금 1억~2억원이면 실효세율이 대체로 4% 이하입니다(근속 10년·3억원이면 약 14%).</p>
           </div>
         </details>
         <details>
@@ -412,7 +413,7 @@
       <h2>참고한 기준</h2>
       <ul>
         <li>근로자퇴직급여 보장법 제8조 — 퇴직금제도(계속근로 1년에 30일분 이상) · 제9조 — 14일 이내 지급, IRP 이전</li>
-        <li>근로기준법 시행령 제2조 — 평균임금 산정(3개월 임금총액, 상여금·연차수당 포함)</li>
+        <li>근로기준법 제2조 제1항 제6호 — 평균임금(3개월 임금총액 ÷ 총일수, 상여금·연차수당 포함) · 시행령 제2조 — 산정에서 빼는 기간·임금</li>
         <li>소득세법 제48조·제55조 — 근속연수공제, 환산급여공제, 기본세율</li>
         <li>소득세법 제146조 제2항 — 연금계좌로 이체된 퇴직소득의 과세이연(원천징수 제외)</li>
         <li>소득세법 제129조 제1항 제5호의3·시행령 제187조의3 — 연금수령 시 원천징수세율(70%·60%·50%)</li>
@@ -533,13 +534,18 @@ function svAddMonths(t, n){
   var endOfTarget = new Date(Date.UTC(y, m + n + 1, 0));
   return Date.UTC(y, m + n, Math.min(day, endOfTarget.getUTCDate()));
 }
-function svServiceYears(startMs, endMs){
+function svServiceMonths(startMs, endMs){
   if (!startMs || !endMs || endMs < startMs) return 0;
   var months = 0;
   while (svAddMonths(startMs, months + 1) <= endMs) months++;
   if (endMs > svAddMonths(startMs, months)) months++;
-  var years = months / 12;
-  return years < 1 ? 1 : years;
+  return months;
+}
+/* 근속연수: 1년 미만의 기간은 1년으로 본다(소득세법 제48조 제1항). 8년 9개월 → 9년 */
+function svServiceYears(startMs, endMs){
+  var months = svServiceMonths(startMs, endMs);
+  if (!months) return 0;
+  return Math.max(1, Math.ceil(months / 12));
 }
 function svServiceDeduction(years){
   var y = Math.max(0, years || 0);
@@ -572,9 +578,10 @@ function svEvaluate(cfg){
   var pay3m = won(cfg.pay3m), bonus = won(cfg.bonus), annual = won(cfg.annual);
   var periodInput = Math.round(cfg.periodDays || 0);
 
+  var reversed = !!(startMs && endMs && endMs < startMs);
   var serviceDays = 0;
   if (startMs && endMs && endMs >= startMs) serviceDays = Math.round((endMs - startMs) / SV_DAY) + 1;
-  else serviceDays = won(cfg.serviceDays);
+  else if (!reversed) serviceDays = won(cfg.serviceDays);
 
   var autoPeriod = endMs ? Math.round((endMs - svAddMonths(endMs, -3)) / SV_DAY) : 0;
   var days = periodInput > 0 ? periodInput : (autoPeriod > 0 ? autoPeriod : 90);
@@ -584,7 +591,10 @@ function svEvaluate(cfg){
   var totalSeverance = Math.round(dailyWage * 30 * (serviceDays / 365));
 
   var years = svServiceYears(startMs, endMs);
-  if (!years && serviceDays > 0) years = Math.max(1, serviceDays / 365);
+  var months = svServiceMonths(startMs, endMs);
+  if (!years && serviceDays > 0) years = Math.max(1, Math.ceil(serviceDays / 365));
+  // 법정 퇴직금 1년 판정: 날짜가 있으면 달력상 1년(윤년 포함), 없으면 365일
+  var eligible = (startMs && endMs && endMs >= startMs) ? (svAddMonths(startMs, 12) <= endMs + SV_DAY) : serviceDays >= 365;
 
   var serviceDeduction = Math.min(totalSeverance, Math.round(svServiceDeduction(years)));
   var converted = years > 0 ? Math.round((totalSeverance - serviceDeduction) / years * 12) : 0;
@@ -597,7 +607,7 @@ function svEvaluate(cfg){
 
   return {
     startDate: cfg.startDate || '', endDate: cfg.endDate || '',
-    serviceDays: serviceDays, serviceYears: years, periodDays: days, autoPeriod: autoPeriod,
+    serviceDays: serviceDays, serviceMonths: months, serviceYears: years, periodDays: days, autoPeriod: autoPeriod,
     pay3m: pay3m, bonus: bonus, annual: annual, wage3m: Math.round(wage3m),
     dailyWage: dailyWage, totalSeverance: totalSeverance,
     serviceDeduction: serviceDeduction, converted: converted,
@@ -605,8 +615,8 @@ function svEvaluate(cfg){
     convertedTax: convertedTax, incomeTax: incomeTax, localTax: localTax, taxTotal: taxTotal,
     netSeverance: totalSeverance - taxTotal,
     effectiveRate: totalSeverance > 0 ? taxTotal / totalSeverance * 100 : 0,
-    eligible: serviceDays >= 365,
-    empty: !(totalSeverance > 0)
+    eligible: eligible, reversed: reversed,
+    empty: reversed || !(totalSeverance > 0)
   };
 }
 function svPensionTax(incomeTax, localTax, keepRate){
@@ -624,6 +634,13 @@ function svComma(n){
     out += s.charAt(i);
   }
   return (neg ? '-' : '') + out;
+}
+function svPeriodText(r){
+  if (r.serviceMonths > 0){
+    var y = Math.floor(r.serviceMonths / 12), m = r.serviceMonths % 12;
+    return '재직 ' + (y ? y + '년' : '') + (y && m ? ' ' : '') + (m ? m + '개월' : '') + ' → 근속연수 ' + r.serviceYears + '년';
+  }
+  return '근속연수 ' + r.serviceYears + '년';
 }
 function svWon(n){ return svComma(Math.round(n || 0)) + '원'; }
 function svMan(n){
@@ -692,7 +709,7 @@ function svMan(n){
     }
     el.verdict.innerHTML = '<span class="v-tag">' + (r.eligible ? '계산 완료' : '1년 미만 재직') + '</span>'
       + '<span class="v-title">세전 ' + svMan(r.totalSeverance) + ' · 세후 ' + svMan(r.netSeverance) + '</span>'
-      + '<span class="v-desc">근속 ' + r.serviceYears.toFixed(2) + '년(' + r.serviceDays + '일), 1일 평균임금 ' + svWon(r.dailyWage) +
+      + '<span class="v-desc">' + svPeriodText(r) + ' (재직 ' + r.serviceDays + '일), 1일 평균임금 ' + svWon(r.dailyWage) +
       ' 기준입니다. 퇴직소득세와 지방소득세 ' + svWon(r.taxTotal) + '을 뺀 금액이며 실효세율은 ' + r.effectiveRate.toFixed(2) + '%입니다.' +
       (r.eligible ? '' : ' 계속근로 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다. 회사 규정을 확인하세요.') + '</span>';
 
@@ -700,7 +717,7 @@ function svMan(n){
     el.resTotal.innerHTML = '<div class="r-head">세전 퇴직금</div><dl>'
       + '<div><dt>퇴직금</dt><dd class="big">' + svWon(r.totalSeverance) + '</dd></div>'
       + '<div><dt>1일 평균임금</dt><dd>' + svWon(r.dailyWage) + '</dd></div>'
-      + '<div><dt>근속연수</dt><dd>' + r.serviceYears.toFixed(2) + '년</dd></div>'
+      + '<div><dt>근속연수</dt><dd>' + r.serviceYears + '년</dd></div>'
       + '<div><dt>3개월 임금총액</dt><dd>' + svMan(r.wage3m) + '</dd></div>'
       + '</dl>';
 
@@ -727,13 +744,13 @@ function svMan(n){
     cb += '<tr><td>연차수당 3개월분</td><td>' + svWon(r.annual * 3 / 12) + '</td></tr>';
     cb += '<tr><td>3개월 임금총액</td><td>' + svWon(r.wage3m) + '</td></tr>';
     cb += '<tr><td>1일 평균임금 (÷' + r.periodDays + '일)</td><td>' + svWon(r.dailyWage) + '</td></tr>';
-    cb += '<tr><td>퇴직금 (×30일 ×' + r.serviceYears.toFixed(2) + '년)</td><td>' + svWon(r.totalSeverance) + '</td></tr>';
+    cb += '<tr><td>퇴직금 (×30일 ×재직 ' + r.serviceDays + '일÷365)</td><td>' + svWon(r.totalSeverance) + '</td></tr>';
     cb += '<tr><td>근속연수공제</td><td>−' + svWon(r.serviceDeduction) + '</td></tr>';
-    cb += '<tr><td>환산급여 (÷' + r.serviceYears.toFixed(2) + '년 ×12)</td><td>' + svWon(r.converted) + '</td></tr>';
+    cb += '<tr><td>환산급여 (÷근속연수 ' + r.serviceYears + '년 ×12)</td><td>' + svWon(r.converted) + '</td></tr>';
     cb += '<tr><td>환산급여공제</td><td>−' + svWon(r.convertedDeduction) + '</td></tr>';
     cb += '<tr><td>과세표준</td><td>' + svWon(r.taxBase) + '</td></tr>';
     cb += '<tr><td>환산 산출세액 (기본세율)</td><td>' + svWon(r.convertedTax) + '</td></tr>';
-    cb += '<tr><td><b>퇴직소득세 (÷12 ×' + r.serviceYears.toFixed(2) + '년)</b></td><td><b>' + svWon(r.incomeTax) + '</b></td></tr>';
+    cb += '<tr><td><b>퇴직소득세 (÷12 ×근속연수 ' + r.serviceYears + '년)</b></td><td><b>' + svWon(r.incomeTax) + '</b></td></tr>';
     cb += '<tr><td>지방소득세 (10%)</td><td>' + svWon(r.localTax) + '</td></tr>';
     cb += '</tbody></table>';
     el.calcBody.innerHTML = cb;
@@ -743,11 +760,12 @@ function svMan(n){
     var keep50 = svPensionTax(r.incomeTax, r.localTax, 0.5);
     var ib = '<table class="calc-table"><thead><tr><th>수령 방법</th><th>내는 세금</th><th>세후 수령액</th></tr></thead><tbody>';
     ib += '<tr><td>즉시 일시금</td><td>' + svWon(r.taxTotal) + '</td><td>' + svWon(r.totalSeverance - r.taxTotal) + '</td></tr>';
-    ib += '<tr><td>IRP 후 10년 이하 수령 (70%)</td><td>' + svWon(keep70.total) + '</td><td>' + svWon(r.totalSeverance - keep70.total) + '</td></tr>';
-    ib += '<tr><td>IRP 후 10년 초과~20년 이하 (60%)</td><td>' + svWon(keep60.total) + '</td><td>' + svWon(r.totalSeverance - keep60.total) + '</td></tr>';
-    ib += '<tr><td>IRP 후 20년 초과 수령 (50%)</td><td>' + svWon(keep50.total) + '</td><td>' + svWon(r.totalSeverance - keep50.total) + '</td></tr>';
-    ib += '<tr><td>절약 (20년 초과 기준)</td><td colspan="2"><b>' + svWon(r.taxTotal - keep50.total) + '</b></td></tr>';
+    ib += '<tr><td>IRP 후 연금 1~10년차에 받을 때 (70%)</td><td>' + svWon(keep70.total) + '</td><td>' + svWon(r.totalSeverance - keep70.total) + '</td></tr>';
+    ib += '<tr><td>IRP 후 연금 11~20년차에 받을 때 (60%)</td><td>' + svWon(keep60.total) + '</td><td>' + svWon(r.totalSeverance - keep60.total) + '</td></tr>';
+    ib += '<tr><td>IRP 후 연금 21년차 이후 받을 때 (50%)</td><td>' + svWon(keep50.total) + '</td><td>' + svWon(r.totalSeverance - keep50.total) + '</td></tr>';
+    ib += '<tr><td>절약 (21년차 이후 기준)</td><td colspan="2"><b>' + svWon(r.taxTotal - keep50.total) + '</b></td></tr>';
     ib += '</tbody></table>';
+    ib += '<p class="calc-note" style="font-size:13px;color:#6B7684;margin-top:8px;">※ 퇴직금 전액을 같은 연차에 연금으로 받는다고 단순 가정한 비교입니다. 실제로는 해마다 인출하는 금액에 그 해의 실제 연금수령 연차 세율이 적용되고, 계좌에 오래 두었다가 처음 받으면 1년차입니다.</p>';
     el.irpBody.innerHTML = ib;
   }
 
@@ -783,9 +801,10 @@ function svMan(n){
   });
   $('sv-copy').addEventListener('click', function(){
     var r = svEvaluate(readCfg());
+    if (r.reversed){ toast('날짜를 먼저 확인하세요'); return; }
     if (r.empty){ toast('값을 먼저 입력하세요'); return; }
     var text = '퇴직금 계산 (2026년 세법)\n'
-      + '· 근속 ' + r.serviceYears.toFixed(2) + '년 (' + r.serviceDays + '일), 3개월 임금총액 ' + svWon(r.wage3m) + ' (' + r.periodDays + '일)\n'
+      + '· ' + svPeriodText(r) + ' (재직 ' + r.serviceDays + '일), 3개월 임금총액 ' + svWon(r.wage3m) + ' (' + r.periodDays + '일)\n'
       + '· 1일 평균임금 ' + svWon(r.dailyWage) + ' → 세전 퇴직금 ' + svWon(r.totalSeverance) + '\n'
       + '· 근속연수공제 ' + svWon(r.serviceDeduction) + ', 환산급여 ' + svWon(r.converted) + ', 환산급여공제 ' + svWon(r.convertedDeduction) + '\n'
       + '· 과세표준 ' + svWon(r.taxBase) + ' → 퇴직소득세 ' + svWon(r.incomeTax) + ' + 지방소득세 ' + svWon(r.localTax) + '\n'

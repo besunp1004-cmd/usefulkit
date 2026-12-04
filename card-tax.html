@@ -228,7 +228,7 @@
       <p>공제율만 보면 체크카드(30%)가 신용카드(15%)의 두 배입니다. 그런데 실제 계산에서는 세 가지 경우에 이 차이가 사라집니다.</p>
       <ul>
         <li><b>문턱 아래</b> — 총 사용액이 총급여의 25%에 못 미치면 공제는 0원입니다. 이때 1만원을 더 써도 두 카드 모두 공제가 늘지 않습니다.</li>
-        <li><b>한도 소진 뒤</b> — 공제액이 한도를 채웠다면 더 써도 공제는 늘지 않습니다. 이때는 공제율이 아니라 <b>포인트·할인·무이자 혜택</b>이 기준이 됩니다.</li>
+        <li><b>한도 소진 뒤</b> — 공제액이 한도를 채웠다면 더 써도 공제는 대개 늘지 않습니다. 다만 한도 안에 전통시장·대중교통 공제분이 들어 있고 추가한도가 남아 있으면, 다른 지출이 늘 때 그만큼이 추가한도로 옮겨 가 공제가 늘 수 있습니다(계산기가 자동 반영). 이때는 공제율이 아니라 <b>포인트·할인·무이자 혜택</b>이 기준이 됩니다.</li>
         <li><b>최저사용금액이 신용카드에서 먼저 빠질 때</b> — 신용카드 사용액이 아직 문턱보다 적으면, 신용카드로 더 쓰는 것도 체크카드로 더 쓰는 것도 결과가 같아지는 구간이 생깁니다. 문턱을 채우는 데 먼저 쓰이고, 넘긴 뒤에야 공제율이 갈리기 때문입니다.</li>
       </ul>
       <p>그래서 이 계산기는 <b>지금 내 사용액에서 1만원을 더 쓸 때 공제가 얼마나 늘어나는지</b>를 카드별로 비교합니다. 평균 공제율이 아니라 <b>앞으로 쓸 돈의 한계 효과</b>를 보는 것이 실제 결정에 맞습니다.</p>
@@ -360,7 +360,7 @@
             <tr><td><b>체크카드가 유리</b></td><td>한도 남음, 문턱 통과, 추가 사용 시 체크 공제 &gt; 신용 공제</td><td>남은 지출은 체크카드·현금영수증으로. 차액이 곧 공제 차이입니다.</td></tr>
             <tr><td><b>공제 효과 같음</b></td><td>한도 남음, 문턱 통과, 두 카드의 한계 공제가 같음</td><td>공제는 같으니 포인트·할인·무이자 혜택이 큰 카드로.</td></tr>
             <tr><td><b>문턱 미달</b></td><td>총 사용액 ≤ 총급여 25%</td><td>지금은 추가 지출에 공제가 붙지 않습니다. 소비를 늘릴 이유가 되지 못합니다.</td></tr>
-            <tr><td><b>한도 소진</b></td><td>공제액 = 한도</td><td>더 써도 공제는 0. 카드 혜택과 고정지출 점검으로 넘어가세요.</td></tr>
+            <tr><td><b>한도 소진</b></td><td>공제액 = 한도, 추가 지출 시 공제 증가 0</td><td>더 써도 공제는 0. 카드 혜택과 고정지출 점검으로 넘어가세요.</td></tr>
             <tr><td><b>입력 대기</b></td><td>총급여 미입력</td><td>원천징수영수증의 총급여를 넣으면 바로 계산됩니다.</td></tr>
           </tbody>
         </table>
@@ -641,7 +641,8 @@ function ctAssess(cfg, extra){
   var base = ctDeduct(cfg);
   var cmp = ctCompare(cfg, extra);
   var key = 'empty';
-  if (base.status === 'capped') key = 'capped';
+  // 기본한도를 채웠어도 전통시장·대중교통 공제분이 추가한도로 옮겨 가며 실제로 늘 수 있으므로, 증가액이 0일 때만 '한도 소진'
+  if (base.status === 'capped' && cmp.advice === 'none') key = 'capped';
   else if (base.status === 'below' && cmp.advice === 'none') key = 'below';
   else if (base.status === 'empty') key = 'empty';
   else if (cmp.advice === 'check') key = 'check';
@@ -744,8 +745,9 @@ function ctMan(n){
     } else if (res.key === 'below'){
       detail = '총급여의 25%인 ' + ctWon(b.threshold) + '까지 ' + ctWon(b.thresholdGap) + ' 남았습니다. 이 구간의 지출에는 공제가 0원입니다. 공제를 위해 지출을 늘리지 마세요.';
     } else {
-      detail = '공제액이 기본한도 ' + ctWon(b.limit) + '을 채웠습니다.' + (b.extraUsed > 0 ? ' 전통시장·대중교통분 ' + ctWon(b.extraUsed) + '은 추가한도로 더 인정됐습니다.' : '') + (b.clipped > 0 ? ' 초과분 ' + ctWon(b.clipped) + '은 반영되지 않았습니다.' : '') + ' 신용·체크카드 지출은 카드 혜택으로 고르세요.';
+      detail = '공제액이 한도 ' + ctWon(b.limit) + (b.limitChild > 0 ? '(자녀 추가 포함)' : '') + '을 채웠습니다.' + (b.extraUsed > 0 ? ' 전통시장·대중교통분 ' + ctWon(b.extraUsed) + '은 추가한도로 더 인정됐습니다.' : '') + (b.clipped > 0 ? ' 초과분 ' + ctWon(b.clipped) + '은 반영되지 않았습니다.' : '') + ' 신용·체크카드 지출은 카드 혜택으로 고르세요.';
     }
+    if (b.capped && res.key !== 'capped') detail += ' 한도는 찼지만 전통시장·대중교통 공제분이 추가한도로 옮겨 가 공제가 더 늘어납니다.';
     el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + v[2] +
       '</span><span class="v-desc">' + detail + '</span>';
 
@@ -760,7 +762,7 @@ function ctMan(n){
     el.resDeduct.className = 'calc-res';
     el.resDeduct.innerHTML = '<div class="r-head">예상 소득공제' + (b.capped ? ' · 한도 적용' : '') + '</div><dl>'
       + '<div><dt>공제액</dt><dd class="big">' + ctWon(b.deduction) + '</dd></div>'
-      + '<div><dt>기본한도</dt><dd>' + ctWon(b.limit) + '</dd></div>'
+      + '<div><dt>' + (b.limitChild > 0 ? '한도(자녀 추가 포함)' : '기본한도') + '</dt><dd>' + ctWon(b.limit) + '</dd></div>'
       + '<div><dt>기본한도 잔여</dt><dd>' + ctWon(b.headroom) + '</dd></div>'
       + (b.extraUsed > 0 ? '<div><dt>추가한도 인정</dt><dd>' + ctWon(b.extraUsed) + '</dd></div>' : '')
       + '<div><dt>실효 공제율</dt><dd>' + (b.effectiveRate * 100).toFixed(1) + '%</dd></div>'

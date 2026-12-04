@@ -225,7 +225,7 @@
             <tr><td>월세 세액공제</td><td>연 1,000만원 한도, 15~17%</td><td>임대차계약서, 등본, 이체 내역</td></tr>
             <tr><td>기부금</td><td>1,000만원 이하 15%, 초과 30%</td><td>기부금영수증</td></tr>
             <tr><td>부양가족 추가</td><td>1명당 150만원, 70세 이상 100만원 추가</td><td>가족관계증명서</td></tr>
-            <tr><td>중소기업 취업자 감면</td><td>청년(15~34세) 5년 90%, 60세 이상·장애인·경력단절 3년 70% (연 200만원 한도, 2026.12.31. 취업분까지)</td><td>재직증명서, 사업자등록증명</td></tr>
+            <tr><td>중소기업 취업자 감면</td><td>청년(15~34세) 5년 90%, 60세 이상·장애인·경력단절 3년 70% (연 200만원 한도, 2022년 귀속까지는 150만원 · 2026.12.31. 취업분까지)</td><td>재직증명서, 사업자등록증명</td></tr>
           </tbody>
         </table>
       </div>
@@ -399,7 +399,7 @@
           <label class="calc-check" for="tr-smeOn">
             <input id="tr-smeOn" type="checkbox">
             <span class="calc-box"></span>
-            <span class="calc-rowtext"><b>⑦ 중소기업 취업자 감면</b><em>청년 5년 90% · 60세 이상·장애인·경력단절 3년 70%, 연 200만원 한도.</em></span>
+            <span class="calc-rowtext"><b>⑦ 중소기업 취업자 감면</b><em>청년 5년 90% · 60세 이상·장애인·경력단절 3년 70%, 연 200만원 한도(2022년 귀속까지는 150만원).</em></span>
           </label>
         </div>
         <div class="calc-grid2" style="margin:4px 0 0;">
@@ -462,7 +462,7 @@
         <div style="margin-top:12px;">
           <p><b>소득공제 항목</b> — 자녀 1명당 150만원, 부양가족 1명당 150만원(70세 이상 100만원 추가)에 한계세율을 곱해 환급액을 계산합니다. 소득공제는 과세표준을 낮춰 세금을 줄이는 방식입니다.</p>
           <p><b>세액공제 항목</b> — 교육비(1명당 300만원 한도) 15%, 안경·렌즈(1명당 50만원 한도) 15%, 월세(연 1,000만원 한도) 17% 또는 15%, 기부금 15%(1,000만원 초과분 30%)를 세액에서 바로 뺍니다.</p>
-          <p><b>중소기업 감면</b> — 산출세액(없으면 결정세액) × 감면율, 연 200만원 한도로 계산합니다.</p>
+          <p><b>중소기업 감면</b> — 산출세액(없으면 결정세액) × 감면율, 연 200만원 한도(2022년 귀속까지는 150만원)로 계산합니다. 감면 대상이 아닌 다른 소득이 섞여 있으면 실제 감면액은 이보다 작을 수 있습니다.</p>
           <p><b>한도</b> — 모든 항목의 합계는 결정세액을 넘을 수 없습니다. 결정세액이 0원이면 환급액도 0원입니다.</p>
           <p><b>포함하지 않은 것</b> — 2021~2022년 귀속의 다른 공제율·한도(연도별로 조문이 달랐습니다), 의료비 총액과 3% 문턱 계산, 연금계좌·ISA·주택청약 공제, 지방소득세 환급, 가산세·이자, 결정세액 재계산에 따른 다른 공제의 연쇄 변화는 반영하지 않았습니다.</p>
           <p><b>주의</b> — 경정청구는 관할 세무서가 결정하는 절차입니다. 이 계산기는 청구할 만한 항목을 찾는 점검표로 쓰세요.</p>
@@ -703,6 +703,8 @@ var TR_RENT_CAP = 10000000;
 var TR_RENT_LIMIT_GROSS = 80000000;
 var TR_DON_BASE = 10000000;
 var TR_SME_CAP = 2000000;
+/* 중소기업 취업자 감면 한도: 2022년 귀속까지 150만원, 2023년 귀속부터 200만원(조세특례제한법 제30조, 국세청 안내) */
+function trSmeCap(year){ return Number(year) <= 2022 ? 1500000 : TR_SME_CAP; }
 
 function trBracketRate(taxBaseWon){
   var v = Math.max(0, taxBaseWon || 0);
@@ -778,9 +780,9 @@ function trEvaluate(cfg){
   if (cfg.smeOn){
     var calcTax = Math.max(0, (cfg.calcTax || 0) * 10000) || decided;
     var smeRate = Math.max(0, cfg.sme || 0) / 100;
-    var smeSaving = Math.min(calcTax * smeRate, TR_SME_CAP);
+    var smeSaving = Math.min(calcTax * smeRate, trSmeCap(cfg.year));
     add('sme', '중소기업 취업자 감면', '세액감면 ' + Math.round(smeRate * 100) + '%', calcTax, smeSaving,
-      '연 200만원 한도');
+      '연 ' + (trSmeCap(cfg.year) / 10000) + '만원 한도');
   }
 
   var raw = 0;

@@ -656,6 +656,7 @@ function ssMan(n){
       + (better ? '4세대 보험료 월 ' + ssComma(r.premium4) + '원 기준으로 ' : '')
       + '비급여 자기부담이 ' + pct(SS_NEW.nonPay) + '로 올라가지만 보험료 차이가 더 큽니다. '
       + (r.breakYear ? '누적 비용은 ' + r.breakYear + '년 차에 역전됩니다.' : '10년 안에는 역전되지 않습니다.')
+      + ' ※ 4세대로 전환할 때를 기준으로 한 비교입니다. 2026년 5월부터 판매되는 5세대는 보장 구조가 달라 이 계산에 반영하지 않았습니다.'
       + '</span>';
 
     el.resKeep.className = 'calc-res';
