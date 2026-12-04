@@ -370,7 +370,7 @@
       </div>
       <div class="callout tip">
         <span class="callout-title">퇴직소득세는 '실효세율'로 보세요</span>
-        퇴직금 대비 세금 비율(실효세율)은 근속 10년·퇴직금 5,000만원이면 1.5%, 3억원이면 14% 수준입니다. 근속이 길수록, 퇴직금이 작을수록 실효세율이 낮아지는 구조입니다.
+        퇴직금 대비 세금 비율(실효세율)은 근속 10년 기준으로 퇴직금 5,000만원이면 1.5%, 3억원이면 약 14.3%입니다. 같은 3억원도 근속 15년이면 약 9.5%로 낮아집니다. 근속이 길수록, 퇴직금이 작을수록 실효세율이 낮아지는 구조입니다.
       </div>
     </section>
 
@@ -665,11 +665,16 @@ function svMan(n){
   function render(){
     var cfg = readCfg();
     var r = svEvaluate(cfg);
+    var sMs = svParseDate(cfg.startDate), eMs = svParseDate(cfg.endDate);
+    var reversed = !!(sMs && eMs && eMs < sMs);
 
-    if (r.empty){
+    if (r.empty || reversed){
       el.verdict.className = 'calc-verdict is-empty';
-      el.verdict.innerHTML = '<span class="v-tag">입력 대기</span><span class="v-title">재직 기간과 급여를 입력하세요</span>'
-        + '<span class="v-desc">입사일·퇴사일과 최근 3개월 급여 총액을 넣으면 퇴직금과 세후 금액이 계산됩니다.</span>';
+      el.verdict.innerHTML = reversed
+        ? '<span class="v-tag">날짜 확인</span><span class="v-title">퇴사일이 입사일보다 빠릅니다</span>'
+          + '<span class="v-desc">입사일과 퇴사일이 바뀌어 들어가지 않았는지 확인해 주세요.</span>'
+        : '<span class="v-tag">입력 대기</span><span class="v-title">재직 기간과 급여를 입력하세요</span>'
+          + '<span class="v-desc">입사일·퇴사일과 최근 3개월 급여 총액을 넣으면 퇴직금과 세후 금액이 계산됩니다.</span>';
       el.resTotal.className = 'calc-res';
       el.resTotal.innerHTML = '<div class="r-head">세전 퇴직금</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
       el.resNet.className = 'calc-res';
