@@ -737,7 +737,7 @@ function ctMan(n){
     if (res.key === 'check'){
       detail = '추가 ' + ctMan(cmp.extra) + '원을 쓰면 체크카드 공제가 ' + ctWon(cmp.checkGain) + ', 신용카드는 ' + ctWon(cmp.creditGain) +
         ' 늘어 <b>' + ctWon(cmp.gap) + '</b> 차이입니다.';
-      if (b.overAmount > 0) detail += ' 지금 사용액이 문턱을 ' + ctWon(b.overAmount) + ' 넘었고 한도가 ' + ctWon(b.headroom) + ' 남아 있습니다.';
+      if (b.overAmount > 0 && b.headroom > 0) detail += ' 지금 사용액이 문턱을 ' + ctWon(b.overAmount) + ' 넘었고 한도가 ' + ctWon(b.headroom) + ' 남아 있습니다.';
     } else if (res.key === 'even'){
       detail = '추가 ' + ctMan(cmp.extra) + '원을 쓰면 두 카드 모두 공제가 ' + ctWon(cmp.checkGain) + ' 늘어 차이가 없습니다. 최저사용금액이 신용카드에서 먼저 빠지는 구조 때문입니다.';
     } else if (res.key === 'credit'){
@@ -747,7 +747,7 @@ function ctMan(n){
     } else {
       detail = '공제액이 한도 ' + ctWon(b.limit) + (b.limitChild > 0 ? '(자녀 추가 포함)' : '') + '을 채웠습니다.' + (b.extraUsed > 0 ? ' 전통시장·대중교통분 ' + ctWon(b.extraUsed) + '은 추가한도로 더 인정됐습니다.' : '') + (b.clipped > 0 ? ' 초과분 ' + ctWon(b.clipped) + '은 반영되지 않았습니다.' : '') + ' 신용·체크카드 지출은 카드 혜택으로 고르세요.';
     }
-    if (b.capped && res.key !== 'capped') detail += ' 한도는 찼지만 전통시장·대중교통 공제분이 추가한도로 옮겨 가 공제가 더 늘어납니다.';
+    if (res.key !== 'capped' && res.key !== 'below' && b.headroom === 0 && (cmp.checkGain > 0 || cmp.creditGain > 0)) detail += ' 기본한도는 찼지만 전통시장·대중교통 추가한도가 ' + ctWon(Math.max(0, b.extraLimit - b.extraUsed)) + ' 남아 있어, 그 범위 안에서 공제가 더 늘어납니다.';
     el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + v[2] +
       '</span><span class="v-desc">' + detail + '</span>';
 
