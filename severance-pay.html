@@ -92,7 +92,7 @@
       "name": "IRP에 넣으면 세금이 줄어드나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "당장은 과세가 이연되어 퇴직소득세를 내지 않고, 연금으로 받을 때 퇴직소득세의 70%(10년 초과~20년 이하 60%, 20년 초과 50%)만 냅니다. 다만 일시금으로 해지하면 감면이 사라지고 운용수익에 기타소득세 16.5%가 붙을 수 있습니다."
+        "text": "당장은 과세가 이연되어 퇴직소득세를 내지 않고, 연금으로 받을 때 퇴직소득세의 70%(수령연차 10년 이하)·60%(10년 초과~20년 이하)·50%(20년 초과)만 냅니다. 다만 일시금으로 해지하면 감면이 사라지고 운용수익에 기타소득세 16.5%가 붙을 수 있습니다."
       }
     },
     {
@@ -309,7 +309,7 @@
         <h2 class="calc-h2">퇴직금을 받을 때 확인할 것</h2>
         <ul class="calc-notes">
           <li><b>①</b><span>퇴직일로부터 <b>14일 이내</b>에 지급해야 합니다(근로자퇴직급여 보장법). 지연되면 이자가 붙습니다.</span></li>
-          <li><b>②</b><span>퇴직금은 <b>IRP 계좌로 이체</b>되는 경우가 일반적입니다. 55세 이후 연금으로 받으면 세금이 30~40% 줄어듭니다.</span></li>
+          <li><b>②</b><span>퇴직금은 <b>IRP 계좌로 이체</b>되는 경우가 일반적입니다. 55세 이후 연금으로 받으면 세금이 30~50% 줄어듭니다(수령연차 10년 이하 30%·20년 이하 40%·20년 초과 50%).</span></li>
           <li><b>③</b><span>중간정산을 했다면 그 이후 기간만 근속연수에 들어갑니다. 정산 이력이 있으면 회사에 확인하세요.</span></li>
           <li><b>④</b><span>평균임금이 통상임금보다 적으면 <b>통상임금</b>으로 계산합니다. 수당이 많은 직군은 차이가 큽니다.</span></li>
         </ul>
@@ -330,7 +330,7 @@
 
     <section class="prose" id="irp" style="margin-top:20px;">
       <h2>IRP로 받으면 세금이 얼마나 줄어드나</h2>
-      <p>퇴직금을 <b>IRP(개인형 퇴직연금)</b>에 넣으면 그때는 퇴직소득세를 내지 않습니다(과세이연). 이후 55세 이후 연금으로 나눠 받으면 <b>퇴직소득세의 70%만</b> 내면 되고, 수령 기간이 11년을 넘으면 <b>60%</b>까지 줄어듭니다. 나머지는 감면입니다.</p>
+      <p>퇴직금을 <b>IRP(개인형 퇴직연금)</b>에 넣으면 그때는 퇴직소득세를 내지 않습니다(과세이연, 소득세법 제146조 제2항). 이후 55세 이후 연금으로 나눠 받으면 <b>연금 실제 수령연차</b>에 따라 퇴직소득세의 <b>70%(10년 이하)·60%(10년 초과~20년 이하)·50%(20년 초과)</b>만 냅니다. 20년 초과 50% 구간은 <b>2026년 1월 1일 이후 지급분</b>부터 적용됩니다(소득세법 제129조 제1항 제5호의3). 나머지는 감면입니다.</p>
       <div class="table-wrap">
         <table>
           <caption>위 계산기 사례(퇴직금 3,785만원, 8.75년) 기준</caption>
@@ -339,14 +339,15 @@
           </thead>
           <tbody>
             <tr><td>즉시 일시금 수령</td><td class="num">51만 5,405원</td><td class="num">3,734만 879원</td><td class="num">—</td></tr>
-            <tr><td>IRP 이체 후 연금수령</td><td class="num">36만 783원 (70%)</td><td class="num">3,749만 5,501원</td><td class="num">15만 4,622원</td></tr>
-            <tr><td>IRP 이체 후 11년 이상 수령</td><td class="num">30만 9,243원 (60%)</td><td class="num">3,754만 7,041원</td><td class="num">20만 6,162원</td></tr>
+            <tr><td>IRP 이체 후 10년 이하 연금수령</td><td class="num">36만 783원 (70%)</td><td class="num">3,749만 5,501원</td><td class="num">15만 4,622원</td></tr>
+            <tr><td>IRP 이체 후 10년 초과~20년 이하 수령</td><td class="num">30만 9,243원 (60%)</td><td class="num">3,754만 7,041원</td><td class="num">20만 6,162원</td></tr>
+            <tr><td>IRP 이체 후 20년 초과 수령</td><td class="num">25만 7,702원 (50%)</td><td class="num">3,759만 8,582원</td><td class="num">25만 7,703원</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout warn">
         <span class="callout-title">중간에 깨면 감면이 사라집니다</span>
-        IRP를 연금이 아닌 <b>일시금으로 해지</b>하면 과세이연된 퇴직소득세를 그대로 내고, 운용수익에는 기타소득세 16.5%가 붙습니다. 연금수령 요건(55세 이후, 연 1,200만원 한도 등)을 확인하고 넣으세요.
+        IRP를 연금이 아닌 <b>일시금으로 해지</b>하면 과세이연된 퇴직소득세를 그대로 내고, 운용수익에는 기타소득세 16.5%가 붙습니다. 연금수령 요건(55세 이후 연금 개시 신청, 해마다 연금수령한도 안에서 인출)을 확인하고 넣으세요. 연금수령한도는 금액이 아니라 <b>평가액 ÷ (11 − 연금수령연차) × 120%</b>로 정해집니다. 운용수익·세액공제분은 다른 사적연금과 합쳐 <b>연 1,500만원</b>을 넘으면 종합과세를 고를 수 있고, 퇴직금 원금은 이 판정에서 빠집니다.
       </div>
       <p>퇴직금이 크지 않다면 IRP의 세금 감면액은 수십만원 수준입니다. 반대로 <b>퇴직금이 1억원을 넘으면</b> 감면액이 수백만원으로 커지므로 IRP 이체를 진지하게 검토할 만합니다.</p>
     </section>
@@ -391,7 +392,7 @@
         <details>
           <summary><span class="q">Q</span>IRP에 넣으면 세금이 줄어드나요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>당장은 과세가 이연되어 퇴직소득세를 내지 않고, 연금으로 받을 때 퇴직소득세의 70%(10년 초과~20년 이하 60%, 20년 초과 50%)만 냅니다. 다만 일시금으로 해지하면 감면이 사라지고 운용수익에 기타소득세 16.5%가 붙을 수 있습니다.</p>
+            <p>당장은 과세가 이연되어 퇴직소득세를 내지 않고, 연금으로 받을 때 퇴직소득세의 70%(수령연차 10년 이하)·60%(10년 초과~20년 이하)·50%(20년 초과)만 냅니다. 다만 일시금으로 해지하면 감면이 사라지고 운용수익에 기타소득세 16.5%가 붙을 수 있습니다.</p>
           </div>
         </details>
         <details>
@@ -410,10 +411,11 @@
 
       <h2>참고한 기준</h2>
       <ul>
-        <li>근로자퇴직급여 보장법 제8조 — 퇴직금 지급 기준(계속근로 1년, 14일 이내 지급)</li>
+        <li>근로자퇴직급여 보장법 제8조 — 퇴직금제도(계속근로 1년에 30일분 이상) · 제9조 — 14일 이내 지급, IRP 이전</li>
         <li>근로기준법 시행령 제2조 — 평균임금 산정(3개월 임금총액, 상여금·연차수당 포함)</li>
         <li>소득세법 제48조·제55조 — 근속연수공제, 환산급여공제, 기본세율</li>
-        <li>소득세법 제64조의2 — 연금계좌 이체 시 과세이연과 연금수령 감면(30%·40%)</li>
+        <li>소득세법 제146조 제2항 — 연금계좌로 이체된 퇴직소득의 과세이연(원천징수 제외)</li>
+        <li>소득세법 제129조 제1항 제5호의3·시행령 제187조의3 — 연금수령 시 원천징수세율(70%·60%·50%)</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 노무·세무 자문이 아닙니다. 실제 금액은 회사 규정·근로계약과 세무 대리인 확인을 거쳐 결정됩니다.</p>
     </section>
@@ -732,11 +734,13 @@ function svMan(n){
 
     var keep70 = svPensionTax(r.incomeTax, r.localTax, 0.7);
     var keep60 = svPensionTax(r.incomeTax, r.localTax, 0.6);
+    var keep50 = svPensionTax(r.incomeTax, r.localTax, 0.5);
     var ib = '<table class="calc-table"><thead><tr><th>수령 방법</th><th>내는 세금</th><th>세후 수령액</th></tr></thead><tbody>';
     ib += '<tr><td>즉시 일시금</td><td>' + svWon(r.taxTotal) + '</td><td>' + svWon(r.totalSeverance - r.taxTotal) + '</td></tr>';
-    ib += '<tr><td>IRP 후 연금수령 (70%)</td><td>' + svWon(keep70.total) + '</td><td>' + svWon(r.totalSeverance - keep70.total) + '</td></tr>';
-    ib += '<tr><td>IRP 후 11년 이상 수령 (60%)</td><td>' + svWon(keep60.total) + '</td><td>' + svWon(r.totalSeverance - keep60.total) + '</td></tr>';
-    ib += '<tr><td>절약 (11년 이상 기준)</td><td colspan="2"><b>' + svWon(r.taxTotal - keep60.total) + '</b></td></tr>';
+    ib += '<tr><td>IRP 후 10년 이하 수령 (70%)</td><td>' + svWon(keep70.total) + '</td><td>' + svWon(r.totalSeverance - keep70.total) + '</td></tr>';
+    ib += '<tr><td>IRP 후 10년 초과~20년 이하 (60%)</td><td>' + svWon(keep60.total) + '</td><td>' + svWon(r.totalSeverance - keep60.total) + '</td></tr>';
+    ib += '<tr><td>IRP 후 20년 초과 수령 (50%)</td><td>' + svWon(keep50.total) + '</td><td>' + svWon(r.totalSeverance - keep50.total) + '</td></tr>';
+    ib += '<tr><td>절약 (20년 초과 기준)</td><td colspan="2"><b>' + svWon(r.taxTotal - keep50.total) + '</b></td></tr>';
     ib += '</tbody></table>';
     el.irpBody.innerHTML = ib;
   }
