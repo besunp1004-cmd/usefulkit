@@ -115,12 +115,12 @@
       "name": "연소득 5,000만원이면 대출을 얼마나 받을 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "기존 대출이 없고 금리 4.0%, 30년 원리금균등, 스트레스 3.0%p, DSR 40% 기준으로 최대 250,512,613원까지 가능합니다. 심사 금리는 7.0%로 계산되고 월 상환액은 1,666,667원입니다."
+        "text": "기존 대출이 없고 금리 4.0%, 30년 원리금균등, 스트레스 3.0%p, DSR 40% 기준으로 최대 250,512,613원까지 가능합니다. 한도는 심사 금리 7.0%(4.0% + 가산 3.0%p)로 계산하고, 실제로 갚는 월 상환액은 약정금리 4.0% 기준 1,195,986원입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "기존 대출이 1,000만원 있으면 한도가 얼마나 줄어드나요?",
+      "name": "기존 연 원리금이 1,000만원 있으면 한도가 얼마나 줄어드나요?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "연소득 6,000만원 기준으로 기존 대출이 없으면 최대 300,615,136원이지만, 연 원리금 1,000만원이 있으면 175,358,829원로 줄어듭니다. 약 125,256,307원 감소하는 셈입니다."
@@ -288,14 +288,14 @@
       <div class="calc-preset">
         <p class="calc-preset-label">인기 조건으로 바로 계산</p>
         <div class="calc-preset-row">
-        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"4000"}'>연소득 4,000만원</button>
-        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"5000"}'>연소득 5,000만원</button>
-        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"6000"}'>연소득 6,000만원</button>
-        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"8000"}'>연소득 8,000만원</button>
-        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"10000"}'>연소득 1억원</button>
-        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"6000","ds-mortgage":"1200","ds-credit":"300","ds-overdraft":"60","ds-jeonse":""}'>6,000·기존 1,560만원</button>
+        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"4000","ds-rate":"4","ds-years":"30","ds-stress":"3","ds-method":"annuity"}'>연소득 4,000만원</button>
+        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"5000","ds-rate":"4","ds-years":"30","ds-stress":"3","ds-method":"annuity"}'>연소득 5,000만원</button>
+        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"6000","ds-rate":"4","ds-years":"30","ds-stress":"3","ds-method":"annuity"}'>연소득 6,000만원</button>
+        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"8000","ds-rate":"4","ds-years":"30","ds-stress":"3","ds-method":"annuity"}'>연소득 8,000만원</button>
+        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"10000","ds-rate":"4","ds-years":"30","ds-stress":"3","ds-method":"annuity"}'>연소득 1억원</button>
+        <button type="button" class="calc-chip" data-uk-preset='{"ds-income":"6000","ds-mortgage":"1200","ds-credit":"300","ds-overdraft":"60","ds-jeonse":"","ds-rate":"4","ds-years":"30","ds-stress":"3","ds-method":"annuity"}'>6,000·기존 1,560만원</button>
         </div>
-        <p class="calc-preset-tip">버튼을 누르면 입력값이 채워지고 결과가 바로 계산됩니다. 값을 바꿔 내 조건으로 다시 계산해 보세요.</p>
+        <p class="calc-preset-tip">버튼을 누르면 입력값(금리 4.0%·30년·원리금균등·스트레스 3.0%p 포함)이 채워지고 결과가 바로 계산됩니다. 값을 바꿔 내 조건으로 다시 계산해 보세요.</p>
       </div>
       <!-- GROWTH:PRESET-END -->
 
@@ -313,6 +313,7 @@
         <div class="calc-field" id="ds-spouseWrap" hidden>
           <label class="calc-label" for="ds-spouse">배우자 연소득</label>
           <div class="calc-input calc-input-sm"><input id="ds-spouse" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span class="calc-unit">만원</span></div>
+          <p class="calc-tip">소득을 합산하면 <b>배우자의 대출 원리금도</b> 아래 기존 대출 칸에 더해 넣어야 합니다.</p>
         </div>
       </section>
 
@@ -330,7 +331,7 @@
         </div>
         <div class="calc-grid2 calc-mt">
           <div class="calc-field">
-            <label class="calc-label" for="ds-overdraft">마이너스통장 이자</label>
+            <label class="calc-label" for="ds-overdraft">마이너스통장 (한도 기준)</label>
             <div class="calc-input calc-input-sm"><input id="ds-overdraft" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="calc-unit">만원/년</span></div>
           </div>
           <div class="calc-field">
@@ -338,7 +339,7 @@
             <div class="calc-input calc-input-sm"><input id="ds-jeonse" type="number" inputmode="numeric" min="0" step="10" placeholder="0"><span class="calc-unit">만원/년</span></div>
           </div>
         </div>
-        <p class="calc-tip">은행 앱의 <b>대출 상환 스케줄</b>에서 1년치 원금+이자를 확인해 넣으면 가장 정확합니다. 이자만 있는 항목은 이자만 넣으세요.</p>
+        <p class="calc-tip">모두 <b>1년치 원금+이자</b>를 넣습니다. 분할상환 대출은 은행 앱의 상환 스케줄에서 확인하면 됩니다. 다만 DSR은 실제 납입액과 다르게 잡는 항목이 있습니다. <b>만기일시상환 신용대출</b>은 잔액을 5년으로 나눈 원금 + 1년 이자, <b>마이너스통장</b>은 쓴 금액이 아니라 <b>약정 한도</b>를 5년으로 나눈 원금 + 이자로 넣으세요. <b>카드론</b>은 1년 원리금을 신용대출 칸에 더합니다. 전세대출 이자는 빠지는 경우가 많지만 상품·지역에 따라 들어갈 수 있으니 은행에 확인하세요.</p>
       </section>
 
       <section class="calc-card">
@@ -423,8 +424,9 @@
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
           <p><b>계산 방식</b> — 추가 가능 원리금 = 연소득 × DSR 비율 − 기존 연간 원리금. 이 금액을 신규 대출 조건(금리 + 스트레스 금리, 만기, 상환 방식)의 연간 상환액으로 나눠 최대 대출액을 역산합니다.</p>
-          <p><b>상환 방식</b> — 원리금균등은 월납입액 × 12, 원금균등은 1년차 원금분(대출액 ÷ 만기) + 이자로 계산합니다. 은행 실무와 같지는 않지만 방향은 일치합니다.</p>
-          <p><b>포함하지 않은 것</b> — 총부채원리금상환비율 외의 규제(LTV·총량 한도), 신용평가·담보가치, 카드론·현금서비스, 보증기관 보증 심사, 정책대출 예외는 반영하지 않았습니다. 실제 한도는 은행 심사 결과입니다.</p>
+          <p><b>상환 방식</b> — 원리금균등은 월납입액 × 12, 원금균등은 1년차 원금분(대출액 ÷ 만기) + 이자로 계산합니다. 원금균등 1년차 이자는 원금 전체에 1년 이자를 매겨, 매달 줄어드는 잔액으로 계산하는 은행보다 한도가 조금 작게 나올 수 있습니다.</p>
+          <p><b>월 상환액·총이자</b> — 한도는 심사 금리(약정금리 + 스트레스 가산)로 계산하지만, 월 상환액과 총이자는 <b>약정금리</b>로 실제 갚는 금액을 계산합니다. 원금균등의 월 상환액은 첫 달 금액이고, 총이자는 매달 원금이 줄어드는 것을 반영합니다.</p>
+          <p><b>포함하지 않은 것</b> — 총부채원리금상환비율 외의 규제(LTV·총량 한도), 차주별 DSR 적용 기준(총대출액이 1억원 이하면 차주별 DSR 40%가 적용되지 않을 수 있음), 수도권·규제지역 주택구입 주담대의 만기 상한(최장 30년), 혼합형·주기형 금리의 세부 반영률, 신용평가·담보가치, 보증기관 보증 심사, 정책대출 예외는 반영하지 않았습니다. 배우자 소득을 합산할 때 배우자 대출은 직접 더해 넣어야 합니다. 실제 한도는 은행 심사 결과입니다.</p>
           <p><b>주의</b> — 스트레스 금리의 하한·상한은 6개월마다 다시 산정되고, 지방 주담대의 2단계 유예는 2026년 12월 31일까지입니다(2027년 적용 수준은 미정). 실행 전 은행에 적용 금리와 DSR 산정 내역을 확인하세요.</p>
         </div>
       </details>
@@ -440,18 +442,18 @@
         <table>
           <caption>기존 대출 없음 · 신규 금리 4.0% · 30년 원리금균등 · 스트레스 3.0%p · DSR 40% 기준</caption>
           <thead>
-            <tr><th>연소득</th><th class="num">허용 연간 원리금</th><th class="num">최대 대출액</th><th class="num">월 상환액</th><th class="num">30년 총이자</th></tr>
+            <tr><th>연소득</th><th class="num">허용 연간 원리금</th><th class="num">최대 대출액</th><th class="num">월 상환액(4.0%)</th><th class="num">30년 총이자(4.0%)</th></tr>
           </thead>
           <tbody>
-            <tr><td>4,000만원</td><td class="num">16,000,000원</td><td class="num">2억 41만원</td><td class="num">1,333,333원</td><td class="num">2억 7,959만원</td></tr>
-            <tr><td>5,000만원</td><td class="num">20,000,000원</td><td class="num">2억 5,051만원</td><td class="num">1,666,667원</td><td class="num">3억 4,949만원</td></tr>
-            <tr><td>6,000만원</td><td class="num">24,000,000원</td><td class="num">3억 62만원</td><td class="num">2,000,000원</td><td class="num">4억 1,938만원</td></tr>
-            <tr><td>8,000만원</td><td class="num">32,000,000원</td><td class="num">4억 82만원</td><td class="num">2,666,667원</td><td class="num">5억 5,918만원</td></tr>
-            <tr><td>1억원</td><td class="num">40,000,000원</td><td class="num">5억 103만원</td><td class="num">3,333,333원</td><td class="num">6억 9,897만원</td></tr>
+            <tr><td>4,000만원</td><td class="num">16,000,000원</td><td class="num">2억 41만원</td><td class="num">956,788원</td><td class="num">1억 4,403만원</td></tr>
+            <tr><td>5,000만원</td><td class="num">20,000,000원</td><td class="num">2억 5,051만원</td><td class="num">1,195,986원</td><td class="num">1억 8,004만원</td></tr>
+            <tr><td>6,000만원</td><td class="num">24,000,000원</td><td class="num">3억 62만원</td><td class="num">1,435,183원</td><td class="num">2억 1,605만원</td></tr>
+            <tr><td>8,000만원</td><td class="num">32,000,000원</td><td class="num">4억 82만원</td><td class="num">1,913,577원</td><td class="num">2억 8,807만원</td></tr>
+            <tr><td>1억원</td><td class="num">40,000,000원</td><td class="num">5억 103만원</td><td class="num">2,391,971원</td><td class="num">3억 6,008만원</td></tr>
           </tbody>
         </table>
       </div>
-      <p>스트레스 금리 3.0%p가 붙으면 심사 금리는 7.0%가 되고, 월 상환액은 4.0%로 실제 갚는 금액입니다. 기존 대출이 1,000만원만 있어도 최대 한도는 약 1억 2,500만원 줄어듭니다(연소득 6,000만원 기준).</p>
+      <p>스트레스 금리 3.0%p가 붙으면 한도를 정하는 심사 금리는 7.0%가 되지만, 월 상환액과 총이자는 약정금리 4.0%로 실제 갚는 금액입니다. 기존 대출이 1,000만원만 있어도 최대 한도는 약 1억 2,500만원 줄어듭니다(연소득 6,000만원 기준).</p>
     </section>
 <!-- GROWTH:SCENARIO-END -->
     <section class="prose" id="read-result" style="margin-top:20px;">
@@ -465,7 +467,7 @@
             <tr><td><b>여유 있음</b></td><td>현재 DSR &lt; 규제비율의 80%</td><td>추가 대출 여력이 있습니다. 다만 총량 한도·LTV가 먼저 걸릴 수 있습니다.</td></tr>
             <tr><td><b>한도 임박</b></td><td>현재 DSR ≥ 규제비율의 80%</td><td>추가 대출이 가능해도 금액이 작습니다. 소액 대출을 갚아 DSR을 낮추는 편이 효과적입니다.</td></tr>
             <tr><td><b>한도 없음</b></td><td>기존 원리금 ≥ 연소득 × DSR 비율</td><td>지금은 추가 대출이 어렵습니다. 기존 대출 정리나 만기 연장이 먼저입니다.</td></tr>
-            <tr><td><b>입력 대기</b></td><td>연소득 미입력</td><td>연소득을 넣어야 계산이 시작됩니다.</td></tr>
+            <tr><td><b>입력 대기</b></td><td>연소득 또는 신규 대출 금리 미입력</td><td>연소득과 신규 대출 금리를 넣어야 계산이 시작됩니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -477,7 +479,7 @@
 
     <section class="prose" id="examples" style="margin-top:16px;">
       <h2>사례 — 연소득 6,000만원, 기존 원리금 1,560만원</h2>
-      <p>주담대 1,200만원, 신용대출 300만원, 마이너스통장 이자 60만원을 갚고 있는 직장인이 DSR 40%로 신규 대출을 받는다고 가정합니다.</p>
+      <p>주담대 1,200만원, 신용대출 300만원, 마이너스통장 60만원(모두 DSR 기준 연 원리금)을 갚고 있는 직장인이 DSR 40%로 신규 대출을 받는다고 가정합니다.</p>
       <div class="table-wrap">
         <table>
           <caption>계산기로 확인한 사례(원 단위)</caption>
@@ -488,12 +490,12 @@
             <tr><td>적용 금리 (4.0% 기준)</td><td class="num">7.0%</td><td class="num">4.0%</td></tr>
             <tr><td>허용 연간 원리금</td><td class="num">840만원</td><td class="num">840만원</td></tr>
             <tr><td>최대 대출액 (30년 원리금균등)</td><td class="num">1억 521만원</td><td class="num">1억 4,662만원</td></tr>
-            <tr><td>월 상환액</td><td class="num">70만원</td><td class="num">70만원</td></tr>
-            <tr><td>30년 총이자</td><td class="num">1억 4,678만원</td><td class="num">1억 815만원</td></tr>
+            <tr><td>월 상환액 (약정금리 4.0%)</td><td class="num">약 50만원</td><td class="num">70만원</td></tr>
+            <tr><td>30년 총이자 (약정금리 4.0%)</td><td class="num">7,562만원</td><td class="num">1억 538만원</td></tr>
           </tbody>
         </table>
       </div>
-      <p>수도권 주담대에 붙는 스트레스 3.0%p 때문에 한도가 <b>약 4,141만원</b> 줄었습니다(1억 4,662만원 → 1억 521만원). 같은 조건에서 상환 방식을 원금균등으로 바꾸면 한도는 <b>8,129만원</b>까지 내려갑니다. 1년차에 원금을 30년으로 나눠 갚아야 하기 때문입니다. 지방 비규제 지역(0.75%p)이라면 한도는 1억 3,419만원으로, 감소 폭이 약 1,240만원에 그칩니다.</p>
+      <p>수도권 주담대에 붙는 스트레스 3.0%p 때문에 한도가 <b>약 4,141만원</b> 줄었습니다(1억 4,662만원 → 1억 521만원). 한도는 심사 금리 7.0%로 정해지지만 실제로 갚는 돈은 약정금리 4.0%라, 월 상환액은 약 50만원으로 허용액(월 70만원)보다 작습니다. 같은 조건에서 상환 방식을 원금균등으로 바꾸면 한도는 <b>8,129만원</b>까지 내려갑니다. 1년차에 원금을 30년으로 나눠 갚아야 하기 때문입니다. 지방 비규제 지역(0.75%p)이라면 한도는 1억 3,419만원으로, 감소 폭이 약 1,240만원에 그칩니다.</p>
       <p>반대로 기존 대출이 1,700만원(DSR 28.3%)이라면 허용 원리금은 700만원으로 줄어 한도도 함께 줄어듭니다. <b>기존 연 원리금 100만원이 신규 한도 약 1,250만원을 지웁니다</b>(30년·7.0% 기준). 소액 대출 정리가 한도 회복에 효과적인 이유입니다.</p>
     </section>
 
@@ -534,11 +536,11 @@
         <details>
           <summary><span class="q">Q</span>연소득 5,000만원이면 대출을 얼마나 받을 수 있나요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>기존 대출이 없고 금리 4.0%, 30년 원리금균등, 스트레스 3.0%p, DSR 40% 기준으로 최대 <b>250,512,613원</b>까지 가능합니다. 심사 금리는 7.0%로 계산되고 월 상환액은 1,666,667원입니다.</p>
+            <p>기존 대출이 없고 금리 4.0%, 30년 원리금균등, 스트레스 3.0%p, DSR 40% 기준으로 최대 <b>250,512,613원</b>까지 가능합니다. 한도는 심사 금리 7.0%(4.0% + 가산 3.0%p)로 계산하고, 실제로 갚는 월 상환액은 약정금리 4.0% 기준 1,195,986원입니다.</p>
           </div>
         </details>
         <details>
-          <summary><span class="q">Q</span>기존 대출이 1,000만원 있으면 한도가 얼마나 줄어드나요?<span class="chev">▾</span></summary>
+          <summary><span class="q">Q</span>기존 연 원리금이 1,000만원 있으면 한도가 얼마나 줄어드나요?<span class="chev">▾</span></summary>
           <div class="a">
             <p>연소득 6,000만원 기준으로 기존 대출이 없으면 최대 300,615,136원이지만, 연 원리금 1,000만원이 있으면 <b>175,358,829원</b>로 줄어듭니다. 약 125,256,307원 감소하는 셈입니다.</p>
           </div>
@@ -685,20 +687,26 @@ function dsEvaluate(cfg){
   var max = dsMaxLoan(allowed, rate, years, method);
   var currentDsr = income > 0 ? existing / income * 100 : 0;
   var maxLoan = allowed > 0 ? max.loan : 0;
-  var monthly = maxLoan * max.factor / 12;
+  /* 한도는 심사 금리(가산 포함), 월 상환액·총이자는 약정금리로 실제 갚는 금액
+     (원금균등은 첫 달 상환액 = 원금/개월 + 원금 × 약정금리/12) */
+  var payFactor = dsFactor(baseRate, years, method);
+  var monthly = maxLoan * payFactor / 12;
 
   var out = {
     income: income, ratio: ratio, existing: existing, baseRate: baseRate, stress: stress, rate: rate,
     years: years, method: method, currentDsr: currentDsr, allowed: allowed,
     maxLoan: maxLoan, monthly: monthly, factor: max.factor,
     totalInterest: 0, afterDsr: income > 0 ? (existing + Math.max(0, allowed)) / income * 100 : 0,
-    verdict: 'empty'
+    verdict: 'empty', needRate: false
   };
   if (maxLoan > 0){
     if (method === 'annuity') out.totalInterest = monthly * years * 12 - maxLoan;
-    else out.totalInterest = maxLoan * rate / 100 * (years + 1) / 2;
+    /* 원금균등: 매달 원금이 줄어드는 월 단위 총이자 */
+    else out.totalInterest = maxLoan * baseRate / 1200 * (years * 12 + 1) / 2;
   }
   if (income <= 0) return out;
+  /* 금리를 비우면 0%로 계산하지 않고 입력 대기 */
+  if (!(baseRate > 0)){ out.needRate = true; return out; }
   if (allowed <= 0) out.verdict = 'over';
   else if (currentDsr >= ratio * 0.8) out.verdict = 'tight';
   else out.verdict = 'ok';
@@ -779,14 +787,14 @@ function dsMan(n){
 
     el.verdict.className = 'calc-verdict ' + v[0];
     if (r.verdict === 'empty'){
-      el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + v[2] +
-        '</span><span class="v-desc">연소득과 기존 대출 원리금을 넣으면 현재 DSR과 최대 대출액이 계산됩니다.</span>';
+      el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + (r.needRate ? '신규 대출 금리를 입력하세요' : v[2]) +
+        '</span><span class="v-desc">' + (r.needRate ? '받으려는 대출의 약정금리(연 %)를 넣으면 스트레스 가산을 더해 한도를 계산합니다.' : '연소득과 기존 대출 원리금을 넣으면 현재 DSR과 최대 대출액이 계산됩니다.') + '</span>';
       el.resNow.className = 'calc-res';
       el.resNow.innerHTML = '<div class="r-head">현재 DSR</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
       el.resMax.className = 'calc-res';
       el.resMax.innerHTML = '<div class="r-head">신규 대출 한도</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
       el.summary.innerHTML = '<div><dt>적용 DSR 비율</dt><dd>' + r.ratio + '%</dd></div><div class="total"><dt>최대 대출액</dt><dd>—</dd></div>';
-      el.stressBody.innerHTML = '<table class="calc-table"><tbody><tr><td>연소득을 입력하면 비교표가 만들어집니다.</td></tr></tbody></table>';
+      el.stressBody.innerHTML = '<table class="calc-table"><tbody><tr><td>연소득과 신규 대출 금리를 입력하면 비교표가 만들어집니다.</td></tr></tbody></table>';
       el.basisBody.innerHTML = '';
       return;
     }
@@ -814,9 +822,9 @@ function dsMan(n){
     el.resMax.className = 'calc-res';
     el.resMax.innerHTML = '<div class="r-head">신규 대출 한도</div><dl>'
       + '<div><dt>최대 대출액</dt><dd class="big">' + dsMan(r.maxLoan) + '</dd></div>'
-      + '<div><dt>월 상환액</dt><dd>' + dsWon(r.monthly) + '</dd></div>'
+      + '<div><dt>' + (r.method === 'equal' ? '첫 달 상환액' : '월 상환액') + ' (약정 ' + r.baseRate.toFixed(2) + '%)</dt><dd>' + dsWon(r.monthly) + '</dd></div>'
       + '<div><dt>추가 가능 원리금</dt><dd>' + dsMan(Math.max(0, r.allowed)) + '</dd></div>'
-      + '<div><dt>30년 총이자</dt><dd>' + dsMan(r.totalInterest) + '</dd></div>'
+      + '<div><dt>' + r.years + '년 총이자 (약정금리)</dt><dd>' + dsMan(r.totalInterest) + '</dd></div>'
       + '</dl>';
 
     var sum = '';
@@ -827,7 +835,7 @@ function dsMan(n){
     sum += '<div class="total"><dt>최대 신규 대출액</dt><dd class="pos">' + dsWon(r.maxLoan) + '</dd></div>';
     el.summary.innerHTML = sum;
 
-    var sb = '<table class="calc-table"><thead><tr><th>가산금리</th><th>적용 금리</th><th>최대 대출액</th><th>월 상환액</th></tr></thead><tbody>';
+    var sb = '<table class="calc-table"><thead><tr><th>가산금리</th><th>심사 금리</th><th>최대 대출액</th><th>월 상환액(약정금리)</th></tr></thead><tbody>';
     [0, 0.75, 1.2, 1.5, 2.4, 3].forEach(function(st){
       var s = dsScenario(cfg, st, cfg.method);
       sb += '<tr><td>' + st.toFixed(2) + '%p' + (st === cfg.stress ? ' (현재)' : '') + '</td><td>' + s.rate.toFixed(2) + '%</td><td>'
@@ -889,7 +897,7 @@ function dsMan(n){
     var text = 'DSR 한도 계산\n'
       + '· 연소득 ' + dsWon(r.income) + ' / 기존 원리금 ' + dsWon(r.existing) + ' → 현재 DSR ' + r.currentDsr.toFixed(1) + '%\n'
       + '· 규제 ' + r.ratio + '%, 허용 원리금 ' + dsWon(r.allowed) + '\n'
-      + '· 금리 ' + r.rate.toFixed(2) + '%(' + r.stress.toFixed(2) + '%p 가산) ' + r.years + '년 → 최대 ' + dsWon(r.maxLoan) + ', 월 ' + dsWon(r.monthly) + '\n'
+      + '· 심사 금리 ' + r.rate.toFixed(2) + '%(' + r.stress.toFixed(2) + '%p 가산) ' + r.years + '년 → 최대 ' + dsWon(r.maxLoan) + ', 월 ' + dsWon(r.monthly) + '(약정 ' + r.baseRate.toFixed(2) + '%)\n'
       + '· 판정: ' + VERDICT[r.verdict][2] + '\n'
       + '결과 링크: https://usefulkit.kr/dsr-limit.html\n킷랩(KitLab) 생활 계산기';
     function fallback(){

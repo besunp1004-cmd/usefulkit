@@ -75,7 +75,7 @@
       "name": "월 얼마를 써야 이그제큐티브가 본전인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "연회비 차액 43,000원을 2%로 나누면 연 2,150,000원, 월 179,167원입니다. 이 금액은 부가세·할인쿠폰을 제외한 기준이라, 영수증 합계로 보면 연 약 236만 5천원, 월 약 19만 7천원을 써야 합니다."
+        "text": "연회비 차액 43,000원을 2%로 나누면 연 2,150,000원, 월 179,167원입니다. 리워드는 1원 단위로 올림해 계산하므로 정확히는 연 2,149,951원(월 179,163원)부터 43,000원이 채워집니다. 이 금액은 부가세·할인쿠폰을 제외한 기준이라, 영수증 합계로 보면 연 약 236만 5천원, 월 약 19만 7천원을 써야 합니다(모든 품목이 과세품일 때)."
       }
     },
     {
@@ -266,8 +266,8 @@
           <tbody>
             <tr><td>연회비</td><td class="num">43,000원</td><td class="num">86,000원</td></tr>
             <tr><td>연간 구매액 2% 리워드</td><td class="num">없음</td><td class="num">최대 1,200,000원</td></tr>
-            <tr><td>손익분기 구매액(부가세 제외)</td><td class="num">—</td><td class="num">2,150,000원</td></tr>
-            <tr><td>같은 금액(월 환산)</td><td class="num">—</td><td class="num">월 179,167원</td></tr>
+            <tr><td>손익분기 구매액(부가세 제외)</td><td class="num">—</td><td class="num">약 215만원</td></tr>
+            <tr><td>같은 금액(월 환산)</td><td class="num">—</td><td class="num">월 약 17만 9천원</td></tr>
             <tr><td>가족회원 1인 추가</td><td class="num">가능</td><td class="num">가능</td></tr>
           </tbody>
         </table>
@@ -460,8 +460,9 @@
         <div style="margin-top:12px;">
           <p><b>적용 기준</b> — 코스트코 코리아 회원권 연회비(골드스타 43,000원·이그제큐티브 86,000원), 2% 리워드(부가세·할인쿠폰 제외 구매액의 2%, 1원 절상, 연 최대 1,200,000원, 약관 시행일 2025년 5월 1일), 현대카드 코스트코 리워드 포인트(2026년 3월 가이드북 — 매장 2%·온라인몰 3%, 전월 이용금액 50만원 이상, 미달 1%, 연 50만 포인트 한도).</p>
           <p><b>결제 수단 계산</b> — 카드 혜택은 결제액(영수증 금액, 부가세 포함)에 적립률을 곱해 1원·1P 미만을 버립니다. 일반 현대카드는 입력한 적립률을 그대로 쓰고(최대 10%), 실적 구간·월 한도·카드 연회비는 반영하지 않습니다. 현금·계좌이체는 카드 혜택 0원입니다.</p>
-          <p><b>부가세 환산</b> — 영수증 금액을 1.1로 나눠 부가세 제외 금액을 추정합니다. 실제로는 품목별 과세·면세 비중에 따라 차이가 날 수 있습니다.</p>
-          <p><b>포함하지 않은 것</b> — 배송비, 반품, 쿠폰 할인, 주차·주유 혜택, 비즈니스 회원권, 애드온 회원, 카드 연회비와 카드별 실적·한도(코스트코 리워드 현대카드는 코스트코 연간 이용액 30만원 이상이면 차년도 연회비가 면제되는 조건이 안내되어 있습니다. 일반 현대카드의 적립 한도는 카드마다 달라 계산에 넣지 않았습니다).</p>
+          <p><b>부가세 환산</b> — 영수증 금액을 1.1로 나눠 부가세 제외 금액을 추정합니다. 실제로는 품목별 과세·면세 비중에 따라 차이가 납니다. 신선식품처럼 <b>부가세가 없는 면세품</b>이 많으면 리워드가 계산보다 커집니다(예: 월 19만원 중 절반이 면세품이면 리워드 43,528원으로 본전을 넘지만, 계산기는 41,455원으로 봅니다). 이럴 땐 면세품 금액은 그대로, 과세품만 1.1로 나눠 합친 금액을 '부가세 제외'로 넣으세요.</p>
+          <p><b>포함하지 않은 것</b> — 배송비, 반품, 쿠폰 할인, 주차·주유 혜택, 비즈니스 회원권, 애드온 회원, 카드 연회비와 카드별 실적·한도(코스트코 리워드 현대카드는 코스트코 연간 이용액 30만원 이상이면 차년도 연회비가 면제되는 조건이 안내되어 있습니다. 일반 현대카드의 적립 한도는 카드마다 달라 계산에 넣지 않았습니다). 카드 적립은 실제 결제액 기준이라, 금액을 <b>부가세 제외로 넣으면 카드 혜택은 실제보다 작게</b> 나옵니다. 전월 실적은 12개월 모두 같다고 보고 계산하므로, 일부 달만 채우면 실제 적립은 두 값 사이입니다.</p>
+          <p><b>첫 리워드</b> — 계산기는 12개월치 적립을 보여 줍니다. 리워드는 회원권 만료 3개월 전까지 쌓인 금액으로 발행되므로, 처음 가입한 해에 실제로 받는 첫 리워드는 이보다 작을 수 있습니다(예: 9개월치만 잡히면 약 4분의 3).</p>
           <p><b>주의</b> — 회원권 조건과 리워드 정책은 코스트코가 바꿀 수 있습니다. 가입·갱신 전에 코스트코 공식 약관과 매장 회원데스크 안내를 확인하세요.</p>
         </div>
       </details>
@@ -502,21 +503,21 @@
           </thead>
           <tbody>
             <tr><td><b>여유 있게 이득</b></td><td>리워드 ≥ 86,000원</td><td>연회비 차액의 두 배 이상을 리워드로 받습니다. 이그제큐티브가 확실히 유리합니다.</td></tr>
-            <tr><td><b>본전 넘김</b></td><td>43,000원 ≤ 리워드 &lt; 86,000원</td><td>차액은 회수했습니다. 지출이 유지될 가능성이 높다면 유지할 만합니다.</td></tr>
-            <tr><td><b>조금 못 미침</b></td><td>21,500원 ≤ 리워드 &lt; 43,000원</td><td>연 1~2만원 차이입니다. 지출이 조금만 늘거나 줄어도 결론이 뒤집힙니다.</td></tr>
+            <tr><td><b>본전 넘김</b></td><td>43,000원 &lt; 리워드 &lt; 86,000원 (정확히 43,000원이면 '본전')</td><td>차액은 회수했습니다. 지출이 유지될 가능성이 높다면 유지할 만합니다.</td></tr>
+            <tr><td><b>조금 못 미침</b></td><td>21,500원 ≤ 리워드 &lt; 43,000원</td><td>골드스타보다 손해지만 그 폭이 연 21,500원 미만입니다. 지출이 조금만 늘거나 줄어도 결론이 뒤집힙니다.</td></tr>
             <tr><td><b>손해</b></td><td>리워드 &lt; 21,500원</td><td>43,000원을 더 내고 리워드는 절반도 못 받습니다. 골드스타가 낫습니다.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout tip">
         <span class="callout-title">'조금 못 미침' 구간이 가장 애매합니다</span>
-        연 2만원 차이라면 계산보다 <b>앞으로 12개월의 지출 계획</b>과 <b>리워드를 실제로 쓸 수 있는지</b>로 결정하는 편이 낫습니다. 반대로 리워드가 21,500원보다 적다면 금액만으로는 골드스타가 확실히 유리합니다.
+        손해가 연 2만원 안팎이라면 계산보다 <b>앞으로 12개월의 지출 계획</b>과 <b>리워드를 실제로 쓸 수 있는지</b>로 결정하는 편이 낫습니다. 반대로 리워드가 21,500원보다 적다면 금액만으로는 골드스타가 확실히 유리합니다.
       </div>
 
       <h2 id="downgrade">다운그레이드할까, 유지할까</h2>
       <p>이미 이그제큐티브를 쓰고 있다면 판단 시점이 따로 있습니다. 리워드는 <b>회원권 만료 3개월 전까지 쌓인 금액</b>으로 발행되므로, 그 시점에 쌓인 금액이 43,000원을 넘는지가 기준입니다. 넘으면 유지, 못 넘으면 만료 전에 정리하는 편이 낫습니다.</p>
       <ul>
-        <li><b>다운그레이드하면</b> 추가로 낸 연회비 43,000원은 환불되지만, <b>아직 발행되지 않은 적립 리워드는 소멸</b>합니다. 다시 올려도 복구되지 않습니다.</li>
+        <li><b>다운그레이드하면</b> 업그레이드할 때 낸 차액(회원 기간 중간에 올렸다면 남은 기간만큼 비례로 낸 금액, 예: 6개월 남기고 올렸다면 21,500원)은 환불되지만, <b>아직 발행되지 않은 적립 리워드는 소멸</b>합니다. 다시 올려도 복구되지 않습니다.</li>
         <li><b>이미 발행된 리워드</b>는 등급과 무관하게 유지되고, 매장에서 쓸 수 있습니다. 다운그레이드 전에 먼저 쓰는 편이 안전합니다.</li>
         <li><b>카드 혜택</b>(코스트코 리워드 포인트·일반 현대카드 포인트)은 회원 등급과 무관하므로, 다운그레이드해도 그대로 쌓이고 쓸 수 있습니다.</li>
       </ul>
@@ -530,7 +531,7 @@
         <details open>
           <summary><span class="q">Q</span>월 얼마를 써야 이그제큐티브가 본전인가요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>연회비 차액 43,000원을 2%로 나누면 <b>연 2,150,000원</b>, 월 <b>179,167원</b>입니다. 이 금액은 부가세·할인쿠폰을 제외한 기준이라, 영수증 합계로 보면 연 약 236만 5천원, 월 약 19만 7천원을 써야 합니다.</p>
+            <p>연회비 차액 43,000원을 2%로 나누면 <b>연 2,150,000원</b>, 월 <b>179,167원</b>입니다. 리워드는 1원 단위로 올림해 계산하므로 정확히는 연 2,149,951원(월 179,163원)부터 43,000원이 채워집니다. 이 금액은 부가세·할인쿠폰을 제외한 기준이라, 영수증 합계로 보면 연 약 236만 5천원, 월 약 19만 7천원을 써야 합니다(모든 품목이 과세품일 때).</p>
           </div>
         </details>
         <details>
@@ -731,7 +732,8 @@ function ccMan(won){
 /* 이그제큐티브 2% 리워드: 부가세 제외 구매액 기준, 1원 절상, 연 한도 */
 function ccReward(baseWon){
   var raw = Math.max(0, baseWon || 0) * CC_RATE;
-  var rounded = Math.ceil(raw);
+  /* 소수점 오차(예: 2,150,000 × 0.02 = 43000.000…1)로 1원 더 올림하지 않도록 보정 */
+  var rounded = Math.ceil(raw - 1e-6);
   return { raw: raw, amount: Math.min(CC_REWARD_CAP, rounded), capped: raw > CC_REWARD_CAP };
 }
 
@@ -752,14 +754,14 @@ function ccCardBenefit(kind, grossWon, opts){
     var gRate = ccRate(opts.rate, CC_GEN_MAX);
     var gRaw = gross * gRate;
     return { kind:'general', label:'일반 현대카드', unit:'원',
-             rate:gRate, raw:gRaw, amount:Math.floor(gRaw), capped:false };
+             rate:gRate, raw:gRaw, amount:Math.floor(gRaw + 1e-6), capped:false };
   }
   if (kind === 'hyundai'){
     var share = ccRate(opts.onlineShare, 1);
     var hRate = opts.met ? (CC_HY_STORE * (1 - share) + CC_HY_ONLINE * share) : CC_HY_BASE;
     var hRaw = gross * hRate;
     return { kind:'hyundai', label:'코스트코 리워드 현대카드', unit:'P',
-             rate:hRate, raw:hRaw, amount:Math.min(CC_HY_CAP, Math.floor(hRaw)), capped:hRaw > CC_HY_CAP };
+             rate:hRate, raw:hRaw, amount:Math.min(CC_HY_CAP, Math.floor(hRaw + 1e-6)), capped:hRaw > CC_HY_CAP };
   }
   return { kind:'cash', label:'현금·계좌이체', unit:'원', rate:0, raw:0, amount:0, capped:false };
 }
@@ -779,11 +781,14 @@ function ccEvaluate(cfg){
   var rew = ccReward(annualBase);
   var feeDiff = CC_EXEC_FEE - CC_GOLD_FEE;
   var net = rew.amount - feeDiff;
-  var beBaseAnnual = Math.ceil(feeDiff / CC_RATE);                 // 2,150,000
-  var beGrossAnnual = Math.ceil(beBaseAnnual * CC_VAT);            // 2,365,000
-  var beBaseMonthly = Math.ceil(beBaseAnnual / 12);                // 179,167
-  var beGrossMonthly = Math.ceil(beGrossAnnual / 12);              // 197,084
-  var gap = Math.max(0, beBaseAnnual - annualBase);
+  /* 손익분기: 1원 절상 리워드가 연회비 차액에 닿는 최소 금액
+     부가세 제외 연 2,149,951원 · 월 179,163원 / 영수증 기준 연 2,364,946원 · 월 197,079원 */
+  var beBaseAnnual = Math.floor((feeDiff - 1) / CC_RATE + 1e-6) + 1;
+  var beGrossAnnual = Math.ceil((beBaseAnnual - 0.5) * CC_VAT - 1e-6);
+  var beBaseMonthly = Math.ceil(beBaseAnnual / 12 - 1e-9);
+  var beGrossMonthly = Math.ceil(beGrossAnnual / 12 - 1e-9);
+  /* 본전까지 더 써야 할 금액: 입력한 기준(영수증 금액 입력이면 영수증 기준)으로 */
+  var gap = cfg.vatIncluded ? Math.max(0, beGrossAnnual - annualGross) : Math.max(0, beBaseAnnual - annualBase);
   var card = ccCardBenefit(method, annualGross, {
     rate: cfg.cardRate != null ? cfg.cardRate : cfg.genRate,
     met: !!cfg.hyundaiMet,
@@ -807,7 +812,8 @@ function ccEvaluate(cfg){
   };
   if (monthly <= 0) return out;
   if (net >= feeDiff) out.verdict = 'strong';
-  else if (net >= 0) out.verdict = 'ok';
+  else if (net > 0) out.verdict = 'ok';
+  else if (net === 0) out.verdict = 'same';
   else if (rew.amount >= feeDiff / 2) out.verdict = 'near';
   else out.verdict = 'below';
   return out;
@@ -877,7 +883,8 @@ function ccEvaluate(cfg){
   var VERDICT = {
     strong: ['is-good', '여유 있게 이득', '이그제큐티브가 확실히 유리합니다', '리워드가 연회비 차액의 두 배 이상입니다.'],
     ok: ['is-good', '본전 넘김', '이그제큐티브가 이득입니다', '리워드로 연회비 차액을 회수했습니다.'],
-    near: ['is-tight', '조금 못 미침', '거의 본전입니다', '차이가 1~2만원 수준입니다. 지출이 조금만 바뀌어도 결론이 뒤집힙니다.'],
+    same: ['is-tight', '본전', '두 회원권의 이득이 같습니다', '리워드가 연회비 차액과 정확히 같습니다. 조금만 더 쓰면 이그제큐티브가 유리합니다.'],
+    near: ['is-tight', '조금 못 미침', '거의 본전입니다', '리워드가 연회비 차액의 절반은 넘습니다. 지출이 조금만 바뀌어도 결론이 뒤집힙니다.'],
     below: ['is-bad', '손해', '골드스타가 낫습니다', '더 낸 연회비를 리워드로 절반도 못 건집니다.']
   };
 
@@ -906,7 +913,7 @@ function ccEvaluate(cfg){
     var v = VERDICT[r.verdict];
     el.verdict.className = 'calc-verdict ' + v[0];
     el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + v[2] + '</span><span class="v-desc">' + v[3]
-      + (r.achieved ? '' : ' 지금 지출로는 연 ' + ccWon(r.gap) + '(월 ' + ccWon(r.gapMonthly) + ')이 부족합니다.') + '</span>';
+      + (r.achieved ? '' : ' 지금은 골드스타보다 연 ' + ccWon(-r.net) + ' 손해이고, ' + (r.vatIncluded ? '영수증 기준 ' : '') + '연 ' + ccWon(r.gap) + '(월 ' + ccWon(r.gapMonthly) + ')을 더 쓰면 본전입니다.') + '</span>';
 
     el.resReward.className = 'calc-res';
     el.resReward.innerHTML = '<div class="r-head">1년 2% 리워드' + (r.rewardCapped ? ' · 한도 도달' : '') + '</div><dl>'

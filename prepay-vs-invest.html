@@ -259,7 +259,7 @@
         <div class="calc-field">
           <label class="calc-label" for="pp-fund">여유자금 (상환할 금액)</label>
           <div class="calc-input"><input id="pp-fund" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span class="calc-unit">만원</span></div>
-          <p class="calc-tip">비상자금을 남기고 실제로 쓸 수 있는 금액을 넣으세요.</p>
+          <p class="calc-tip">비상자금을 남기고 실제로 쓸 수 있는 금액을 넣으세요. 대출 잔액보다 많이 넣으면 갚을 수 없는 몫까지 이자 절감으로 계산되니, 잔액 이하로 넣으세요.</p>
         </div>
         <div class="calc-grid2">
           <div class="calc-field">
@@ -271,6 +271,11 @@
             <div class="calc-input calc-input-sm"><input id="pp-feeRate" type="number" inputmode="decimal" min="0" max="10" step="0.01" placeholder="0"><span class="calc-unit">%</span></div>
             <p class="calc-tip">면제라면 0으로 두세요. 2025년 1월 개편 뒤 은행 주담대는 대체로 0.5~0.7%대입니다.</p>
           </div>
+        </div>
+        <div class="calc-field calc-mt">
+          <label class="calc-label" for="pp-feeRatio">수수료 적용 비율 (잔존일수 ÷ 대출기간)</label>
+          <div class="calc-input calc-input-sm"><input id="pp-feeRatio" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="100"><span class="calc-unit">%</span></div>
+          <p class="calc-tip">예: 3년 약정 중 1년 남았으면 약 33%. 비우면 100%(수수료율 전액, 가장 불리한 경우)로 계산합니다.</p>
         </div>
         <div class="calc-grid2 calc-mt">
           <div class="calc-field">
@@ -300,11 +305,15 @@
             <label class="calc-label" for="pp-tax">이자 과세</label>
             <div class="calc-input calc-input-sm"><select id="pp-tax">
               <option value="normal" selected>일반과세 15.4%</option>
+              <option value="prefer">세금우대 9.5%</option>
+              <option value="union14">조합 예탁금 1.4% (2025년까지 가입, 또는 2028년까지 가입한 총급여 7천만원 이하 등)</option>
+              <option value="union59">조합 예탁금 5.9% (2026년 가입, 소득 기준 넘는 경우)</option>
+              <option value="union95">조합 예탁금 9.5% (2027년 이후 가입, 소득 기준 넘는 경우)</option>
               <option value="none">비과세 0%</option>
             </select></div>
           </div>
         </div>
-        <p class="calc-tip">투자와 비교하려면 기대수익률을 넣되, 손실 가능성과 과세 방식이 다르다는 점을 감안하세요.</p>
+        <p class="calc-tip">조합 예탁금은 1인 3,000만원, 비과세종합저축은 5,000만원까지만 낮은 세율이고 넘는 몫은 15.4%로 계산합니다(세율 기준은 예적금 이자 계산기와 같습니다). 예금처럼 처음에 한 번에 넣는 경우 기준이라, 매달 붓는 적금이면 이자가 거의 절반으로 줄어듭니다. 투자와 비교하려면 기대수익률을 넣되, 손실 가능성과 과세 방식이 다르다는 점을 감안하세요.</p>
       </section>
 
       <section class="calc-card calc-card-result">
@@ -344,10 +353,10 @@
       <details class="calc-card calc-basis">
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
-          <p><b>계산 방식</b> — 중도상환 순이익 = 여유자금 × 대출금리 × 기간 − 여유자금 × 수수료율. 예치 순이익 = 여유자금 × 예금금리 × 기간 × (1 − 이자소득세율). 기간은 비교 기간과 대출 잔여기간 중 짧은 쪽입니다.</p>
-          <p><b>손익분기 예금금리</b> — 두 순이익이 같아지는 세전 예금금리입니다. 수수료율이 클수록, 세율이 높을수록 손익분기 금리가 올라갑니다.</p>
-          <p><b>포함하지 않은 것</b> — 실제 중도상환수수료의 잔존일수 비례 계산, 원리금균등 상환에 따른 이자 감소의 체감(단리 근사), 금리 변동, 예금 만기 구조(적립식), 금융소득종합과세, 인출·재예치 비용은 반영하지 않았습니다.</p>
-          <p><b>주의</b> — 대출 이자 절감은 단리 근사로 계산했습니다. 원리금균등 대출을 일부 상환하면 실제 절감액은 상환 시점과 방식에 따라 조금 달라집니다.</p>
+          <p><b>계산 방식</b> — 중도상환 순이익 = 여유자금 × 대출금리 × 기간 − 여유자금 × 수수료율 × 적용 비율. 예치 순이익 = 여유자금 × 예금금리 × 기간 × (1 − 이자소득세율). 기간은 비교 기간과 대출 잔여기간 중 짧은 쪽입니다.</p>
+          <p><b>손익분기 예금금리</b> — 두 순이익이 같아지는 세전 예금금리입니다. 수수료가 클수록 갚는 쪽 이득이 줄어 손익분기 금리는 <b>내려가고</b>, 세율이 높을수록 올라갑니다. 수수료가 아끼는 이자보다 크면 손익분기 금리는 없습니다(어떤 예금금리여도 예치가 낫습니다).</p>
+          <p><b>포함하지 않은 것</b> — 분할상환 대출의 이자 감소 체감(이자 절감은 만기일시상환처럼 단리로 계산해, 원리금균등·원금균등이면 실제 절감이 이보다 작습니다), 금리 변동, 적금처럼 나눠 넣는 경우, 비교 기간보다 짧은 예금의 중도해지 금리, 주택담보대출 이자 소득공제(이자가 줄면 공제도 줄어 실질 절감이 작아질 수 있음), 금융소득종합과세, 인출·재예치 비용은 반영하지 않았습니다.</p>
+          <p><b>주의</b> — 대출 이자 절감은 단리 근사로 계산했습니다. 원리금균등·원금균등 대출을 일부 상환하면 남은 기간 동안 원금이 줄어드는 만큼 실제 절감액은 이보다 작아지고(예: 잔액 3,000만원·4.2%·36개월에서 1,000만원 상환 시 단리 126만원, 원리금균등·만기 유지 약 66만원), 상환 방식에 따라 크게 달라집니다.</p>
         </div>
       </details>
 
@@ -538,6 +547,9 @@
 
 <script>
 /* PP-CORE-START */
+/* 이자 과세: 예적금 이자 계산기와 같은 세율·한도(조합 예탁금 1인 3,000만원, 비과세종합저축 5,000만원, 넘는 몫 15.4%) */
+var PP_TAX = { normal: 0.154, prefer: 0.095, union14: 0.014, union59: 0.059, union95: 0.095, none: 0 };
+var PP_TAX_LIMIT = { none: 50000000, union14: 30000000, union59: 30000000, union95: 30000000 };
 function ppEvaluate(cfg){
   cfg = cfg || {};
   var fund = Math.max(0, Math.round(cfg.fund || 0));
@@ -545,26 +557,32 @@ function ppEvaluate(cfg){
   var feeRate = Math.max(0, cfg.feeRate || 0);
   var months = Math.max(0, Math.round(cfg.months || 0));
   var yieldRate = Math.max(0, cfg.yieldRate || 0);
-  var taxRate = cfg.tax === 'none' ? 0 : 0.154;
+  var taxKey = PP_TAX.hasOwnProperty(cfg.tax) ? cfg.tax : 'normal';
+  var limit = PP_TAX_LIMIT[taxKey] || 0;
+  var share = limit > 0 && fund > limit ? limit / fund : 1;
+  /* 한도 안 몫은 고른 세율, 넘는 몫은 15.4%로 섞은 실효세율 */
+  var taxRate = PP_TAX[taxKey] * share + 0.154 * (1 - share);
+  var feeRatio = cfg.feeRatio === undefined || cfg.feeRatio === null || cfg.feeRatio === '' ? 100 : Math.min(100, Math.max(0, cfg.feeRatio));
   var years = Math.max(0.5, cfg.years || 1);
 
   var usableYears = months > 0 ? Math.min(years, months / 12) : years;
   var capped = usableYears < years - 1e-9;
 
-  var fee = fund * feeRate / 100;
+  var fee = fund * feeRate / 100 * feeRatio / 100;
   var interestSaved = fund * loanRate / 100 * usableYears;
   var prepayNet = interestSaved - fee;
   var investGross = fund * yieldRate / 100 * usableYears;
   var investTax = investGross * taxRate;
   var investNet = investGross - investTax;
   var diff = investNet - prepayNet;
-  var beYield = usableYears > 0 && taxRate < 1
-    ? (loanRate * usableYears - feeRate) / (usableYears * (1 - taxRate))
+  /* 갚는 쪽 순이익이 0 이하면 손익분기 금리 없음(음수 금리로 표시하지 않음) */
+  var beYield = usableYears > 0 && taxRate < 1 && prepayNet > 0
+    ? (loanRate * usableYears - feeRate * feeRatio / 100) / (usableYears * (1 - taxRate))
     : null;
 
   var out = {
-    fund: fund, loanRate: loanRate, feeRate: feeRate, months: months, yieldRate: yieldRate,
-    taxRate: taxRate, years: years, usableYears: usableYears, capped: capped,
+    fund: fund, loanRate: loanRate, feeRate: feeRate, feeRatio: feeRatio, months: months, yieldRate: yieldRate,
+    taxRate: taxRate, taxKey: taxKey, taxShare: share, years: years, usableYears: usableYears, capped: capped,
     fee: fee, interestSaved: interestSaved, prepayNet: prepayNet,
     investGross: investGross, investTax: investTax, investNet: investNet,
     diff: diff, beYield: beYield, verdict: 'empty'
@@ -600,7 +618,7 @@ function ppMan(n){
   if (!ROOT) return;
   function $(id){ return document.getElementById(id); }
   var el = {
-    fund: $('pp-fund'), loanRate: $('pp-loanRate'), feeRate: $('pp-feeRate'), months: $('pp-months'),
+    fund: $('pp-fund'), loanRate: $('pp-loanRate'), feeRate: $('pp-feeRate'), feeRatio: $('pp-feeRatio'), months: $('pp-months'),
     years: $('pp-years'), yield: $('pp-yield'), tax: $('pp-tax'),
     verdict: $('pp-verdict'), resPrepay: $('pp-resPrepay'), resInvest: $('pp-resInvest'),
     summary: $('pp-summary'), termBody: $('pp-termBody'), toast: $('pp-toast')
@@ -615,6 +633,7 @@ function ppMan(n){
       fund: Math.round(num(el.fund.value) * 10000),
       loanRate: num(el.loanRate.value),
       feeRate: num(el.feeRate.value),
+      feeRatio: String(el.feeRatio.value).trim() === '' ? 100 : num(el.feeRatio.value),
       months: Math.round(num(el.months.value)),
       years: parseFloat(el.years.value) || 1,
       yieldRate: num(el.yield.value),
@@ -624,7 +643,7 @@ function ppMan(n){
 
   var VERDICT = {
     prepay: ['is-good', '중도상환이 유리', '대출을 갚는 쪽이 더 이득입니다'],
-    invest: ['is-good', '예치가 유리', '예금·적금 금리가 더 높습니다'],
+    invest: ['is-good', '예치가 유리', '예금에 두는 쪽이 더 이득입니다'],
     even: ['is-tight', '차이 없음', '두 방법의 차이가 1만원 미만입니다'],
     empty: ['is-empty', '입력 대기', '여유자금을 입력하세요']
   };
@@ -652,8 +671,9 @@ function ppMan(n){
         ? '예치가 ' + ppWon(r.diff) + ' 더 유리합니다.'
         : '중도상환이 ' + ppWon(-r.diff) + ' 더 유리합니다.');
     el.verdict.innerHTML = '<span class="v-tag">' + VERDICT[r.verdict][1] + '</span><span class="v-title">' + VERDICT[r.verdict][2] +
-      '</span><span class="v-desc">' + gapText + ' ' + r.usableYears.toFixed(2) + '년 기준이며, 손익분기 예금금리는 ' +
-      (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '계산 불가') + '입니다. 현재 예금금리는 ' + r.yieldRate.toFixed(2) + '%입니다.' +
+      '</span><span class="v-desc">' + gapText + ' ' + r.usableYears.toFixed(2) + '년 기준이며, ' +
+      (r.beYield !== null ? '손익분기 예금금리는 ' + r.beYield.toFixed(2) + '%입니다' : (r.prepayNet <= 0 ? '중도상환수수료가 아끼는 이자보다 커서 손익분기 금리가 없습니다' : '손익분기 금리는 계산할 수 없습니다')) +
+      '. 현재 예금금리는 ' + r.yieldRate.toFixed(2) + '%입니다.' + (r.taxShare < 1 ? ' 낮은 세율 한도를 넘는 몫은 15.4%로 계산했습니다.' : '') +
       (r.capped ? ' 대출 잔여기간이 짧아 그 기간까지만 반영했습니다.' : '') + '</span>';
 
     el.resPrepay.className = 'calc-res';
@@ -676,24 +696,24 @@ function ppMan(n){
     sum += '<div><dt>여유자금</dt><dd>' + ppWon(r.fund) + '</dd></div>';
     sum += '<div><dt>비교 기간</dt><dd>' + r.usableYears.toFixed(2) + '년' + (r.capped ? ' (대출 잔여기간)' : '') + '</dd></div>';
     sum += '<div><dt>대출 금리 / 수수료</dt><dd>' + r.loanRate.toFixed(2) + '% / ' + r.feeRate.toFixed(2) + '%</dd></div>';
-    sum += '<div><dt>손익분기 예금금리 (세전)</dt><dd>' + (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '—') + '</dd></div>';
+    sum += '<div><dt>손익분기 예금금리 (세전)</dt><dd>' + (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '없음') + '</dd></div>';
     sum += '<div><dt>차이 (예치 − 상환)</dt><dd class="' + (r.diff >= 0 ? 'pos' : 'neg') + '">' + (r.diff >= 0 ? '+' : '−') + ppWon(Math.abs(r.diff)) + '</dd></div>';
     sum += '<div class="total"><dt>유리한 쪽</dt><dd>' + (Math.abs(r.diff) < 10000 ? '차이 없음' : (r.diff > 0 ? '예치' : '중도상환')) + '</dd></div>';
     el.summary.innerHTML = sum;
 
     var tb = '<table class="calc-table"><thead><tr><th>기간</th><th>상환 순이익</th><th>예치 세후</th><th>유리한 쪽</th></tr></thead><tbody>';
     [1, 3, 5].forEach(function(yr){
-      var s = ppEvaluate({ fund: cfg.fund, loanRate: cfg.loanRate, feeRate: cfg.feeRate, months: cfg.months, yieldRate: cfg.yieldRate, tax: cfg.tax, years: yr });
+      var s = ppEvaluate({ fund: cfg.fund, loanRate: cfg.loanRate, feeRate: cfg.feeRate, feeRatio: cfg.feeRatio, months: cfg.months, yieldRate: cfg.yieldRate, tax: cfg.tax, years: yr });
       var win = Math.abs(s.diff) < 10000 ? '차이 없음' : (s.diff > 0 ? '예치 +' + ppWon(s.diff) : '상환 +' + ppWon(-s.diff));
       tb += '<tr><td>' + yr + '년' + (s.capped ? ' (잔여 ' + s.usableYears.toFixed(1) + '년)' : '') + '</td><td>' + ppWon(s.prepayNet) + '</td><td>'
         + ppWon(s.investNet) + '</td><td>' + win + '</td></tr>';
     });
-    tb += '<tr><td>손익분기 예금금리</td><td colspan="3"><b>' + (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '—') + '</b> (현재 ' + r.yieldRate.toFixed(2) + '%)</td></tr>';
+    tb += '<tr><td>손익분기 예금금리</td><td colspan="3"><b>' + (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '없음(수수료가 더 큼)') + '</b> (현재 ' + r.yieldRate.toFixed(2) + '%)</td></tr>';
     tb += '</tbody></table>';
     el.termBody.innerHTML = tb;
   }
 
-  ['fund', 'loanRate', 'feeRate', 'months', 'yield'].forEach(function(k){ el[k].addEventListener('input', render); });
+  ['fund', 'loanRate', 'feeRate', 'feeRatio', 'months', 'yield'].forEach(function(k){ el[k].addEventListener('input', render); });
   el.years.addEventListener('change', render);
   el.tax.addEventListener('change', render);
 
@@ -714,7 +734,7 @@ function ppMan(n){
     render();
   });
   $('pp-reset').addEventListener('click', function(){
-    ['fund', 'loanRate', 'feeRate', 'months', 'yield'].forEach(function(k){ el[k].value = ''; });
+    ['fund', 'loanRate', 'feeRate', 'feeRatio', 'months', 'yield'].forEach(function(k){ el[k].value = ''; });
     el.years.value = '1';
     el.tax.value = 'normal';
     render();

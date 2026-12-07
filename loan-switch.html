@@ -84,7 +84,7 @@
       "name": "금리차가 몇 %p면 갈아탈 만한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "정해진 기준은 없고 잔액과 남은 기간이 결정합니다. 잔액 3억원·남은 20년 기준으로는 0.5%p만 벌어져도 1,900만원 안팎 차이가 나고, 잔액 5천만원·남은 2년이라면 1%p가 벌어져도 겨우 3만 5천원이 남을 정도입니다. 금리차보다 손익분기 개월 수와 남은 기간의 비교를 먼저 보세요."
+        "text": "정해진 기준은 없고 잔액과 남은 기간이 결정합니다. 잔액 3억원·남은 20년 기준으로는 0.5%p만 벌어져도 1,900만원 안팎 차이가 나고, 잔액 5천만원·남은 2년이라면 1%p가 벌어져도 겨우 3만 4천원 정도가 남습니다(원리금균등 4.6%→3.6%, 중도상환수수료 0.7% 전액, 기타비용 15만원 가정. 기타비용이 30만원이면 오히려 약 11만 6천원 손해). 금리차보다 손익분기 개월 수와 남은 기간의 비교를 먼저 보세요."
       }
     },
     {
@@ -248,8 +248,8 @@
             </tr>
             <tr>
               <td>인지세</td>
-              <td>대출약정서에 붙는 국세. 5천만원 이하는 비과세, 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원이고 <b>은행과 차주가 절반씩</b> 부담합니다.</td>
-              <td>기타비용에 포함(1억원 대출이면 약 7만 5천원)</td>
+              <td>대출약정서에 붙는 국세. 5천만원 이하는 비과세, 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원, 10억원 초과 35만원이고 <b>은행과 차주가 절반씩</b> 부담합니다.</td>
+              <td>기타비용에 포함(차주 부담: 1억원 이하 3만 5천원, 1억원 초과~10억원 이하 7만 5천원, 10억원 초과 17만 5천원)</td>
             </tr>
             <tr>
               <td>근저당 설정·말소, 감정평가, 보증료 차액</td>
@@ -264,7 +264,7 @@
         실제 중도상환수수료는 <b>잔존일수 ÷ 대출기간</b> 비율로 깎입니다. 만기를 몇 달 앞두고 갈아탄다면 수수료율이 0.8%여도 실제로는 그 절반도 안 될 수 있습니다. 그래서 이 계산기는 기본값을 <b>100%(=공시 수수료율 전액)</b>으로 두고, 정확히 알고 있을 때만 '잔존일수 비율'을 낮춰 넣도록 했습니다. 비용을 크게 잡으면 추천이 보수적으로 나오고, 손해를 이득으로 착각할 일은 없습니다.</div>
 
       <h2>손익분기 개월 수 공식</h2>
-      <p>손익분기 개월 수는 <strong>총비용 ÷ 월 상환액 차이</strong>입니다. 예를 들어 총비용이 240만원이고 매달 10만원씩 덜 낸다면 24개월, 즉 2년 뒤에 본전을 넘습니다. 남은 기간이 3년이라면 그 뒤 1년은 순이익이고, 남은 기간이 1년 6개월이라면 회수하지 못하고 끝납니다.</p>
+      <p>손익분기 개월 수는 <strong>총비용 ÷ 월 상환액 차이</strong>입니다. 예를 들어 총비용이 240만원이고 매달 10만원씩 덜 낸다면 24개월, 즉 2년 뒤에 본전을 넘습니다. 남은 기간이 3년이라면 그 뒤 1년은 순이익이고, 남은 기간이 1년 6개월이라면 회수하지 못하고 끝납니다. 매달 차이가 일정한 원리금균등·같은 기간이면 이 식 그대로이고, 원금균등이나 기간을 바꾸는 경우는 매달 납입액 차이가 달라지므로 계산기가 <b>달마다 차이를 누적해 총비용을 넘는 달</b>을 찾습니다.</p>
       <p>여기서 한 가지 주의할 점. 월 상환액 차이는 <b>상환 방식</b>에 따라 의미가 달라집니다. 원리금균등은 매달 같은 금액이라 비교가 쉽지만, 원금균등은 첫 달이 가장 많고 갈수록 줄어들며, 만기일시(전세대출에서 흔함)는 이자만 내다가 만기에 원금을 한 번에 갚습니다. 이 계산기는 선택한 방식을 그대로 시뮬레이션해 <b>첫 달 납입액</b>과 <b>월 평균 납입액</b>을 함께 보여 줍니다.</p>
 
       <h2>이런 경우 특히 계산해 볼 만합니다</h2>
@@ -342,7 +342,7 @@
           </div>
           <div class="calc-field">
             <label class="calc-label" for="ln-otherCost">인지세·설정비·보증료 등</label>
-            <div class="calc-input"><input id="ln-otherCost" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="calc-unit">만원</span></div>
+            <div class="calc-input"><input id="ln-otherCost" type="number" inputmode="numeric" step="1" placeholder="0"><span class="calc-unit">만원</span></div>
           </div>
         </div>
 
@@ -361,7 +361,7 @@
             </div>
           </div>
         </details>
-        <p class="calc-tip" style="margin-top:10px;">인지세는 1억원 초과~10억원 이하 대출이면 총 15만원 중 <b>차주 부담 7만 5천원</b>입니다. 근저당 말소·설정비는 은행 안내를 확인하세요.</p>
+        <p class="calc-tip" style="margin-top:10px;">인지세 차주 부담은 5천만원 초과~1억원 이하 3만 5천원, 1억원 초과~10억원 이하 <b>7만 5천원</b>, 10억원 초과 17만 5천원입니다. 근저당 설정·말소비, 감정평가비는 <b>내가 내는 몫만</b> 넣으세요(은행 부담분은 빼기). 보증료가 줄어드는 경우는 그만큼 빼고, 합계가 마이너스면 음수로 넣어도 됩니다.</p>
       </section>
 
       <!-- 4. 결과 -->
@@ -405,7 +405,7 @@
         <div style="margin-top:12px;">
           <p><b>계산 방식</b> — 잔액에 대해 선택한 상환 방식으로 매달 이자를 계산해 <b>만기까지 시뮬레이션</b>합니다. 원리금균등은 매달 납입액을 원 단위로 반올림하며, 마지막 달에 잔액을 정리합니다.</p>
           <p><b>중도상환수수료</b> — 잔액 × 수수료율 × 적용 비율로 계산합니다. 실제 산식은 <b>중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간)</b>이고, 대출기간이 3년을 초과하면 3년째 되는 날을 만기로 간주합니다(2025년 1월 제도개선 이후 은행 공시 기준).</p>
-          <p><b>포함하지 않은 것</b> — 금리 변동, 중도 일부 상환, 거치기간, 대출 부대수수료(취급수수료), 보증료의 연도별 변동, 세금 효과(이자비용 필요경비)는 반영하지 않았습니다. 실제 조건은 은행 상품설명서를 기준으로 확인하세요.</p>
+          <p><b>포함하지 않은 것</b> — 기존과 새 대출의 상환 방식이 다른 경우(두 대출에 같은 방식을 적용합니다), 금리 변동, 중도 일부 상환, 거치기간, 대출 부대수수료(취급수수료), 보증료의 연도별 변동, 세금 효과(이자비용 필요경비)는 반영하지 않았습니다. 실제 조건은 은행 상품설명서를 기준으로 확인하세요.</p>
           <p><b>주의</b> — 이 계산기는 참고용이며 금융 자문이 아닙니다. 대출 실행 전 은행의 <b>실질유효금리</b>와 총 부대비용 안내를 확인하시기 바랍니다.</p>
         </div>
       </details>
@@ -426,7 +426,7 @@
             <tr><td><b>갈아타는 게 유리</b></td><td>순절감 &gt; 0, 손익분기 ≤ 남은 기간의 60%</td><td>비용을 회수하고도 남는 기간이 충분합니다. 대체로 진행할 만합니다.</td></tr>
             <tr><td><b>아슬아슬</b></td><td>순절감 &gt; 0, 손익분기 &gt; 남은 기간의 60%</td><td>이득은 맞지만 여유가 적습니다. 금리 변동·중도 상환 계획이 생기면 이득이 사라질 수 있습니다.</td></tr>
             <tr><td><b>회수 못 함</b></td><td>순절감 &gt; 0이지만 손익분기 &gt; 남은 기간</td><td>만기까지 갚아도 비용을 다 못 건집니다. 기간을 늘려 회수 기간을 확보할 수 있는지 검토하세요.</td></tr>
-            <tr><td><b>손해 / 이득 없음</b></td><td>순절감 ≤ 0 또는 금리차 ≤ 0</td><td>지금 대출을 그대로 두는 편이 낫습니다. 금리가 더 낮아지거나 수수료 면제 시점이 오면 다시 계산하세요.</td></tr>
+            <tr><td><b>손해 / 이득 없음</b></td><td>순절감 ≤ 0 (금리가 같거나 높아도 기간을 줄여 순절감이 생기면 위 판정을 따르고, 월 부담이 늘어난다고 함께 안내)</td><td>지금 대출을 그대로 두는 편이 낫습니다. 금리가 더 낮아지거나 수수료 면제 시점이 오면 다시 계산하세요.</td></tr>
           </tbody>
         </table>
       </div>
@@ -472,7 +472,7 @@
         <details>
           <summary><span class="q">Q</span>금리차가 몇 %p면 갈아탈 만한가요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>정해진 기준은 없고 <b>잔액과 남은 기간</b>이 결정합니다. 잔액 3억원·남은 20년 기준으로는 0.5%p만 벌어져도 1,900만원 안팎 차이가 나고, 잔액 5천만원·남은 2년이라면 1%p가 벌어져도 겨우 3만 5천원이 남을 정도입니다. 금리차보다 <b>손익분기 개월 수와 남은 기간의 비교</b>를 먼저 보세요.</p>
+            <p>정해진 기준은 없고 <b>잔액과 남은 기간</b>이 결정합니다. 잔액 3억원·남은 20년 기준으로는 0.5%p만 벌어져도 1,900만원 안팎 차이가 나고, 잔액 5천만원·남은 2년이라면 1%p가 벌어져도 겨우 3만 4천원 정도가 남습니다(원리금균등 4.6%→3.6%, 중도상환수수료 0.7% 전액, 기타비용 15만원 가정. 기타비용이 30만원이면 오히려 약 11만 6천원 손해). 금리차보다 <b>손익분기 개월 수와 남은 기간의 비교</b>를 먼저 보세요.</p>
           </div>
         </details>
         <details>
@@ -650,7 +650,7 @@ function lnSchedule(P, ratePct, months, method){
   var r = Math.max(0, ratePct || 0) / 1200;
   var pay = 0;
   if (method === 'annuity') pay = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
-  var bal = P, interestSum = 0, principalSum = 0, first = 0, last = 0, run = 0;
+  var bal = P, interestSum = 0, principalSum = 0, first = 0, last = 0, run = 0, pays = [];
   for (var k = 1; k <= n; k++){
     if (bal <= 0) break;
     var interest = Math.round(bal * r);
@@ -671,6 +671,7 @@ function lnSchedule(P, ratePct, months, method){
     if (k === 1) first = payment;
     last = payment;
     run = k;
+    pays.push(payment);
   }
   return {
     principal: P, months: n, rate: Math.max(0, ratePct || 0), method: method,
@@ -678,7 +679,8 @@ function lnSchedule(P, ratePct, months, method){
     monthlyAvg: Math.round((principalSum + interestSum) / Math.max(1, run)),
     monthlyInterest: Math.round(P * r),
     totalInterest: interestSum,
-    totalPayment: principalSum + interestSum
+    totalPayment: principalSum + interestSum,
+    pays: pays
   };
 }
 
@@ -704,25 +706,37 @@ function lnEvaluate(cfg){
     verdict: 'empty', paymentUp: false,
     oldSchedule: null, newSchedule: null
   };
-  if (balance <= 0 || nOld <= 0 || oldRate <= 0) return out;
+  /* 새 금리를 비우면 0%로 계산하지 않고 입력 대기 */
+  if (balance <= 0 || nOld <= 0 || oldRate <= 0 || !(newRate > 0)) return out;
 
   out.oldSchedule = lnSchedule(balance, oldRate, nOld, method);
   out.newSchedule = lnSchedule(balance, newRate, nNew, method);
   out.fee = cfg.feeWaived ? 0 : Math.round(balance * (Math.max(0, cfg.feeRate || 0) / 100) * (ratio / 100));
-  out.otherCost = Math.max(0, Math.round(cfg.otherCost || 0));
+  /* 보증료 절감처럼 비용이 줄면 음수도 받음 */
+  out.otherCost = Math.round(cfg.otherCost || 0);
   out.cost = out.fee + out.otherCost;
   out.interestSaving = out.oldSchedule.totalInterest - out.newSchedule.totalInterest;
   out.net = out.interestSaving - out.cost;
   out.monthlyDiff = out.oldSchedule.monthly - out.newSchedule.monthly;
-  out.breakeven = out.monthlyDiff > 0 ? Math.ceil(out.cost / out.monthlyDiff) : null;
+  /* 손익분기: 달마다 (기존 납입액 − 새 납입액)을 누적해 총비용 이상이 되는 첫 달 */
+  out.breakeven = null;
+  if (out.cost <= 0) out.breakeven = 0;
+  else {
+    var po = out.oldSchedule.pays, pn = out.newSchedule.pays, cum = 0;
+    for (var m = 0; m < Math.max(po.length, pn.length); m++){
+      cum += (po[m] || 0) - (pn[m] || 0);
+      if (cum >= out.cost){ out.breakeven = m + 1; break; }
+    }
+  }
   out.breakevenYears = out.breakeven === null ? 0 : Math.round(out.breakeven / 12 * 10) / 10;
   out.paymentUp = out.newSchedule.monthly > out.oldSchedule.monthly;
 
-  if (out.rateGap <= 0) out.verdict = 'worse';
+  /* 금리가 같거나 높아도 기간을 줄여 순절감이 생기면 이득 쪽 판정(월 부담 증가는 따로 안내) */
+  if (out.rateGap <= 0 && out.net <= 0) out.verdict = 'worse';
   else if (out.net <= 0) out.verdict = 'loss';
   else if (out.breakeven === null) out.verdict = 'paymentUp';
   else if (out.breakeven > nOld) out.verdict = 'late';
-  else if (out.breakeven > Math.round(nOld * 0.6)) out.verdict = 'tight';
+  else if (out.breakeven > nOld * 0.6) out.verdict = 'tight';
   else out.verdict = 'good';
   return out;
 }
@@ -758,7 +772,7 @@ function lnEvaluate(cfg){
       feeRate: num(el.feeRate.value),
       feeWaived: el.feeWaived.checked,
       feeRatio: el.feeRatio.value === '' ? 100 : num(el.feeRatio.value),
-      otherCost: man(el.otherCost.value)
+      otherCost: Math.round((parseFloat(el.otherCost.value) || 0) * 10000)
     };
   }
 
@@ -774,7 +788,7 @@ function lnEvaluate(cfg){
 
   function renderEmpty(){
     el.verdict.className = 'calc-verdict is-empty';
-    el.verdict.innerHTML = '<span class="v-tag">입력 대기</span><span class="v-title">잔액·금리·남은 기간을 입력하세요</span><span class="v-desc">기존 대출의 남은 원금과 금리, 만기까지 남은 개월 수를 넣으면 바로 계산됩니다.</span>';
+    el.verdict.innerHTML = '<span class="v-tag">입력 대기</span><span class="v-title">잔액·금리·남은 기간과 갈아탈 금리를 입력하세요</span><span class="v-desc">기존 대출의 남은 원금과 금리, 만기까지 남은 개월 수, 갈아탈 금리를 넣으면 바로 계산됩니다.</span>';
     el.resOld.className = 'calc-res';
     el.resOld.innerHTML = '<div class="r-head">기존 대출</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
     el.resNew.className = 'calc-res';
@@ -785,7 +799,7 @@ function lnEvaluate(cfg){
 
   var VERDICT = {
     good: ['is-good', '이득', '갈아타는 게 유리합니다', '비용을 회수하고도 남는 기간이 충분합니다.'],
-    tight: ['is-tight', '아슬아슬', '이득이지만 여유가 적습니다', '남은 기간의 절반 이상을 비용 회수에 써야 합니다. 중도 상환 계획이 있다면 다시 생각해 보세요.'],
+    tight: ['is-tight', '아슬아슬', '이득이지만 여유가 적습니다', '남은 기간의 60%를 넘게 비용 회수에 써야 합니다. 중도 상환 계획이 있다면 다시 생각해 보세요.'],
     late: ['is-bad', '회수 못 함', '남은 기간 안에 비용을 못 건집니다', '기간을 늘리거나 수수료 면제 시점까지 기다리는 편이 낫습니다.'],
     loss: ['is-bad', '손해', '지금 대출을 두는 게 낫습니다', '아끼는 이자보다 갈아타는 비용이 큽니다.'],
     worse: ['is-bad', '이득 없음', '갈아탈 금리가 더 높거나 같습니다', '금리 조건을 다시 확인하세요.'],
@@ -803,8 +817,10 @@ function lnEvaluate(cfg){
     var v = VERDICT[r.verdict] || VERDICT.loss;
     var desc = v[3];
     if (r.verdict === 'good' || r.verdict === 'tight'){
-      desc += ' 손익분기 ' + r.breakeven + '개월(약 ' + r.breakevenYears + '년)';
+      desc += r.breakeven === 0 ? ' 갈아타는 비용이 없어 첫 달부터 이득입니다.' : ' 손익분기 ' + r.breakeven + '개월(약 ' + r.breakevenYears + '년)';
     }
+    if (r.net > 0 && r.rateGap <= 0) desc += ' 금리는 같거나 높지만 기간을 줄여 총이자가 줄어드는 경우입니다.';
+    if (r.net > 0 && r.paymentUp) desc += ' 다만 첫 달 납입액이 ' + lnWon(r.newSchedule.monthly - r.oldSchedule.monthly) + ' 늘어나니 현금흐름을 확인하세요.';
     el.verdict.className = 'calc-verdict ' + v[0];
     el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + v[2] + '</span><span class="v-desc">' + desc + '</span>';
 
@@ -815,7 +831,7 @@ function lnEvaluate(cfg){
     sum += '<div><dt>월 납입액 차이</dt><dd class="' + diffCls + '">' + (r.monthlyDiff >= 0 ? '−' : '+') + lnWon(Math.abs(r.monthlyDiff)) + '</dd></div>';
     sum += '<div><dt>총 이자 절감액</dt><dd class="' + (r.interestSaving >= 0 ? 'pos' : 'neg') + '">' + (r.interestSaving >= 0 ? '−' : '+') + lnMoney(Math.abs(r.interestSaving)) + '</dd></div>';
     sum += '<div><dt>중도상환수수료</dt><dd>' + (r.fee > 0 ? lnWon(r.fee) : '면제') + '</dd></div>';
-    sum += '<div><dt>인지세·기타비용</dt><dd>' + (r.otherCost > 0 ? lnWon(r.otherCost) : '0원') + '</dd></div>';
+    sum += '<div><dt>인지세·기타비용</dt><dd>' + (r.otherCost > 0 ? lnWon(r.otherCost) : (r.otherCost < 0 ? '−' + lnWon(-r.otherCost) : '0원')) + '</dd></div>';
     sum += '<div class="total"><dt>순 절감액 (절감 − 비용)</dt><dd class="' + netCls + '">' + (r.net >= 0 ? '' : '−') + lnMoney(Math.abs(r.net)) + '</dd></div>';
     el.summary.innerHTML = sum;
 

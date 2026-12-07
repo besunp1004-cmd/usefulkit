@@ -76,7 +76,7 @@
       "name": "마일리지 특약은 가입할 때 깎이나요, 나중에 돌려받나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "보험사마다 다릅니다. 가입할 때 예상 주행거리로 할인해 두고 만기에 실제 주행거리를 신고해 정산하는 방식과, 가입 시 할인 없이 만기 후 실제 주행거리로 환급하는 방식이 있습니다. 이 계산기의 절감액은 두 방식 모두에 같은 금액으로 적용됩니다."
+        "text": "보험사마다 다릅니다. 가입할 때 예상 주행거리로 할인해 두고 만기에 실제 주행거리를 신고해 정산하는 방식과, 가입 시 할인 없이 만기 후 실제 주행거리로 환급하는 방식이 있습니다. 이 계산기는 절감액 중 마일리지 몫을 두 방식에서 같은 금액으로 보고 계산합니다(후환급 방식이면 이 몫을 만기 뒤 돌려받습니다). 블랙박스·자녀 등 다른 특약 할인은 가입할 때 바로 깎입니다."
       }
     },
     {
@@ -248,7 +248,7 @@
     <!-- ================= 계산기 ================= -->
     <div class="calc" id="calc">
       <div class="calc-hero">
-        <span class="calc-badge">마일리지 최대 40%(전기·수소 42%) · 순차 적용</span>
+        <span class="calc-badge">마일리지 최대 40%(일반 차 기준) · 순차 적용</span>
         <h2 class="calc-title">자동차보험 할인 계산기</h2>
         <p class="calc-lead">기본 보험료와 주행거리를 넣고 받을 특약을 체크하면 <b>특약별 할인액과 최종 보험료</b>를 순서대로 계산합니다.</p>
       </div>
@@ -264,7 +264,7 @@
         <div class="calc-field">
           <label class="calc-label" for="ci-km">연간 주행거리</label>
           <div class="calc-input"><input id="ci-km" type="number" inputmode="numeric" min="0" step="500" placeholder="0"><span class="calc-unit">km</span></div>
-          <p class="calc-tip">비워 두면 마일리지 특약을 <b>가입하지 않은 것</b>으로 계산합니다.</p>
+          <p class="calc-tip">비워 두면 마일리지 특약을 <b>가입하지 않은 것</b>으로 계산하고, 0을 넣으면 가장 낮은 구간(1,000km 이하)으로 계산합니다. 요율은 <b>일반(내연기관) 차 기준</b>입니다. 전기·수소차는 1,000km 이하 42%, 2,000km 이하 37%처럼 더 높을 수 있으니 보험사 견적으로 확인하세요.</p>
         </div>
       </section>
 
@@ -402,7 +402,7 @@
       <details class="calc-card calc-basis">
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
-          <p><b>계산 방식</b> — 기본 보험료에 특약을 정해진 순서(마일리지 → 블랙박스 → 안전운전 → 자녀 → 첨단안전장치 → 대중교통 → 걸음수)로 적용합니다. 각 단계는 <b>남은 보험료 × (1 − 할인율)</b>이고 원 단위로 반올림합니다.</p>
+          <p><b>계산 방식</b> — 기본 보험료에 특약을 정해진 순서(마일리지 → 블랙박스 → 안전운전 → 자녀 → 첨단안전장치 → 대중교통 → 걸음수)로 적용합니다. 각 단계는 <b>남은 보험료 × (1 − 할인율)</b>이고 원 단위로 반올림합니다. 마일리지 요율은 일반 차 기준이며, 전기·수소차 별도 요율은 반영하지 않았습니다.</p>
           <p><b>할인율</b> — 업계 공시 범위 안의 대표값입니다(마일리지는 삼성화재 다이렉트 2026년 4월 11일 보험시작일 공시 기준, 다른 보험사는 2,000km 이하 34~37%, 1만km 이하 12~20%, 1만5,000km 이하 1~8%로 조금씩 다릅니다). 마일리지는 1,000km 이하 40%, 2,000km 이하 34%, 4,000km 이하 25%, 10,000km 이하 12%, 15,000km 이하 1%. 블랙박스 3%, 안전운전 70점대 10%·80점대 18%·90점 이상 24%, 자녀 1명 10%·2명 이상 15%, 첨단안전장치 장치당 1.5~3%, 대중교통 8%, 걸음수 2%입니다.</p>
           <p><b>포함하지 않은 것</b> — 보험사별 실제 적용률과 상한, 특약별 대상 보험료(긴급출동·자기부담금 특약 제외 등), 연령·경력·사고 이력 할인, 차량 가격 변동, 보장 특약 추가 요금, 납입 방식(일시납·분납) 할인은 반영하지 않았습니다.</p>
           <p><b>주의</b> — 실제 견적은 보험사가 산출한 금액이 기준입니다. 이 계산기는 특약을 바꿨을 때 얼마나 달라지는지 비교하는 용도로 쓰세요.</p>
@@ -423,8 +423,8 @@
           <tbody>
             <tr><td>기본 보험료</td><td>특약 전 금액</td><td>견적서의 할인 전 금액인지</td></tr>
             <tr><td>총 할인율</td><td>1 − 최종 ÷ 기본</td><td>특약을 다 넣었을 때의 실제 체감</td></tr>
-            <tr><td>절감액</td><td>기본 − 최종</td><td>마일리지 환급액과 같은 금액</td></tr>
-            <tr><td>최종 보험료</td><td>실제 납입액</td><td>분납 시 월 납입액으로 환산</td></tr>
+            <tr><td>절감액</td><td>기본 − 최종 (모든 특약 할인의 합)</td><td>이 중 <b>마일리지 몫</b>만 후환급 방식이면 만기 뒤 돌려받는 금액</td></tr>
+            <tr><td>최종 보험료</td><td>모든 할인을 반영한 금액</td><td>마일리지 후환급 방식이면 처음에는 마일리지 몫만큼 더 내고 만기 뒤 돌려받습니다</td></tr>
           </tbody>
         </table>
       </div>
@@ -454,7 +454,7 @@
           </tbody>
         </table>
       </div>
-      <p>할인율을 단순히 더하면 74%지만 실제로는 <b>53.0%</b>가 깎여 46만 9,542원이 됩니다. 같은 조건에서 마일리지만 빼면 최종 보험료는 62만 6,057원이 되어 <b>15만 6,515원</b> 차이가 납니다. 주행거리 특약 하나가 나머지 특약 다섯 개를 합친 것보다 큰 셈입니다.</p>
+      <p>할인율을 단순히 더하면 69%지만 실제로는 <b>53.0%</b>가 깎여 46만 9,542원이 됩니다. 같은 조건에서 마일리지만 빼면 최종 보험료는 62만 6,057원이 되어 <b>15만 6,515원</b> 차이가 납니다. 마일리지를 뺀 나머지 특약 6개를 합친 절감액(37만 3,943원)보다는 작지만, 특약 하나가 만드는 차이로는 가장 큽니다.</p>
       <p>반대로 연 1만 2,000km를 타는 차라면 마일리지 할인은 1%로 줄어 최종 보험료가 62만원 안팎이 됩니다. 이 경우에는 <b>보험사 간 기본 보험료 차이(10~20만원)</b>가 특약보다 큰 변수이므로, 특약을 늘리기보다 견적을 두세 곳 비교하는 편이 낫습니다.</p>
     </section>
 
@@ -464,7 +464,7 @@
         <details open>
           <summary><span class="q">Q</span>마일리지 특약은 가입할 때 깎이나요, 나중에 돌려받나요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>보험사마다 다릅니다. 가입할 때 예상 주행거리로 할인해 두고 만기에 실제 주행거리를 신고해 정산하는 방식과, 가입 시 할인 없이 만기 후 실제 주행거리로 환급하는 방식이 있습니다. 이 계산기의 절감액은 두 방식 모두에 같은 금액으로 적용됩니다.</p>
+            <p>보험사마다 다릅니다. 가입할 때 예상 주행거리로 할인해 두고 만기에 실제 주행거리를 신고해 정산하는 방식과, 가입 시 할인 없이 만기 후 실제 주행거리로 환급하는 방식이 있습니다. 이 계산기는 절감액 중 <b>마일리지 몫</b>을 두 방식에서 같은 금액으로 보고 계산합니다(후환급 방식이면 이 몫을 만기 뒤 돌려받습니다). 블랙박스·자녀 등 다른 특약 할인은 가입할 때 바로 깎입니다.</p>
           </div>
         </details>
         <details>
@@ -624,8 +624,9 @@ var CI_TRANSIT = 0.08;
 var CI_STEPS = 0.02;
 
 function ciMileage(km){
-  var d = Math.max(0, km || 0);
-  if (d <= 0) return { rate: 0, label: '미가입', km: 0, joined: false };
+  /* 빈칸만 미가입. 0km는 가장 낮은 구간(1,000km 이하) */
+  if (km === undefined || km === null || km === '' || !isFinite(km)) return { rate: 0, label: '미가입', km: 0, joined: false };
+  var d = Math.max(0, km);
   for (var i = 0; i < CI_MILEAGE.length; i++){
     if (d <= CI_MILEAGE[i].max) return { rate: CI_MILEAGE[i].rate, label: CI_MILEAGE[i].label, km: d, joined: true };
   }
@@ -708,7 +709,7 @@ function ciMan(n){
   function readCfg(){
     return {
       premium: num(el.premium.value),
-      km: num(el.km.value),
+      km: String(el.km.value).trim() === '' ? null : num(el.km.value),
       ubi: el.ubi.value,
       child: el.child.value,
       blackbox: el.blackbox.checked,
@@ -747,7 +748,7 @@ function ciMan(n){
       + '<span class="v-title">최종 보험료 ' + ciWon(r.final) + ' — ' + pct(r.rate) + ' 절감</span>'
       + '<span class="v-desc">기본 ' + ciMan(r.base) + '에서 ' + ciWon(r.saved) + '이 줄었습니다.'
       + (r.mile.joined ? ' 주행거리 ' + ciComma(r.mile.km) + 'km는 ' + r.mile.label + ' 구간(' + pct(r.mile.rate) + ')입니다.' : ' 주행거리를 넣으면 마일리지 할인까지 반영됩니다.')
-      + ' 마일리지를 만기 후 환급받는 방식이라면 같은 금액을 돌려받습니다.</span>';
+      + (r.mileSaved > 0 ? ' 이 중 마일리지 몫은 ' + ciWon(r.mileSaved) + '이고, 마일리지를 만기 후 환급받는 방식이라면 이 금액만 나중에 돌려받습니다(나머지 특약 ' + ciWon(r.saved - r.mileSaved) + '은 가입할 때 바로 깎임).' : '') + '</span>';
 
     el.resFinal.className = 'calc-res';
     el.resFinal.innerHTML = '<div class="r-head">최종 보험료</div><dl>'
@@ -759,10 +760,10 @@ function ciMan(n){
 
     el.resSave.className = 'calc-res';
     el.resSave.innerHTML = '<div class="r-head">절감액</div><dl>'
-      + '<div><dt>마일리지</dt><dd>' + ciWon(r.mileSaved) + '</dd></div>'
+      + '<div><dt>마일리지 몫 (후환급이면 돌려받는 금액)</dt><dd>' + ciWon(r.mileSaved) + '</dd></div>'
       + '<div><dt>나머지 특약</dt><dd>' + ciWon(r.saved - r.mileSaved) + '</dd></div>'
       + '<div><dt>절감률</dt><dd>' + pct(r.rate) + '</dd></div>'
-      + '<div><dt>절감액</dt><dd class="big pos">' + ciWon(r.saved) + '</dd></div>'
+      + '<div><dt>총절감액</dt><dd class="big pos">' + ciWon(r.saved) + '</dd></div>'
       + '</dl>';
 
     var sum = '';
@@ -785,7 +786,7 @@ function ciMan(n){
     var mb = '<table class="calc-table"><thead><tr><th>연간 주행거리</th><th>할인율</th><th>적용 금액</th><th>이번</th></tr></thead><tbody>';
     for (var j = 0; j < CI_MILEAGE.length; j++){
       var m = CI_MILEAGE[j];
-      mb += '<tr><td>' + m.label + '</td><td>' + pct(m.rate) + '</td><td>' + ciWon(Math.round(r.base * m.rate)) + '</td><td>'
+      mb += '<tr><td>' + m.label + '</td><td>' + pct(m.rate) + '</td><td>' + ciWon(r.base - Math.round(r.base * (1 - m.rate))) + '</td><td>'
         + (r.mile.joined && r.mile.rate === m.rate ? '●' : '') + '</td></tr>';
     }
     mb += '</tbody></table>';

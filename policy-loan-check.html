@@ -322,7 +322,7 @@
           <label class="calc-check" for="pl-first">
             <input id="pl-first" type="checkbox">
             <span class="calc-box"></span>
-            <span class="calc-rowtext"><b>생애최초 주택 구입</b><em>LTV 80%와 보금자리론 한도 4.2억원이 적용됩니다.</em></span>
+            <span class="calc-rowtext"><b>생애최초 주택 구입</b><em>보금자리론 한도 4.2억원과 신생아 특례(수도권 외) LTV 80%를 반영합니다.</em></span>
           </label>
         </div>
       </section>
@@ -357,6 +357,11 @@
 
         <dl class="calc-summary" id="pl-summary"></dl>
 
+        <div class="callout warn" style="margin-top:12px;">
+          <span class="callout-title">이 판독기가 보지 않는 조건</span>
+          아래에 해당하면 실제 결과가 달라질 수 있습니다. ① 주택 전용면적(대체로 85㎡ 이하, 읍·면 100㎡, 만 25세 미만 단독세대주 청년 60㎡ 등) ② 구입 LTV의 지역·생애최초·주택 유형별 차이(아파트 외 주택은 더 낮을 수 있음) ③ 선순위채권·임차보증금 차감 ④ 1주택자의 대환·기존 주택 처분 조건 ⑤ 결혼예정자(3개월 이내) ⑥ 특별·우선공급 당첨자 예외 ⑦ 신혼·다자녀 가구의 소득·보증금·한도 특례. 신청 전에 기금e든든·수탁은행에서 꼭 확인하세요.
+        </div>
+
         <details class="calc-break" id="pl-listBox" open>
           <summary>상품별 판정</summary>
           <div class="calc-tablewrap" id="pl-listBody"></div>
@@ -389,9 +394,9 @@
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
           <p><b>기준</b> — 2026년 11월 주택도시기금 상품 안내와 한국주택금융공사 보금자리론 안내를 기준으로 했습니다. 소득은 부부합산 연소득(세전), 순자산은 부부합산입니다. 신혼부부 전용 전세·보금자리론의 1인 소득 예외는 별도 입력이 없어 계산에 반영하지 않았으니, 합산 소득이 기준을 넘는다면 신청인 한 사람의 소득으로 다시 확인하세요.</p>
-          <p><b>한도</b> — 상품 한도, 대상 가격의 LTV(전세는 보증금의 80%), 보증기관 한도 중 가장 작은 값을 계산합니다. 실제 승인액은 신용도·기존 대출·담보평가에 따라 줄어듭니다.</p>
+          <p><b>한도</b> — 상품 한도와 대상 가격 × 비율(구입은 상품·지역에 따라 70% 또는 80%, 전세는 보증금의 80%, 일반 버팀목은 70%) 중 작은 값을 계산합니다. 보증기관(HF·HUG) 보증 한도, 선순위채권·임차보증금 차감은 계산에 넣지 않았습니다. 실제 승인액은 신용도·기존 대출·담보평가에 따라 줄어듭니다.</p>
           <p><b>금리</b> — 소득 구간별 금리표의 하한~상한을 보여 주고, 월 이자는 하한 금리 기준 단순 이자(원금 × 금리 ÷ 12)로 계산합니다. 원리금균등 상환의 실제 월 납입액은 이보다 큽니다.</p>
-          <p><b>포함하지 않은 것</b> — DSR·DTI 심사, 기존 대출의 중복 제한, 보증기관(HF·HUG) 보증 한도와 심사, 주택 면적(85㎡)·주거용 오피스텔 세부 요건, 지방 0.2%p 인하, 우대금리(자녀·전자계약·청약저축), 5세대 실손 등 다른 제도, 상품별 특례금리 종료 후 금리는 반영하지 않았습니다.</p>
+          <p><b>포함하지 않은 것</b> — DSR·DTI 심사, 기존 대출의 중복 제한, 보증기관(HF·HUG) 보증 한도와 심사, 주택 면적(85㎡)·주거용 오피스텔 세부 요건, 지방 0.2%p 인하, 우대금리(자녀·전자계약·청약저축), 상품별 특례금리 종료 후 금리는 반영하지 않았습니다.</p>
           <p><b>주의</b> — 정책대출 조건은 예산과 대책에 따라 수시로 바뀝니다. 신청 직전 기금e든든과 수탁은행에서 확인하세요.</p>
         </div>
       </details>
@@ -730,13 +735,14 @@ var PL_PRODUCTS = [
     calc: function(c){
       var cap = c.metro ? 12000 : 8000;
       var limit = Math.min(cap, Math.round(c.price * 0.7));
-      return { limit: limit, rate: plBand(PL_RATES.band.steotmok), ltv: 0.8, note: '2년 단위' };
+      return { limit: limit, rate: plBand(PL_RATES.band.steotmok), ltv: 0.7, note: '2년 단위' };
     }
   },
   {
     key: 'youth-steotmok', name: '청년 버팀목 전세', purpose: 'jeonse',
     check: function(c){
       var r = [];
+      if (c.age < 19) r.push('만 19세 미만');
       if (c.age > 34) r.push('만 34세 초과');
       if (c.married !== 'single') r.push('단독 세대주 아님');
       if (c.home !== 'none') r.push('무주택 아님');
@@ -767,10 +773,17 @@ var PL_PRODUCTS = [
   }
 ];
 
+function plBlank(v){ return v === undefined || v === null || v === ''; }
 function plEvaluate(cfg){
   cfg = cfg || {};
+  /* 나이·소득·순자산을 비우면 0원(34세)으로 심사하지 않고 입력 대기. 0을 직접 넣으면 0으로 계산 */
+  var missing = [];
+  if (plBlank(cfg.age)) missing.push('나이');
+  if (plBlank(cfg.income)) missing.push('소득');
+  if (plBlank(cfg.networth)) missing.push('순자산');
+  if (!(cfg.price > 0)) missing.push(cfg.purpose === 'buy' ? '매매가' : '보증금');
   var c = {
-    age: Math.max(19, Math.round(cfg.age || 34)),
+    age: Math.round(cfg.age || 0),
     married: cfg.married || 'single',
     birth: cfg.birth === 'yes',
     children: Math.max(0, Math.round(cfg.children || 0)),
@@ -803,7 +816,8 @@ function plEvaluate(cfg){
   return {
     cond: c, list: out, ok: okList,
     best: okList.length ? okList[0] : null,
-    empty: !(cfg.income > 0 || cfg.price > 0)
+    missing: missing,
+    empty: missing.length > 0
   };
 }
 
@@ -856,9 +870,10 @@ function plMan(n){
     var n = parseFloat(v);
     return isFinite(n) && n > 0 ? n : 0;
   }
+  function opt(v){ return String(v).trim() === '' ? null : num(v); }
   function readCfg(){
     return {
-      age: num(el.age.value) || 34,
+      age: opt(el.age.value),
       married: el.married.value,
       birth: el.birth.value,
       children: num(el.children.value),
@@ -866,8 +881,8 @@ function plMan(n){
       purpose: el.purpose.value,
       metro: el.metro.checked,
       firstBuy: el.first.checked,
-      income: num(el.income.value),
-      networth: num(el.networth.value),
+      income: opt(el.income.value),
+      networth: opt(el.networth.value),
       price: num(el.price.value)
     };
   }
@@ -883,8 +898,9 @@ function plMan(n){
 
     if (r.empty){
       el.verdict.className = 'calc-verdict is-empty';
-      el.verdict.innerHTML = '<span class="v-tag">입력 대기</span><span class="v-title">소득과 집값을 입력하세요</span>'
-        + '<span class="v-desc">부부합산 소득·순자산과 대상 주택 가격을 넣으면 받을 수 있는 상품이 정리됩니다.</span>';
+      var mt = r.missing.join('·'), lc = mt.charCodeAt(mt.length - 1) - 0xAC00;
+      el.verdict.innerHTML = '<span class="v-tag">입력 대기</span><span class="v-title">' + mt + (lc >= 0 && lc % 28 ? '을' : '를') + ' 입력하세요</span>'
+        + '<span class="v-desc">나이, 부부합산 소득·순자산, 대상 주택 가격을 모두 넣으면 받을 수 있는 상품이 정리됩니다. 소득·순자산이 없으면 0을 넣으세요.</span>';
       el.resBest.className = 'calc-res';
       el.resBest.innerHTML = '<div class="r-head">가장 유리한 상품</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
       el.resCount.className = 'calc-res';
@@ -999,6 +1015,7 @@ function plMan(n){
   });
   $('pl-copy').addEventListener('click', function(){
     var r = plEvaluate(readCfg());
+    if (r.empty){ toast('값을 먼저 입력하세요'); return; }
     var text = '정책대출 자격 판정\n'
       + '· 소득 ' + plManWon(r.cond.income) + ' / 순자산 ' + plManWon(r.cond.networth) + ' / 대상 ' + plManWon(r.cond.price) + ' / ' + (r.cond.purpose === 'buy' ? '구입' : '전세') + '\n';
     if (r.best){
@@ -1008,7 +1025,7 @@ function plMan(n){
     }
     for (var i = 0; i < r.list.length; i++){
       var x = r.list[i];
-      text += '· ' + x.name + ': ' + (x.ok && x.limit > 0 ? '가능 ' + plMan(x.limit) : '불가(' + (x.reasons[0] || '한도 0') + ')') + '\n';
+      text += '· ' + x.name + ': ' + (x.ok && x.limit > 0 ? '가능 ' + plManWon(x.limit) : '불가(' + (x.reasons[0] || '한도 0') + ')') + '\n';
     }
     text += '결과 링크: https://usefulkit.kr/policy-loan-check.html\n킷랩(KitLab) 생활 계산기';
     function fallback(){

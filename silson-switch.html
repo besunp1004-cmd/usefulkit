@@ -315,7 +315,7 @@
           <label class="calc-check" for="ss-noClaim">
             <input id="ss-noClaim" type="checkbox">
             <span class="calc-box"></span>
-            <span class="calc-rowtext"><b>최근 2년 무사고</b><em>4세대는 무사고 2년이면 다음 해 보험료 10%를 할인합니다.</em></span>
+            <span class="calc-rowtext"><b>전환 뒤 보험금 청구 없음(무사고 할인)</b><em>2년 동안 보험금을 받지 않으면 그다음 해부터 10% 할인으로 계산합니다(3년 차부터). 의료비를 입력하면 보험금을 받는 것으로 보고 적용하지 않습니다.</em></span>
           </label>
         </div>
       </section>
@@ -363,8 +363,9 @@
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
           <p><b>자기부담률</b> — 1세대 급여 0%·비급여 0%(손해보험사 기준), 2세대 급여 10%·비급여 20%, 3세대 급여 10~20%·비급여 20~30%, 4세대 급여 20%·비급여 30%. 실제 상품은 선택형에 따라 다를 수 있습니다.</p>
-          <p><b>4세대 보험료</b> — 입력하지 않으면 현재 보험료 × 세대별 평균 비율(1세대 27%, 2세대 43%, 3세대 81%)로 추정합니다. 비급여 특약이 보험료의 40%라고 가정하고, 비급여 지급액에 따른 할인·할증(없음 −5%, 100만원 미만 0%, 100~150만원 2배, 150~300만원 3배, 300만원 이상 4배)을 그 부분에만 적용합니다. 무사고 2년 할인은 10%로 계산합니다.</p>
+          <p><b>4세대 보험료</b> — 입력하지 않으면 현재 보험료 × 세대별 평균 비율(1세대 27%, 2세대 43%, 3세대 81%)로 추정합니다. 비급여 특약이 보험료의 40%라고 가정하고, 비급여 지급액에 따른 할인·할증(없음 −5%, 100만원 미만 0%, 100~150만원 2배, 150~300만원 3배, 300만원 이상 4배)을 그 부분에만 적용합니다. 전환 첫해는 직전 4세대 지급 실적이 없어 <b>기본 보험료</b>로 두고, 2년 차부터 <b>직전 1년 비급여 지급액(의료비 증가율 반영)으로 해마다 다시</b> 정합니다. 무사고 할인(10%)은 의료비 입력이 0원일 때만 3년 차부터 적용합니다.</p>
           <p><b>누적 비용</b> — (연 보험료 + 연 자기부담금)을 1년 차부터 더합니다. 보험료는 입력한 인상률, 의료비는 입력한 증가율로 매년 올린다고 가정합니다.</p>
+          <p><b>단순화한 것</b> — 자기부담금은 1년 의료비 합계에 세대별 비율을 곱해 계산합니다. 그래서 세대·상품별 자기부담률 차이(예: 3세대 도수치료·비급여 주사·MRI 특약은 30%), 통원 1회당 최소 공제금액(4세대 급여 의원·병원 1만원, 종합·상급종합병원 2만원, 비급여 3만원), 도수치료·체외충격파·증식치료의 연 350만원·50회 한도, 할증 산정에서 빼는 지급액(산정특례 대상 질환, 장기요양 1·2등급 관련)은 반영되지 않습니다. 통원 횟수가 많거나 도수치료 비중이 크면 실제 4세대 부담은 계산보다 커질 수 있습니다.</p>
           <p><b>포함하지 않은 것</b> — 보장 한도(급여·비급여 연간 한도), 4세대의 도수치료 10회마다 확인 절차, 재가입주기(5년)에 따른 인수 거절, 전환 시 보장 축소 항목, 보험사별 실제 인상률, 가입 심사, 5세대 상품 구조(비중증 자기부담 50%·연 1,000만원 한도)는 반영하지 않았습니다.</p>
           <p><b>주의</b> — 이 계산기는 방향을 보는 도구입니다. 실제 전환 전에는 보험협회 '실손의료보험 계약전환 간편계산기'와 보험사 상담을 함께 이용하세요.</p>
         </div>
@@ -385,13 +386,13 @@
             <tr><td>10년 보험료</td><td>인상률을 반영한 누적 보험료</td><td>4세대가 대개 40~70% 적음</td></tr>
             <tr><td>10년 자기부담금</td><td>병원비 중 내가 내는 몫</td><td>1세대는 0원, 4세대는 비급여의 30%</td></tr>
             <tr><td>누적 총비용</td><td>보험료 + 자기부담금</td><td>이 차이가 전환 손익</td></tr>
-            <tr><td>손익분기</td><td>누적이 역전되는 해</td><td>빠를수록 전환이 유리</td></tr>
+            <tr><td>손익분기</td><td>전환 쪽 누적 비용이 처음으로 더 낮아지는 해(같은 금액은 역전으로 보지 않음)</td><td>빠를수록 전환이 유리. 할증으로 나중에 다시 뒤집히면 함께 안내</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout tip">
         <span class="callout-title">병원을 거의 가지 않는다면 답은 대개 '전환'입니다</span>
-        1세대 보험료가 월 5만원이고 4세대가 월 1만 5,000원이라면 한 달 차액이 3만 5,000원, 10년이면 <b>420만원</b>입니다. 이 돈을 자기부담금으로 쓰려면 비급여로 매년 140만원씩(자기부담 30% 기준) 써야 합니다. 실제로 그만큼 비급여를 쓰는 사람은 많지 않습니다.
+        1세대 보험료가 월 5만원이고 4세대가 월 1만 5,000원이라면 한 달 차액이 3만 5,000원, 10년이면 <b>420만원</b>입니다. 이 돈을 자기부담금으로 쓰려면 비급여로 매년 140만원씩(자기부담 30% 기준) 써야 합니다. 실제로 그만큼 비급여를 쓰는 사람은 많지 않습니다. 이 140만원은 보험료 인상·의료비 증가와 4세대 할인·할증을 모두 빼고 단순히 나눈 값이라, 내 조건의 손익은 위 계산기로 확인하세요.
       </div>
     </section>
 
@@ -407,12 +408,12 @@
             <tr><td>5년 보험료</td><td class="num">212만원</td><td class="num">119만원</td><td class="num">−93만원</td></tr>
             <tr><td>5년 자기부담금</td><td class="num">191만원</td><td class="num">255만원</td><td class="num">+64만원</td></tr>
             <tr><td><b>5년 합계</b></td><td class="num"><b>403만원</b></td><td class="num"><b>374만원</b></td><td class="num"><b>−29만원</b></td></tr>
-            <tr><td><b>10년 합계</b></td><td class="num"><b>896만원</b></td><td class="num"><b>822만원</b></td><td class="num"><b>−74만원</b></td></tr>
+            <tr><td><b>10년 합계</b></td><td class="num"><b>896만원</b></td><td class="num"><b>860만원</b></td><td class="num"><b>−35만원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p>이 사례에서는 4세대 전환이 <b>10년에 74만원</b> 유리합니다. 자기부담금이 10년 동안 138만원 늘어나지만, 보험료가 211만원 줄어 상쇄되고도 남습니다. 다만 차이가 크지 않습니다. 비급여 지출이 연 120만원이면 3세대 자기부담(20%)과 4세대 자기부담(30%)의 차이는 <b>연 12만원</b>뿐이기 때문입니다.</p>
-      <p>비급여를 매년 700만원씩 쓰는 사람이라면 달라집니다. 4세대 자기부담금만 연 210만원이 되어, 10년이면 자기부담 차이만 <b>802만원</b>입니다. 보험료 절감 211만원을 빼도 유지가 590만원가량 유리해집니다. 도수치료나 비급여 주사를 꾸준히 받는다면 유지가 답입니다.</p>
+      <p>이 사례에서는 4세대 전환이 <b>10년에 35만원</b> 유리합니다. 자기부담금이 10년 동안 138만원 늘어나지만, 보험료가 173만원 줄어 상쇄되고도 남습니다. 다만 차이가 크지 않습니다. 의료비가 해마다 3%씩 늘면 비급여 지급액이 100만원을 넘는 8년 차부터 비급여 특약 보험료가 두 배로 할증돼, 그 뒤로는 차이가 더 줄어듭니다. 비급여 지출이 연 120만원이면 3세대 자기부담(20%)과 4세대 자기부담(30%)의 차이는 <b>연 12만원</b>뿐이기 때문입니다.</p>
+      <p>비급여를 매년 700만원씩 쓰는 사람이라면 달라집니다. 4세대 비급여 자기부담금만 연 210만원이 되어, 10년이면 자기부담 차이만 <b>802만원</b>입니다. 게다가 비급여 지급액이 300만원을 넘어 2년 차부터 비급여 특약 보험료가 네 배로 할증되므로, 보험료도 오히려 89만원 늘어 <b>유지가 약 891만원</b> 유리합니다. 도수치료나 비급여 주사를 꾸준히 받는다면 유지가 답입니다.</p>
       <p>1세대라면 차이가 더 큽니다. 월 5만 4,000원과 4세대 월 1만 5,000원의 차액은 10년에 <b>468만원</b>(인상률 제외)입니다. 1세대 가입자가 전환을 망설이는 이유는 보험료가 아니라 <b>자기부담률 0%를 포기한다는 심리</b>인 경우가 많습니다. 숫자로 비교해 보면 판단이 쉬워집니다.</p>
     </section>
 
@@ -589,16 +590,26 @@ function ssEvaluate(cfg){
   var g = Math.max(0, cfg.growth || 0) / 100;
   var mg = Math.max(0, cfg.medGrowth || 0) / 100;
   var paidNonPay = nonPay * (1 - SS_NEW.nonPay);
+  /* 할인·할증: 전환 첫해는 직전 4세대 지급 실적이 없어 기본 보험료,
+     2년 차부터 직전 1년 비급여 지급액(의료비 증가율 반영)으로 해마다 다시 산정 */
+  function malusAt(t){ return t === 0 ? 0 : ssMalus(paidNonPay * Math.pow(1 + mg, t - 1)); }
   var malus = ssMalus(paidNonPay);
   var nonPayFactor = (1 - SS_NEW.nonPayShare) + SS_NEW.nonPayShare * (1 + malus);
-  var noClaim = cfg.noClaim ? (1 - SS_NEW.noClaimDiscount) : 1;
+  /* 무사고 할인: 보험금 청구가 없을 때(의료비 0원)만, 2년을 채운 뒤 3년 차부터 */
+  var noClaimOk = !!cfg.noClaim && pay <= 0 && nonPay <= 0;
+  var malusYear = 0, discountYear = 0;
 
   var rows = [];
   var keepTotal = 0, newTotal = 0, keepPremTotal = 0, newPremTotal = 0, keepOopTotal = 0, newOopTotal = 0;
-  var at5 = null, at10 = null, breakYear = 0;
+  var at5 = null, at10 = null, breakYear = 0, backYear = 0;
   for (var t = 0; t < 10; t++){
+    var mt = malusAt(t);
+    if (!malusYear && mt > 0) malusYear = t + 1;
+    if (!discountYear && mt < 0) discountYear = t + 1;
+    var factorT = (1 - SS_NEW.nonPayShare) + SS_NEW.nonPayShare * (1 + mt);
+    var noClaimT = noClaimOk && t >= 2 ? (1 - SS_NEW.noClaimDiscount) : 1;
     var premKeep = premium * 12 * Math.pow(1 + g, t);
-    var premNew = premium4 * 12 * Math.pow(1 + g, t) * nonPayFactor * noClaim;
+    var premNew = premium4 * 12 * Math.pow(1 + g, t) * factorT * noClaimT;
     var oopKeep = pay * Math.pow(1 + mg, t) * gen.pay + nonPay * Math.pow(1 + mg, t) * gen.nonPay;
     var oopNew = pay * Math.pow(1 + mg, t) * SS_NEW.pay + nonPay * Math.pow(1 + mg, t) * SS_NEW.nonPay;
     keepPremTotal += premKeep; newPremTotal += premNew;
@@ -608,17 +619,19 @@ function ssEvaluate(cfg){
       year: t + 1,
       keepPrem: Math.round(premKeep), newPrem: Math.round(premNew),
       keepOop: Math.round(oopKeep), newOop: Math.round(oopNew),
-      keepTotal: Math.round(keepTotal), newTotal: Math.round(newTotal)
+      keepTotal: Math.round(keepTotal), newTotal: Math.round(newTotal), malus: mt
     });
     if (t === 4) at5 = { keep: Math.round(keepTotal), fresh: Math.round(newTotal), diff: Math.round(newTotal - keepTotal) };
     if (t === 9) at10 = { keep: Math.round(keepTotal), fresh: Math.round(newTotal), diff: Math.round(newTotal - keepTotal) };
     if (!breakYear && newTotal < keepTotal) breakYear = t + 1;
+    else if (breakYear && !backYear && newTotal >= keepTotal) backYear = t + 1;
   }
   return {
     gen: genKey, genLabel: gen.label, genPay: gen.pay, genNonPay: gen.nonPay,
     premium: premium, premium4: premium4, pay: pay, nonPay: nonPay,
     malus: malus, nonPayFactor: nonPayFactor, paidNonPay: Math.round(paidNonPay),
-    rows: rows, at5: at5, at10: at10, breakYear: breakYear,
+    malusYear: malusYear, discountYear: discountYear, noClaimApplied: noClaimOk, noClaimBlocked: !!cfg.noClaim && !noClaimOk,
+    rows: rows, at5: at5, at10: at10, breakYear: breakYear, backYear: backYear,
     keep: { prem: Math.round(keepPremTotal), oop: Math.round(keepOopTotal), total: Math.round(keepTotal) },
     fresh: { prem: Math.round(newPremTotal), oop: Math.round(newOopTotal), total: Math.round(newTotal) },
     diff: Math.round(newTotal - keepTotal),
@@ -700,9 +713,14 @@ function ssMan(n){
     el.verdict.innerHTML = '<span class="v-tag">' + r.genLabel + ' → 4세대 · 10년 누적</span>'
       + '<span class="v-title">' + (better ? '전환이 ' + ssMan(Math.abs(r.diff)) + ' 유리합니다' : '지금 보험 유지가 ' + ssMan(Math.abs(r.diff)) + ' 유리합니다') + '</span>'
       + '<span class="v-desc">유지 ' + ssMan(r.keep.total) + ' vs 전환 ' + ssMan(r.fresh.total) + '. '
-      + (better ? '4세대 보험료 월 ' + ssComma(r.premium4) + '원 기준으로 ' : '')
-      + '비급여 자기부담이 ' + pct(SS_NEW.nonPay) + '로 올라가지만 보험료 차이가 더 큽니다. '
-      + (r.breakYear ? '누적 비용은 ' + r.breakYear + '년 차에 역전됩니다.' : '10년 안에는 역전되지 않습니다.')
+      + (better
+          ? '4세대 보험료 월 ' + ssComma(r.premium4) + '원 기준으로 ' + (r.fresh.oop > r.keep.oop ? '자기부담은 ' + ssMan(r.fresh.oop - r.keep.oop) + ' 늘지만 보험료가 ' + ssMan(r.keep.prem - r.fresh.prem) + ' 줄어 더 큽니다. ' : '보험료가 ' + ssMan(r.keep.prem - r.fresh.prem) + ' 줄어듭니다. ')
+          : (r.fresh.prem <= r.keep.prem
+              ? '보험료는 ' + ssMan(r.keep.prem - r.fresh.prem) + ' 줄지만, 늘어나는 자기부담 ' + ssMan(r.fresh.oop - r.keep.oop) + '이 더 큽니다. '
+              : '4세대 할증으로 보험료가 오히려 ' + ssMan(r.fresh.prem - r.keep.prem) + ' 늘고, 자기부담도 ' + ssMan(r.fresh.oop - r.keep.oop) + ' 늘어납니다. '))
+      + (r.breakYear === 1 ? '첫해부터 전환 쪽 누적 비용이 낮습니다.' : (r.breakYear ? '누적 비용은 ' + r.breakYear + '년 차에 역전됩니다.' : '10년 안에는 역전되지 않습니다.'))
+      + (r.backYear ? ' 다만 비급여 할증 때문에 ' + r.backYear + '년 차에 다시 유지 쪽이 유리해집니다.' : '')
+      + (r.noClaimBlocked ? ' 의료비를 입력해 보험금을 받는 것으로 보았으므로 무사고 할인은 넣지 않았습니다.' : '')
       + ' ※ 4세대로 전환할 때를 기준으로 한 비교입니다. 2026년 5월부터 판매되는 5세대는 보장 구조가 달라 이 계산에 반영하지 않았습니다.'
       + '</span>';
 
@@ -725,7 +743,7 @@ function ssMan(n){
     var sum = '';
     sum += '<div><dt>5년 차이</dt><dd>' + (r.at5.diff <= 0 ? '전환이 ' + ssMan(-r.at5.diff) + ' 유리' : '유지가 ' + ssMan(r.at5.diff) + ' 유리') + '</dd></div>';
     sum += '<div><dt>10년 차이</dt><dd>' + (r.diff <= 0 ? '전환이 ' + ssMan(-r.diff) + ' 유리' : '유지가 ' + ssMan(r.diff) + ' 유리') + '</dd></div>';
-    sum += '<div><dt>비급여 지급 추정</dt><dd>' + ssMan(r.paidNonPay) + ' · 차등 ' + (r.malus === 0 ? '없음' : (r.malus < 0 ? '할인' : r.malus + '배')) + '</dd></div>';
+    sum += '<div><dt>비급여 지급 추정 (1년 차)</dt><dd>' + ssMan(r.paidNonPay) + ' · ' + (r.malusYear ? r.malusYear + '년 차부터 할증' : (r.discountYear ? r.discountYear + '년 차부터 5% 할인' : '할인·할증 없음')) + '</dd></div>';
     sum += '<div class="total"><dt>' + (better ? '전환 순이익 (10년)' : '유지 순이익 (10년)') + '</dt><dd class="pos">' + ssMan(Math.abs(r.diff)) + '</dd></div>';
     el.summary.innerHTML = sum;
 
