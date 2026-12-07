@@ -122,6 +122,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "대출·주거",
+      "item": "https://usefulkit.kr/#cat-loan"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "주담대·전세 갈아타기(대환) 실익 계산기",
+      "item": "https://usefulkit.kr/loan-switch.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -131,6 +157,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -155,6 +182,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-loan">대출·주거</a></li>
+        <li><span aria-current="page">주담대·전세 갈아타기(대환) 실익 계산기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">대출 갈아타기</span>
       <h1>주담대·전세 갈아타기(대환) 실익 계산기</h1>
@@ -163,6 +198,7 @@
         <span>2026년 11월 기준</span>
         <span>기준금리·수수료율은 직접 입력</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -182,6 +218,7 @@
         <li><a href="#checklist">준비 서류·숫자</a></li>
         <li><a href="#examples">예시</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -464,14 +501,20 @@
         </details>
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>중도상환수수료 산식·3년 기준: 은행 공시(2026년 1월 이후 취급분 요율은 은행별 0.55~0.95% 수준) 및 2025년 1월 금융위원회 제도개선(실비용 범위 내 부과)</li>
-        <li>인지세: 인지세법상 구간별 세액, 은행과 50% 부담</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 금리와 중도상환수수료율은 직접 입력</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li>중도상환수수료 산식·3년 기준: 은행 공시(2026년 1월 이후 취급분 요율은 은행별 0.55~0.95% 수준, <a href="https://www.kfb.or.kr/" target="_blank" rel="noopener">은행연합회</a> 소비자포털) 및 2025년 1월 <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a> 제도개선(실비용 범위 내 부과)</li>
+        <li>인지세: <a href="https://www.law.go.kr/법령/인지세법/제3조" target="_blank" rel="noopener">인지세법 제3조</a> 구간별 세액, 은행과 50% 부담</li>
         <li>상환 방식별 이자 계산: 원리금균등·원금균등·만기일시 표준 산식</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지의 내용은 일반적인 정보이며, 금융 상품 가입 권유나 자문이 아닙니다. 금리와 수수료는 수시로 바뀌므로 실행 직전에 금융기관 공시를 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="dsr-limit.html">
@@ -485,6 +528,10 @@
       <a href="guide-jeonse-loan.html">
         <b>전세 이사·대출 갈아타기</b>
         <span>1주택자의 전세대출 이동과 반환 조건을 정리했습니다.</span>
+      </a>
+      <a href="policy-loan-check.html">
+        <b>청년·신혼·출산 정책대출 판독기</b>
+        <span>갈아타기 전에 금리가 낮은 정책대출 자격과 한도부터 확인해 보세요.</span>
       </a>
     </div>
 

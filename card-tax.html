@@ -114,6 +114,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "세금·연말정산",
+      "item": "https://usefulkit.kr/#cat-tax"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "신용카드 vs 체크카드 소득공제 문턱 계산기",
+      "item": "https://usefulkit.kr/card-tax.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -123,6 +149,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -147,6 +174,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-tax">세금·연말정산</a></li>
+        <li><span aria-current="page">신용카드 vs 체크카드 소득공제 문턱 계산기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">연말정산 · 카드 공제</span>
       <h1>신용카드 vs 체크카드 소득공제 문턱 계산기</h1>
@@ -155,6 +190,7 @@
         <span>2026년 귀속 기준</span>
         <span>총급여 25% 문턱</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -173,6 +209,7 @@
         <li><a href="#read-result">결과 읽는 법</a></li>
         <li><a href="#examples">사례 3가지</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -430,14 +467,20 @@
         </details>
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제), 같은 법 시행령 제121조의2 — 공제율·최저사용금액·한도</li>
-        <li>국세청 연말정산 안내(신용카드등 사용액 소득공제) — 차감 순서, 부양가족 요건</li>
-        <li>기획재정부 2025년 세제개편안 보도자료 — 자녀 수별 한도 상향, 적용기한 연장(2028년 12월 31일)</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 귀속 연말정산 · 조세특례제한법 제126조의2</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법/제126조의2" target="_blank" rel="noopener">조세특례제한법 제126조의2</a>(신용카드 등 사용금액에 대한 소득공제), <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제121조의2" target="_blank" rel="noopener">같은 법 시행령 제121조의2</a> — 공제율·최저사용금액·한도</li>
+        <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 연말정산 안내(신용카드등 사용액 소득공제) — 차감 순서, 부양가족 요건</li>
+        <li><a href="https://www.moef.go.kr/" target="_blank" rel="noopener">기획재정부</a> 2025년 세제개편안 보도자료 — 자녀 수별 한도 상향, 적용기한 연장(2028년 12월 31일)</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 특정 카드사·상품과 제휴하지 않았습니다. 공제율과 한도는 개정될 수 있으니 신고 전 국세청 안내를 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="medical-tax.html">
@@ -451,6 +494,10 @@
       <a href="guide-tax-refund.html">
         <b>연말정산 누락·경정청구 체크리스트</b>
         <span>놓친 공제를 5년 안에 돌려받는 순서를 정리했습니다.</span>
+      </a>
+      <a href="guide-dependents.html">
+        <b>부양가족·인적공제 체크리스트</b>
+        <span>부양가족의 카드 사용액을 합칠 수 있는지 소득 요건부터 확인하세요.</span>
       </a>
     </div>
 
