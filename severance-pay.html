@@ -114,6 +114,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "세금·연말정산",
+      "item": "https://usefulkit.kr/#cat-tax"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "퇴직금·퇴직소득세 계산기",
+      "item": "https://usefulkit.kr/severance-pay.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -123,6 +149,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -147,6 +174,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-tax">세금·연말정산</a></li>
+        <li><span aria-current="page">퇴직금·퇴직소득세 계산기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">퇴직 · 세금</span>
       <h1>퇴직금 · 퇴직소득세 계산기</h1>
@@ -155,6 +190,7 @@
         <span>2026년 세법 기준</span>
         <span>평균임금·환산급여 방식</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -173,6 +209,7 @@
         <li><a href="#irp">IRP·연금수령 비교</a></li>
         <li><a href="#read-result">결과 읽는 법</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -410,16 +447,22 @@
         </details>
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>근로자퇴직급여 보장법 제8조 — 퇴직금제도(계속근로 1년에 30일분 이상) · 제9조 — 14일 이내 지급, IRP 이전</li>
-        <li>근로기준법 제2조 제1항 제6호 — 평균임금(3개월 임금총액 ÷ 총일수, 상여금·연차수당 포함) · 시행령 제2조 — 산정에서 빼는 기간·임금</li>
-        <li>소득세법 제48조·제55조 — 근속연수공제, 환산급여공제, 기본세율</li>
-        <li>소득세법 제146조 제2항 — 연금계좌로 이체된 퇴직소득의 과세이연(원천징수 제외)</li>
-        <li>소득세법 제129조 제1항 제5호의3·시행령 제187조의3 — 연금수령 시 원천징수세율(70%·60%·50%)</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 12월 현재 시행 법령(근로자퇴직급여 보장법·근로기준법·소득세법)</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제8조" target="_blank" rel="noopener">근로자퇴직급여 보장법 제8조</a> — 퇴직금제도(계속근로 1년에 30일분 이상) · <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제9조" target="_blank" rel="noopener">제9조</a> — 14일 이내 지급, IRP 이전</li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제2조" target="_blank" rel="noopener">근로기준법 제2조 제1항 제6호</a> — 평균임금(3개월 임금총액 ÷ 총일수, 상여금·연차수당 포함) · <a href="https://www.law.go.kr/법령/근로기준법시행령/제2조" target="_blank" rel="noopener">시행령 제2조</a> — 산정에서 빼는 기간·임금</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법/제48조" target="_blank" rel="noopener">소득세법 제48조</a>·<a href="https://www.law.go.kr/법령/소득세법/제55조" target="_blank" rel="noopener">제55조</a> — 근속연수공제, 환산급여공제, 기본세율</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법/제146조" target="_blank" rel="noopener">소득세법 제146조 제2항</a> — 연금계좌로 이체된 퇴직소득의 과세이연(원천징수 제외)</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법/제129조" target="_blank" rel="noopener">소득세법 제129조 제1항 제5호의3</a>·<a href="https://www.law.go.kr/법령/소득세법시행령/제187조의3" target="_blank" rel="noopener">시행령 제187조의3</a> — 연금수령 시 원천징수세율(70%·60%·50%)</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 노무·세무 자문이 아닙니다. 실제 금액은 회사 규정·근로계약과 세무 대리인 확인을 거쳐 결정됩니다.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="salary-net.html">
@@ -433,6 +476,10 @@
       <a href="guide-tax-refund.html">
         <b>연말정산 누락·경정청구 체크리스트</b>
         <span>놓친 공제를 5년 안에 돌려받는 순서를 정리했습니다.</span>
+      </a>
+      <a href="guide-tax-accounts.html">
+        <b>직장인 절세 계좌 3종 비교</b>
+        <span>IRP·연금저축·ISA의 납입한도와 세액공제율, 중도인출 불이익을 한 표로 정리했습니다.</span>
       </a>
     </div>
 

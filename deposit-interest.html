@@ -114,6 +114,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "생활금융",
+      "item": "https://usefulkit.kr/#cat-life"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "예·적금 실수령 이자 계산기",
+      "item": "https://usefulkit.kr/deposit-interest.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -123,6 +149,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -147,6 +174,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-life">생활금융</a></li>
+        <li><span aria-current="page">예·적금 실수령 이자 계산기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">예금·적금</span>
       <h1>예·적금 실수령 이자 계산기</h1>
@@ -155,6 +190,7 @@
         <span>2026년 11월 기준</span>
         <span>일반과세 15.4%</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -173,6 +209,7 @@
         <li><a href="#read-result">결과 읽는 법</a></li>
         <li><a href="#examples">사례</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -400,14 +437,20 @@
         </details>
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>소득세법 제129조(원천징수세율) — 이자소득 14%, 지방소득세 1.4%</li>
-        <li>조세특례제한법 — 비과세 종합저축(1인 5,000만원 한도), 세금우대 상품 세율</li>
-        <li>은행연합회·각 은행 상품설명서 — 단리·월복리 계산 방식, 중도해지 금리</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 이자소득 원천징수 15.4%(소득세 14% + 지방소득세 1.4%)</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/소득세법/제129조" target="_blank" rel="noopener">소득세법 제129조</a>(원천징수세율) — 이자소득 14%, 지방소득세 1.4%</li>
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법/제88조의2" target="_blank" rel="noopener">조세특례제한법 제88조의2</a> — 비과세 종합저축(1인 5,000만원 한도) · 같은 법의 세금우대 상품 세율</li>
+        <li><a href="https://www.kfb.or.kr/" target="_blank" rel="noopener">은행연합회</a>·각 은행 상품설명서 — 단리·월복리 계산 방식, 중도해지 금리 · 상품 금리 비교는 <a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener">금융감독원 금융상품 한눈에</a></li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 특정 금융상품을 추천하지 않습니다. 가입 전 상품설명서와 약관을 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="prepay-vs-invest.html">
@@ -421,6 +464,10 @@
       <a href="guide-tax-saving.html">
         <b>고향사랑기부금·연금저축·ISA 비교</b>
         <span>절세 상품 세 가지의 한도와 효과를 비교합니다.</span>
+      </a>
+      <a href="guide-tax-accounts.html">
+        <b>직장인 절세 계좌 3종 비교</b>
+        <span>예금 대신 ISA·연금저축·IRP를 쓸 때의 세제 혜택과 해지 불이익을 비교했습니다.</span>
       </a>
     </div>
 
