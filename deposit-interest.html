@@ -76,7 +76,7 @@
       "name": "적금 이자가 예금보다 적게 나오는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "적금은 매달 나눠 넣기 때문에 마지막 달 납입분에는 이자가 거의 붙지 않습니다. 12개월 적금의 평균 예치 기간은 약 6.5개월이라 실효 이자율이 표시 금리의 절반 수준이 됩니다."
+        "text": "적금은 매달 나눠 넣기 때문에 마지막 달 납입분에는 이자가 거의 붙지 않습니다. 12개월 적금의 평균 예치 기간은 약 6.5개월이라 원금 합계 대비 실제 이자는 표시 금리의 절반 남짓(약 54%)입니다."
       }
     },
     {
@@ -84,7 +84,7 @@
       "name": "이자소득세는 얼마인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "일반과세는 이자소득세 14%와 지방소득세 1.4%를 합쳐 15.4%입니다. 비과세 종합저축은 0%, 세금우대 상품은 상품별로 9%대입니다."
+        "text": "일반과세는 이자소득세 14%와 지방소득세 1.4%를 합쳐 15.4%입니다. 비과세 종합저축은 0%(1인 원금 5,000만원 한도), 세금우대종합저축은 9.5%입니다. 농·수협 등 조합 예탁금은 2025년까지 가입분 1.4%이고, 2026년 이후 가입분은 5.9%(2026년)·9.5%(2027년 이후)입니다. 다만 직전 해 총급여 7,000만원 이하 근로자 등은 2028년 가입분까지 1.4%가 유지됩니다(조세특례제한법 제89조의3 제2항)."
       }
     },
     {
@@ -241,14 +241,15 @@
           </thead>
           <tbody>
             <tr><td>일반과세</td><td class="num">15.4%</td><td>대부분의 시중 예·적금(이자소득세 14% + 지방소득세 1.4%)</td></tr>
-            <tr><td>세금우대</td><td class="num">9.5%</td><td>조합·서민형 상품 등 일부(상품별 세율 상이)</td></tr>
+            <tr><td>세금우대</td><td class="num">9.5%</td><td>세금우대종합저축(2014년 말까지 가입분)</td></tr>
+            <tr><td>조합 예탁금</td><td class="num">1.4% / 5.9% / 9.5%</td><td>농·수협·신협·새마을금고 예탁금(1인 3,000만원 이하). 2025년까지 가입분 1.4%. 2026~2028년 가입분은 직전 해 총급여 7,000만원 이하 근로자·종합소득금액 6,000만원 이하 등이면 1.4%, 그 밖에는 2026년 가입분 5.9%(소득세 5% + 농어촌특별세 0.9%)·2027년 이후 가입분 9.5%(소득세 9% + 농어촌특별세 0.5%)</td></tr>
             <tr><td>비과세</td><td class="num">0%</td><td>비과세 종합저축(2026년 새 가입은 65세 이상 기초연금 수급자·장애인 등, 1인 5,000만원 한도. 2025년까지 가입분은 만기까지 유지)</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout warn">
-        <span class="callout-title">'세금우대 9.5%'는 대표값입니다</span>
-        실제 세금우대 상품의 세율은 상품마다 다릅니다. 예를 들어 세금우대종합저축(2014년 말까지 가입분)은 이자소득세 9%에 농어촌특별세 0.5%를 더해 <b>9.5%</b>(지방소득세 없음), 농·수협 조합 예탁금은 1.4% 수준인 경우도 있습니다. 이 계산기도 <b>9.5%</b>로 두었으니, 가입 상품의 정확한 세율을 알면 그 값을 기준으로 읽어 주세요.
+        <span class="callout-title">세금우대·저율과세 세율은 상품과 가입 시점마다 다릅니다</span>
+        세금우대종합저축(2014년 말까지 가입분)은 이자소득세 9%에 농어촌특별세 0.5%를 더해 <b>9.5%</b>(지방소득세 없음)입니다. 농·수협·신협·새마을금고 조합 예탁금(1인 3,000만원 이하)은 <b>2025년까지 가입분 1.4%, 2026년 가입분 5.9%, 2027년 이후 가입분 9.5%</b>입니다(조세특례제한법 제89조의3). 다만 같은 조 제2항에 따라 농어민 등 조합원이거나 직전 해 총급여 7,000만원 이하(근로소득만 있는 경우)·종합소득금액 6,000만원 이하인 사람은 2028년 가입분까지 소득세가 없어 1.4%(농어촌특별세)가 유지됩니다(제88조의5 제2항 제1호 기준). 계산기에서 가입한 상품에 맞는 세율을 골라 주세요.
       </div>
     </section>
 
@@ -299,6 +300,9 @@
             <div class="calc-input calc-input-sm"><select id="dp-tax">
               <option value="normal" selected>일반과세 15.4%</option>
               <option value="prefer">세금우대 9.5%</option>
+              <option value="union14">조합 예탁금 1.4% (2025년까지 가입, 또는 2028년까지 가입한 총급여 7천만원 이하 등)</option>
+              <option value="union59">조합 예탁금 5.9% (2026년 가입, 소득 기준 넘는 경우)</option>
+              <option value="union95">조합 예탁금 9.5% (2027년 이후 가입, 소득 기준 넘는 경우)</option>
               <option value="none">비과세 0%</option>
             </select></div>
           </div>
@@ -339,7 +343,7 @@
         <h2 class="calc-h2">금리를 비교할 때 확인할 것</h2>
         <ul class="calc-notes">
           <li><b>①</b><span><b>기본금리와 우대금리</b>를 나눠 보세요. 우대조건(자동이체·카드실적·첫 거래)을 못 채우면 기본금리만 적용됩니다.</span></li>
-          <li><b>②</b><span>적금은 <b>실효 이자율이 표시 금리의 절반 수준</b>입니다. 예금과 비교할 때는 실효 이자율로 환산해 보세요.</span></li>
+          <li><b>②</b><span>12개월 적금은 원금 합계 대비 <b>실제 이자가 표시 금리의 절반 남짓(약 54%)</b>입니다. 기간이 짧을수록 이 비율은 달라지니 예금과 비교할 때는 계산기로 직접 확인하세요.</span></li>
           <li><b>③</b><span>만기 12개월 미만 상품은 <b>이자 계산 기간</b>이 짧아 실수령액이 눈에 띄게 줄어듭니다. 계산기에 개월 수를 그대로 넣어 확인하세요.</span></li>
           <li><b>④</b><span>이자·배당 소득이 연 <b>2,000만원</b>을 넘으면 금융소득종합과세 대상입니다. 목돈이 크다면 세금이 더 늘어납니다.</span></li>
         </ul>
@@ -349,7 +353,7 @@
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
           <p><b>계산 방식</b> — 예금 단리: 원금 × 금리 × 개월/12. 예금 월복리: 원금 × ((1 + 금리/12)^개월 − 1). 적금 단리: 월납입 × 금리/12 × 개월(개월+1)/2. 적금 월복리: 월납입 × [(1 + i) × ((1 + i)^개월 − 1) / i − 개월] (i = 금리/12).</p>
-          <p><b>세금</b> — 세전 이자 × 세율. 일반과세 15.4%(소득세 14% + 지방소득세 1.4%), 세금우대 9.5%, 비과세 0%로 계산하고 원 단위로 반올림합니다.</p>
+          <p><b>세금</b> — 세목별로 계산해 각각 10원 미만을 버립니다(국고금 관리법 제47조). 일반과세 15.4%(소득세 14% + 지방소득세 1.4%), 세금우대 9.5%(소득세 9% + 농어촌특별세 0.5%), 조합 예탁금 1.4%(농어촌특별세), 5.9%(소득세 5% + 농어촌특별세 0.9%) 또는 9.5%(소득세 9% + 농어촌특별세 0.5%), 비과세 0%. 비과세는 원금 5,000만원, 조합 예탁금은 3,000만원까지만 적용하고 넘는 몫의 이자는 일반과세로 계산합니다(다른 계좌에서 이미 쓴 한도는 반영하지 않음). 세전 이자는 원 단위로 반올림합니다.</p>
           <p><b>포함하지 않은 것</b> — 우대금리 조건 미충족, 중도해지, 만기 자동연장, 금리 변동형 상품, 금융소득종합과세, 별도 수수료는 반영하지 않았습니다.</p>
           <p><b>주의</b> — 세율과 비과세 한도는 개정될 수 있습니다. 가입 전 상품설명서와 약관의 세제 안내를 확인하세요.</p>
         </div>
@@ -376,7 +380,7 @@
       </div>
       <div class="callout tip">
         <span class="callout-title">적금과 예금을 비교할 때는 '세후 수익률'로</span>
-        적금 월 50만원(연 3.5%)의 세후 수익률은 1.6% 수준이고, 예금 1,000만원(연 3.5%)은 2.96%입니다. 금리가 같다면 예금이 유리합니다. 적금이 유리해지려면 금리가 예금보다 <b>1.5%p 이상</b> 높아야 합니다.
+        적금 월 50만원(연 3.5%)의 원금 대비 세후 수익률은 1.6% 수준이고, 예금 1,000만원(연 3.5%)은 2.96%입니다. 금리가 같다면 예금이 유리합니다. 이 기준으로 적금이 예금을 따라잡으려면 적금 금리가 약 <b>6.5%</b>, 즉 예금보다 <b>3%p 가까이</b> 높아야 합니다. 다만 적금은 돈이 평균 6.5개월만 묶이므로, 남는 돈을 파킹통장 등에 두는 경우까지 따지면 차이가 줄어듭니다.
       </div>
     </section>
 
@@ -391,15 +395,15 @@
           <tbody>
             <tr><td>원금 합계</td><td class="num">10,000,000원</td><td class="num">6,000,000원</td></tr>
             <tr><td>세전 이자</td><td class="num">350,000원</td><td class="num">113,750원</td></tr>
-            <tr><td>세금 (15.4%)</td><td class="num">53,900원</td><td class="num">17,518원</td></tr>
-            <tr><td><b>세후 이자</b></td><td class="num"><b>296,100원</b></td><td class="num"><b>96,232원</b></td></tr>
-            <tr><td>만기 수령액</td><td class="num">10,296,100원</td><td class="num">6,096,232원</td></tr>
+            <tr><td>세금 (15.4%)</td><td class="num">53,900원</td><td class="num">17,510원</td></tr>
+            <tr><td><b>세후 이자</b></td><td class="num"><b>296,100원</b></td><td class="num"><b>96,240원</b></td></tr>
+            <tr><td>만기 수령액</td><td class="num">10,296,100원</td><td class="num">6,096,240원</td></tr>
             <tr><td>세후 수익률</td><td class="num">2.96%</td><td class="num">1.60%</td></tr>
           </tbody>
         </table>
       </div>
-      <p>같은 금리인데 세후 수익률이 <b>1.36%p</b> 벌어집니다. 적금으로 예금과 같은 이자를 받으려면 금리가 약 <b>2배</b>는 되어야 합니다. 반대로 적금은 매달 나눠 넣어 목돈 부담이 적다는 장점이 있으니, 목적이 다르면 비교 대상도 달라집니다.</p>
-      <p>과세 유형이 바뀌면 이자 35만원 기준으로 일반과세 53,900원, 세금우대 33,250원, 비과세 0원입니다. <b>비과세 상품이라면 일반과세보다 53,900원을 더 받는</b> 셈입니다.</p>
+      <p>같은 금리인데 세후 수익률이 <b>1.36%p</b> 벌어집니다. 원금 합계가 같다면(예: 월 83만 3천원씩 12개월) 적금 금리가 예금의 약 <b>1.85배</b>(12 ÷ 6.5)는 되어야 같은 이자를 받습니다. 위 표처럼 적금 원금이 600만원이면 약 <b>3.1배</b>가 필요합니다. 반대로 적금은 매달 나눠 넣어 목돈 부담이 적다는 장점이 있으니, 목적이 다르면 비교 대상도 달라집니다.</p>
+      <p>과세 유형이 바뀌면 이자 35만원 기준으로 일반과세 53,900원, 세금우대 33,250원, 조합 예탁금 20,650원(2026년 가입)·4,900원(2025년까지 가입), 비과세 0원입니다. <b>비과세 상품이라면 일반과세보다 53,900원을 더 받는</b> 셈입니다.</p>
     </section>
 
     <section class="prose" id="faq" style="margin-top:16px;">
@@ -408,13 +412,13 @@
         <details open>
           <summary><span class="q">Q</span>적금 이자가 예금보다 적게 나오는 이유는 무엇인가요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>적금은 매달 나눠 넣기 때문에 마지막 달 납입분에는 이자가 거의 붙지 않습니다. 12개월 적금의 평균 예치 기간은 약 6.5개월이라 실효 이자율이 표시 금리의 절반 수준이 됩니다.</p>
+            <p>적금은 매달 나눠 넣기 때문에 마지막 달 납입분에는 이자가 거의 붙지 않습니다. 12개월 적금의 평균 예치 기간은 약 6.5개월이라 원금 합계 대비 실제 이자는 표시 금리의 절반 남짓(약 54%)입니다.</p>
           </div>
         </details>
         <details>
           <summary><span class="q">Q</span>이자소득세는 얼마인가요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>일반과세는 이자소득세 14%와 지방소득세 1.4%를 합쳐 <b>15.4%</b>입니다. 비과세 종합저축은 0%, 세금우대 상품은 상품별로 9%대입니다.</p>
+            <p>일반과세는 이자소득세 14%와 지방소득세 1.4%를 합쳐 <b>15.4%</b>입니다. 비과세 종합저축은 0%(1인 원금 5,000만원 한도), 세금우대종합저축은 9.5%입니다. 농·수협 등 조합 예탁금은 2025년까지 가입분 1.4%이고, 2026년 이후 가입분은 5.9%(2026년)·9.5%(2027년 이후)입니다. 다만 직전 해 총급여 7,000만원 이하 근로자 등은 2028년 가입분까지 1.4%가 유지됩니다(조세특례제한법 제89조의3 제2항).</p>
           </div>
         </details>
         <details>
@@ -441,7 +445,9 @@
       <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 이자소득 원천징수 15.4%(소득세 14% + 지방소득세 1.4%)</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
       <ul class="source-list">
         <li><a href="https://www.law.go.kr/법령/소득세법/제129조" target="_blank" rel="noopener">소득세법 제129조</a>(원천징수세율) — 이자소득 14%, 지방소득세 1.4%</li>
-        <li><a href="https://www.law.go.kr/법령/조세특례제한법/제88조의2" target="_blank" rel="noopener">조세특례제한법 제88조의2</a> — 비과세 종합저축(1인 5,000만원 한도) · 같은 법의 세금우대 상품 세율</li>
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법/제88조의2" target="_blank" rel="noopener">조세특례제한법 제88조의2</a> — 비과세 종합저축(1인 5,000만원 한도, 2028년 말 가입분까지)</li>
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법/제89조의3" target="_blank" rel="noopener">조세특례제한법 제89조의3</a> — 조합 예탁금 저율과세(1인 3,000만원, 가입 연도별 세율) · <a href="https://www.law.go.kr/법령/농어촌특별세법/제5조" target="_blank" rel="noopener">농어촌특별세법 제5조</a>(감면세액의 10%)</li>
+        <li><a href="https://www.law.go.kr/법령/국고금관리법/제47조" target="_blank" rel="noopener">국고금 관리법 제47조</a> — 세금 10원 미만 끝수 버림</li>
         <li><a href="https://www.kfb.or.kr/" target="_blank" rel="noopener">은행연합회</a>·각 은행 상품설명서 — 단리·월복리 계산 방식, 중도해지 금리 · 상품 금리 비교는 <a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener">금융감독원 금융상품 한눈에</a></li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 특정 금융상품을 추천하지 않습니다. 가입 전 상품설명서와 약관을 확인하세요.</p>
@@ -544,8 +550,26 @@
 
 <script>
 /* DP-CORE-START */
-var DP_TAX = { normal: 0.154, prefer: 0.095, none: 0 };
-var DP_TAX_NAME = { normal: '일반과세 15.4%', prefer: '세금우대 9.5%', none: '비과세 0%' };
+var DP_TAX = { normal: 0.154, prefer: 0.095, union14: 0.014, union59: 0.059, union95: 0.095, none: 0 };
+var DP_TAX_NAME = { normal: '일반과세 15.4%', prefer: '세금우대 9.5%', union14: '조합 예탁금 1.4%', union59: '조합 예탁금 5.9%', union95: '조합 예탁금 9.5%', none: '비과세 0%' };
+/* 세금은 세목별로 따로 계산해 10원 미만을 버린다(국고금 관리법 제47조).
+   normal: 소득세 14% + 지방소득세(소득세의 10%) / prefer: 소득세 9% + 농어촌특별세 0.5%
+   union14: 농어촌특별세 1.4%(소득세 비과세분) / union59: 소득세 5% + 농어촌특별세 0.9% / union95: 소득세 9% + 농어촌특별세 0.5%(조세특례제한법 제89조의3, 농어촌특별세법 제5조) */
+var DP_TAX_PARTS = { normal: [0.14], prefer: [0.09, 0.005], union14: [0.014], union59: [0.05, 0.009], union95: [0.09, 0.005], none: [] };
+/* 원금 한도: 비과세종합저축 1인 5,000만원(조세특례제한법 제88조의2), 조합 예탁금 1인 3,000만원(제89조의3). 넘는 원금 몫은 일반과세 */
+var DP_TAX_LIMIT = { none: 50000000, union14: 30000000, union59: 30000000, union95: 30000000 };
+/* 10원 미만 버림. 1e-7은 곱셈 소수점 오차(49,000이 48,999.9999…로 되는 경우)만 바로잡는 값이라 9.996원은 0원 */
+function dpFloor10(v){ return Math.floor(v / 10 + 1e-7) * 10; }
+function dpTaxOf(g, key){
+  var parts = DP_TAX_PARTS[key] || DP_TAX_PARTS.normal;
+  var t = 0;
+  for (var i = 0; i < parts.length; i++){
+    var p = dpFloor10(g * parts[i]);
+    t += p;
+    if (key === 'normal') t += dpFloor10(p * 0.1);
+  }
+  return t;
+}
 
 function dpInterest(amount, annualRate, months, compound, kind){
   var a = Math.max(0, amount || 0);
@@ -561,12 +585,16 @@ function dpInterest(amount, annualRate, months, compound, kind){
   return a * (Math.pow(1 + i, m) - 1);
 }
 
-function dpPack(gross, principal, taxRate){
+function dpPack(gross, principal, taxKey){
   var g = Math.round(gross);
-  var tax = Math.round(g * taxRate);
+  var key = DP_TAX[taxKey] !== undefined ? taxKey : 'normal';
+  var limit = DP_TAX_LIMIT[key] || 0;
+  var over = limit > 0 && principal > limit ? (principal - limit) / principal : 0;
+  var gOver = Math.round(g * over);
+  var tax = dpTaxOf(g - gOver, key) + (gOver > 0 ? dpTaxOf(gOver, 'normal') : 0);
   var net = g - tax;
   return {
-    taxRate: taxRate, gross: g, tax: tax, net: net,
+    taxKey: key, taxRate: DP_TAX[key], overLimit: gOver > 0, gross: g, tax: tax, net: net,
     maturity: principal + net,
     returnRate: principal > 0 ? net / principal * 100 : 0,
     annualRate: principal > 0 ? (net / principal * 100) / (1) : 0
@@ -577,8 +605,9 @@ function dpEvaluate(cfg){
   cfg = cfg || {};
   var kind = cfg.kind === 'saving' ? 'saving' : 'deposit';
   var amount = Math.max(0, Math.round(cfg.amount || 0));
-  var rate = Math.max(0, cfg.rate || 0);
-  var months = Math.max(1, Math.round(cfg.months || 12));
+  /* 입력칸 상한(연 30%, 120개월)을 계산에도 적용 */
+  var rate = Math.min(30, Math.max(0, cfg.rate || 0));
+  var months = Math.min(120, Math.max(1, Math.round(cfg.months || 12)));
   var compound = !!cfg.compound;
   var taxKey = DP_TAX[cfg.tax] !== undefined ? cfg.tax : 'normal';
   var principal = kind === 'saving' ? amount * months : amount;
@@ -590,13 +619,16 @@ function dpEvaluate(cfg){
     kind: kind, amount: amount, rate: rate, months: months, compound: compound, tax: taxKey,
     principal: principal, gross: Math.round(gross),
     grossSimple: Math.round(grossSimple), grossCompound: Math.round(grossCompound),
-    gain: Math.round(grossCompound - grossSimple),
+    gain: Math.round(grossCompound) - Math.round(grossSimple),
     monthsFactor: months / 12,
-    main: dpPack(gross, principal, DP_TAX[taxKey]),
+    main: dpPack(gross, principal, taxKey),
     compare: {
-      normal: dpPack(gross, principal, DP_TAX.normal),
-      prefer: dpPack(gross, principal, DP_TAX.prefer),
-      none: dpPack(gross, principal, DP_TAX.none)
+      normal: dpPack(gross, principal, 'normal'),
+      prefer: dpPack(gross, principal, 'prefer'),
+      union14: dpPack(gross, principal, 'union14'),
+      union59: dpPack(gross, principal, 'union59'),
+      union95: dpPack(gross, principal, 'union95'),
+      none: dpPack(gross, principal, 'none')
     },
     empty: amount <= 0
   };
@@ -679,13 +711,14 @@ function dpMan(n){
     }
 
     var m = r.main;
-    var best = r.compare.none.net - r.compare.normal.net;
+    var best = r.compare.none.net - m.net;
     el.verdict.className = 'calc-verdict is-good';
     el.verdict.innerHTML = '<span class="v-tag">' + (saving ? '적금' : '예금') + ' · ' + DP_TAX_NAME[r.tax] + '</span>'
       + '<span class="v-title">세후 이자 ' + dpWon(m.net) + '</span>'
       + '<span class="v-desc">' + r.months + '개월 ' + r.rate.toFixed(2) + '% ' + (r.compound ? '월복리' : '단리') +
-      ' 기준입니다. 세전 이자 ' + dpWon(m.gross) + '에서 세금 ' + dpWon(m.tax) + '을 뺀 금액이며, 비과세 상품이라면 ' +
-      dpWon(best) + '을 더 받습니다.</span>';
+      ' 기준입니다. 세전 이자 ' + dpWon(m.gross) + '에서 세금 ' + dpWon(m.tax) + '을 뺀 금액이며, ' +
+      (r.tax === 'none' ? '비과세(1인 원금 5,000만원 한도) 기준입니다' : best > 0 ? '비과세 상품이라면 지금 고른 과세 유형보다 ' + dpWon(best) + '을 더 받습니다' : best < 0 ? '이 금액이면 비과세 상품은 한도 5,000만원을 넘는 몫이 일반과세라 지금 고른 과세 유형보다 ' + dpWon(-best) + '을 덜 받습니다' : '비과세 상품이어도 받는 이자는 같습니다') +
+      (m.overLimit ? '. 원금이 한도를 넘어 넘는 몫의 이자는 일반과세로 계산했습니다' : '') + '.</span>';
 
     el.resInterest.className = 'calc-res';
     el.resInterest.innerHTML = '<div class="r-head">세후 이자 (' + (r.compound ? '월복리' : '단리') + ')</div><dl>'
@@ -708,22 +741,23 @@ function dpMan(n){
     sum += '<div><dt>기간·금리</dt><dd>' + r.months + '개월 / 연 ' + r.rate.toFixed(2) + '%</dd></div>';
     sum += '<div><dt>원금 합계</dt><dd>' + dpWon(r.principal) + '</dd></div>';
     sum += '<div><dt>세전 이자</dt><dd>' + dpWon(m.gross) + '</dd></div>';
-    sum += '<div><dt>세금 (' + (m.taxRate * 100).toFixed(1) + '%)</dt><dd class="neg">−' + dpWon(m.tax) + '</dd></div>';
+    sum += '<div><dt>세금 (' + DP_TAX_NAME[r.tax].replace(/^[^0-9]*/, '') + (m.overLimit ? '·한도 초과분 15.4%' : '') + ')</dt><dd class="neg">−' + dpWon(m.tax) + '</dd></div>';
     sum += '<div class="total"><dt>세후 이자</dt><dd class="pos">' + dpWon(m.net) + '</dd></div>';
     el.summary.innerHTML = sum;
 
     var tb = '<table class="calc-table"><thead><tr><th>과세 유형</th><th>세율</th><th>세금</th><th>세후 이자</th><th>만기 수령액</th></tr></thead><tbody>';
-    ['normal', 'prefer', 'none'].forEach(function(k){
+    ['normal', 'prefer', 'union95', 'union59', 'union14', 'none'].forEach(function(k){
       var c = r.compare[k];
-      tb += '<tr><td>' + DP_TAX_NAME[k] + (k === r.tax ? ' ·선택' : '') + '</td><td>' + (c.taxRate * 100).toFixed(1) + '%</td><td>'
+      tb += '<tr><td>' + DP_TAX_NAME[k].replace(/ [0-9.]+%$/, '') + (k === r.tax ? ' ·선택' : '') + '</td><td>' + (Math.round(c.taxRate * 1000) / 10) + '%' + (c.overLimit ? '*' : '') + '</td><td>'
         + dpWon(c.tax) + '</td><td>' + dpWon(c.net) + '</td><td>' + dpWon(c.maturity) + '</td></tr>';
     });
     tb += '</tbody></table>';
+    if (r.compare.none.overLimit || r.compare.union14.overLimit || r.compare.union59.overLimit || r.compare.union95.overLimit) tb += '<p class="calc-tip">* 원금이 한도(비과세 5,000만원, 조합 예탁금 3,000만원)를 넘어 넘는 몫의 이자는 15.4%로 계산했습니다.</p>';
     el.taxBody.innerHTML = tb;
 
     var mb = '<table class="calc-table"><thead><tr><th>방식</th><th>세전 이자</th><th>세후 이자</th></tr></thead><tbody>';
-    mb += '<tr><td>단리</td><td>' + dpWon(r.grossSimple) + '</td><td>' + dpWon(dpPack(r.grossSimple, r.principal, m.taxRate).net) + '</td></tr>';
-    mb += '<tr><td>월복리</td><td>' + dpWon(r.grossCompound) + '</td><td>' + dpWon(dpPack(r.grossCompound, r.principal, m.taxRate).net) + '</td></tr>';
+    mb += '<tr><td>단리</td><td>' + dpWon(r.grossSimple) + '</td><td>' + dpWon(dpPack(r.grossSimple, r.principal, r.tax).net) + '</td></tr>';
+    mb += '<tr><td>월복리</td><td>' + dpWon(r.grossCompound) + '</td><td>' + dpWon(dpPack(r.grossCompound, r.principal, r.tax).net) + '</td></tr>';
     mb += '<tr><td>차이</td><td colspan="2"><b>' + dpWon(r.gain) + '</b> (세전 기준)</td></tr>';
     mb += '</tbody></table>';
     el.modeBody.innerHTML = mb;
@@ -768,7 +802,7 @@ function dpMan(n){
     var text = (r.kind === 'saving' ? '적금' : '예금') + ' 이자 계산\n'
       + '· ' + (r.kind === 'saving' ? '월 ' + dpWon(r.amount) : dpWon(r.amount)) + ' / ' + r.months + '개월 / 연 ' + r.rate.toFixed(2) + '% / ' + (r.compound ? '월복리' : '단리') + '\n'
       + '· 원금 합계 ' + dpWon(r.principal) + ', 세전 이자 ' + dpWon(m.gross) + '\n'
-      + '· 세금 ' + dpWon(m.tax) + ' (' + DP_TAX_NAME[r.tax] + ') → 세후 이자 ' + dpWon(m.net) + '\n'
+      + '· 세금 ' + dpWon(m.tax) + ' (' + DP_TAX_NAME[r.tax] + (m.overLimit ? ', 한도 초과분 15.4%' : '') + ') → 세후 이자 ' + dpWon(m.net) + '\n'
       + '· 만기 수령액 ' + dpWon(m.maturity) + '\n'
       + '결과 링크: https://usefulkit.kr/deposit-interest.html\n킷랩(KitLab) 생활 계산기';
     function fallback(){

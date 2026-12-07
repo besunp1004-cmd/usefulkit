@@ -238,10 +238,10 @@
 
       <h2>2단계 — 퇴직소득세는 네 단계로 계산합니다</h2>
       <ol class="steps">
-        <li><span class="n">1</span><span class="t"><b>근속연수공제</b>5년 이하 연 100만원, 5~10년 500만원+연 200만원, 10~20년 1,500만원+연 250만원, 20년 초과 4,000만원+연 300만원.</span></li>
+        <li><span class="n">1</span><span class="t"><b>근속연수공제</b>5년 이하 연 100만원, 5~10년 500만원 + 5년을 넘는 해마다 200만원, 10~20년 1,500만원 + 10년을 넘는 해마다 250만원, 20년 초과 4,000만원 + 20년을 넘는 해마다 300만원(예: 10년이면 1,500만원).</span></li>
         <li><span class="n">2</span><span class="t"><b>환산급여</b>(퇴직금 − 근속연수공제) ÷ 근속연수 × 12. 30년 모은 돈을 '1년치 소득'으로 줄여 놓는 과정입니다.</span></li>
         <li><span class="n">3</span><span class="t"><b>환산급여공제</b>800만원 이하 전액, 7,000만원 이하 800만원+초과분 60%, 1억원 이하 4,520만원+초과분 55%, 3억원 이하 6,170만원+초과분 45%, 3억원 초과 1억 5,170만원+초과분 35%.</span></li>
-        <li><span class="n">4</span><span class="t"><b>세율 적용 후 되돌리기</b>과세표준에 기본세율을 적용한 세액을 ÷12 × 근속연수로 되돌립니다. 여기에 지방소득세 10%가 붙습니다.</span></li>
+        <li><span class="n">4</span><span class="t"><b>세율 적용 후 되돌리기</b>과세표준에 기본세율(누진공제 포함)을 적용한 세액을 ÷12 × 근속연수로 되돌립니다. 여기에 지방소득세 10%가 붙습니다.</span></li>
       </ol>
       <p>이렇게 나눴다 곱하는 방식을 <b>연분연승</b>이라고 합니다. 한꺼번에 받은 돈에 높은 세율이 몰리지 않도록 만든 장치라서, 근속 10년·퇴직금 5,000만원의 세금은 약 74만 8,000원(실효 1.5%)입니다.</p>
 
@@ -266,8 +266,9 @@
             <div class="calc-input calc-input-sm"><input id="sv-startDate" type="date"></div>
           </div>
           <div class="calc-field">
-            <label class="calc-label" for="sv-endDate">퇴사일</label>
+            <label class="calc-label" for="sv-endDate">퇴사일 (마지막 재직일)</label>
             <div class="calc-input calc-input-sm"><input id="sv-endDate" type="date"></div>
+            <p class="calc-tip">회사와 고용관계가 끝나는 날을 넣습니다. 남은 연차를 쓰고 그만두면 마지막 출근일이 아니라 연차가 끝나는 날(사직서·인사기록의 퇴사일)입니다.</p>
           </div>
         </div>
         <details class="calc-adv" style="margin-top:10px;">
@@ -276,7 +277,7 @@
             <div class="calc-field" style="margin-top:10px;">
               <label class="calc-label" for="sv-serviceDays">재직일수 직접 입력</label>
               <div class="calc-input calc-input-sm"><input id="sv-serviceDays" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="calc-unit">일</span></div>
-              <p class="calc-tip">입사일과 퇴사일을 넣으면 그 값이 우선입니다. 날짜 없이 계산할 때만 입력하세요.</p>
+              <p class="calc-tip">입사일과 퇴사일을 넣으면 그 값이 우선입니다. 날짜 없이 계산할 때만 입력하세요. 일수만으로는 윤년이 낀 1년과 평년의 1년 1일을 구분할 수 없어, 근속연수(세금)는 365.2425일을 1년으로 본 추정치입니다. 정확히 계산하려면 날짜를 넣으세요.</p>
             </div>
           </div>
         </details>
@@ -298,7 +299,7 @@
           <div class="calc-field">
             <label class="calc-label" for="sv-annual">연차수당 (연간)</label>
             <div class="calc-input calc-input-sm"><input id="sv-annual" type="number" inputmode="numeric" min="0" step="10" placeholder="0"><span class="calc-unit">만원</span></div>
-            <p class="calc-tip">3개월분(×3/12)이 더해집니다.</p>
+            <p class="calc-tip">3개월분(×3/12)이 더해집니다. 퇴직 전에 이미 지급 사유가 생긴 미사용 연차수당(보통 전년도 연차분)만 넣고, 퇴직으로 새로 생겨 정산받는 연차수당은 넣지 않습니다. 3개월 급여 합계에 이미 넣었다면 여기에는 넣지 마세요.</p>
           </div>
         </div>
         <details class="calc-adv">
@@ -348,7 +349,9 @@
           <li><b>①</b><span>퇴직일로부터 <b>14일 이내</b>에 지급해야 합니다(근로자퇴직급여 보장법). 지연되면 이자가 붙습니다.</span></li>
           <li><b>②</b><span>퇴직금은 <b>IRP 계좌로 이체</b>되는 경우가 일반적입니다. 55세 이후 연금으로 받으면 세금이 30~50% 줄어듭니다(수령연차 10년 이하 30%·20년 이하 40%·20년 초과 50%).</span></li>
           <li><b>③</b><span>중간정산을 했다면 그 이후 기간만 근속연수에 들어갑니다. 정산 이력이 있으면 회사에 확인하세요.</span></li>
-          <li><b>④</b><span>평균임금이 통상임금보다 적으면 <b>통상임금</b>으로 계산합니다. 수당이 많은 직군은 차이가 큽니다.</span></li>
+          <li><b>④</b><span>평균임금이 통상임금보다 적으면 <b>통상임금</b>을 평균임금으로 봅니다(근로기준법 제2조 제2항). 이 계산기는 평균임금으로만 계산하니, 1일 통상임금이 더 높다면 그 금액 × 30일 × 재직일수 ÷ 365로 따로 비교하세요.</span></li>
+          <li><b>⑤</b><span>4주 평균 1주 <b>소정근로시간이 15시간 미만</b>(계약상 정한 근로시간 기준, 실제 일한 시간이 아님)인 기간은 법정 퇴직금 계산에서 빠집니다(근로자퇴직급여 보장법 제4조).</span></li>
+          <li><b>⑥</b><span>최근 3개월에 <b>육아휴직·출산휴가·업무상 부상 휴업·수습(시작일부터 3개월 이내)</b> 등 평균임금 제외 기간이 있으면 그 기간과 그 기간의 임금을 모두 빼야 합니다. '3개월 총일수 직접 입력'과 급여 칸을 고쳐 넣으세요. 3개월 전체가 제외 기간이면 이 계산기로는 구할 수 없으니 회사·노동부에 산정 방법을 확인하세요.</span></li>
         </ul>
       </section>
 
@@ -356,8 +359,8 @@
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
           <p><b>퇴직금</b> — 근로자퇴직급여 보장법 제8조: 1일 평균임금 × 30일 × (재직일수 ÷ 365). 평균임금은 근로기준법 제2조 제1항 제6호에 따라 퇴직 전 3개월 임금총액을 그 기간 총일수로 나눕니다(제외 기간·임금은 같은 법 시행령 제2조).</p>
-          <p><b>퇴직소득세</b> — 소득세법 제48조(근속연수공제·환산급여공제), 제55조(기본세율). 환산급여 = (퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12, 산출세액 = (환산급여 − 환산급여공제) × 기본세율 ÷ 12 × 근속연수. 지방소득세 10%를 더합니다.</p>
-          <p><b>포함하지 않은 것</b> — 비과세 퇴직소득(장해보상금 등), 중간정산 이력, 임원 퇴직금 한도 초과분, 퇴직연금 DC형 적립금 운용수익, 2015년 이전 근속분의 경과규정(2016년 이후 퇴직자 기준으로 계산)은 반영하지 않았습니다.</p>
+          <p><b>퇴직소득세</b> — 소득세법 제48조(근속연수공제·환산급여공제), 제55조(기본세율). 환산급여 = (퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12, 산출세액 = (환산급여 − 환산급여공제)에 기본세율(누진공제 포함)을 적용한 금액 ÷ 12 × 근속연수. 지방소득세 10%를 더하고, 국세·지방세는 각각 10원 미만을 버리며(국고금 관리법 제47조) 소득세가 1,000원 미만이면 걷지 않습니다(소득세법 제86조). 퇴사일은 마지막 근무일로 보고, 재직일수는 입사일부터 퇴사일까지, 평균임금 3개월과 근속연수는 그다음 날(퇴직일)을 기준으로 셉니다.</p>
+          <p><b>포함하지 않은 것</b> — 비과세 퇴직소득(장해보상금 등), 중간정산 이력(중간정산 뒤 퇴직 때 합산 정산하는 방식), 통상임금 비교, 주 15시간 미만 근로자 제외, 평균임금 제외 기간, 임원 퇴직금 한도 초과분, 퇴직연금 DC형 적립금 운용수익, 2015년 이전 근속분의 경과규정(2016년 이후 퇴직자 기준으로 계산)은 반영하지 않았습니다.</p>
           <p><b>주의</b> — 퇴직소득세는 회사가 원천징수하고, 다음 연도 5월에 확정신고로 정산됩니다. 실제 금액은 회사 급여 담당자나 홈택스에서 확인하세요.</p>
         </div>
       </details>
@@ -375,19 +378,19 @@
             <tr><th>수령 방법</th><th>내는 세금</th><th>세후 수령액</th><th>절약</th></tr>
           </thead>
           <tbody>
-            <tr><td>즉시 일시금 수령</td><td class="num">49만 7,805원</td><td class="num">3,735만 8,479원</td><td class="num">—</td></tr>
-            <tr><td>IRP 이체 후 연금 1~10년차에 수령</td><td class="num">34만 8,463원 (70%)</td><td class="num">3,750만 7,821원</td><td class="num">14만 9,342원</td></tr>
-            <tr><td>IRP 이체 후 연금 11~20년차에 수령</td><td class="num">29만 8,683원 (60%)</td><td class="num">3,755만 7,601원</td><td class="num">19만 9,122원</td></tr>
-            <tr><td>IRP 이체 후 연금 21년차 이후 수령</td><td class="num">24만 8,902원 (50%)</td><td class="num">3,760만 7,382원</td><td class="num">24만 8,903원</td></tr>
+            <tr><td>즉시 일시금 수령</td><td class="num">49만 7,800원</td><td class="num">3,735만 8,484원</td><td class="num">—</td></tr>
+            <tr><td>IRP 이체 후 연금 1~10년차에 수령</td><td class="num">34만 8,450원 (70%)</td><td class="num">3,750만 7,834원</td><td class="num">14만 9,350원</td></tr>
+            <tr><td>IRP 이체 후 연금 11~20년차에 수령</td><td class="num">29만 8,680원 (60%)</td><td class="num">3,755만 7,604원</td><td class="num">19만 9,120원</td></tr>
+            <tr><td>IRP 이체 후 연금 21년차 이후 수령</td><td class="num">24만 8,890원 (50%)</td><td class="num">3,760만 7,394원</td><td class="num">24만 8,910원</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:13.5px;color:#6B7684;">※ 퇴직금 전액을 같은 연차에 연금으로 받는다고 단순 가정한 비교입니다. 세율은 해마다 인출하는 금액에 그 해의 <b>실제 연금수령 연차</b>로 적용되므로, 계좌에 오래 두었다가 처음 받는 해는 1년차입니다.</p>
+      <p style="font-size:13.5px;color:#6B7684;">※ 퇴직금 전액을 같은 연차에 연금으로 받는다고 단순 가정한 비교입니다. 세율은 해마다 인출하는 금액에 그 해의 <b>실제 연금수령 연차</b>로 적용되므로, 계좌에 오래 두었다가 처음 받는 해는 1년차입니다. 또 감면은 해마다 <b>연금수령한도</b> 안에서 꺼낸 금액에만 적용되고, 한도를 넘겨 꺼낸 금액은 감면 없이 일시금과 같은 세금을 냅니다.</p>
       <div class="callout warn">
         <span class="callout-title">중간에 깨면 감면이 사라집니다</span>
         IRP를 연금이 아닌 <b>일시금으로 해지</b>하면 과세이연된 퇴직소득세를 그대로 내고, 운용수익에는 기타소득세 16.5%가 붙습니다. 연금수령 요건(55세 이후 연금 개시 신청, 해마다 연금수령한도 안에서 인출)을 확인하고 넣으세요. 연금수령한도는 금액이 아니라 <b>평가액 ÷ (11 − 연금수령연차) × 120%</b>로 정해지고, 연금수령연차 11년차부터는 한도가 없습니다. 운용수익·세액공제분은 다른 사적연금과 합쳐 <b>연 1,500만원</b>을 넘으면 종합과세와 15% 분리과세(지방소득세 포함 16.5%) 중 고를 수 있고, 퇴직금 원금은 이 판정에서 빠집니다.
       </div>
-      <p>퇴직금이 크지 않다면 IRP의 세금 감면액은 수십만원 수준입니다. 반대로 <b>퇴직금이 1억원을 넘으면</b> 감면액이 수백만원으로 커지므로 IRP 이체를 진지하게 검토할 만합니다.</p>
+      <p>IRP 감면액은 퇴직소득세의 30~50%라서 <b>세금이 클 때만</b> 커집니다. 같은 퇴직금 1억원이라도 근속 5년이면 퇴직소득세가 약 1,036만원이라 감면이 약 311만~518만원이지만, 근속 20년이면 세금이 약 123만원이라 감면은 37만~62만원 수준입니다. 근속이 짧고 퇴직금이 클수록 IRP 이체를 진지하게 검토할 만합니다.</p>
     </section>
 
     <section class="prose" id="read-result" style="margin-top:16px;">
@@ -573,7 +576,8 @@ function svParseDate(s){
   if (p.length !== 3) return null;
   var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
   if (!y || !m || !d) return null;
-  return Date.UTC(y, m - 1, d);
+  var t = Date.UTC(y, m - 1, d);
+  return t === 0 ? 1 : t; /* 1970-01-01(값 0)이 빈값으로 처리되지 않도록 1ms 보정 */
 }
 function svAddMonths(t, n){
   var d = new Date(t);
@@ -581,11 +585,18 @@ function svAddMonths(t, n){
   var endOfTarget = new Date(Date.UTC(y, m + n + 1, 0));
   return Date.UTC(y, m + n, Math.min(day, endOfTarget.getUTCDate()));
 }
+/* 입사일부터 n개월이 끝난 다음 날. 마지막 달에 같은 날이 없으면 그 달 말일에 끝나므로 다음 달 1일(민법 제160조 제3항) */
+function svAnniv(t, n){
+  var d = new Date(t);
+  var y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+  var last = new Date(Date.UTC(y, m + n + 1, 0)).getUTCDate();
+  return day <= last ? Date.UTC(y, m + n, day) : Date.UTC(y, m + n, last) + SV_DAY;
+}
 function svServiceMonths(startMs, endMs){
   if (!startMs || !endMs || endMs < startMs) return 0;
   var months = 0;
-  while (svAddMonths(startMs, months + 1) <= endMs) months++;
-  if (endMs > svAddMonths(startMs, months)) months++;
+  while (svAnniv(startMs, months + 1) <= endMs) months++;
+  if (endMs > svAnniv(startMs, months)) months++;
   return months;
 }
 /* 근속연수: 1년 미만의 기간은 1년으로 본다(소득세법 제48조 제1항). 8년 9개월 → 9년 */
@@ -630,26 +641,33 @@ function svEvaluate(cfg){
   if (startMs && endMs && endMs >= startMs) serviceDays = Math.round((endMs - startMs) / SV_DAY) + 1;
   else if (!reversed) serviceDays = won(cfg.serviceDays);
 
-  var autoPeriod = endMs ? Math.round((endMs - svAddMonths(endMs, -3)) / SV_DAY) : 0;
+  /* 퇴사일 = 마지막 재직일(고용관계가 끝나는 날). 퇴직일(다음 날) 이전 3개월을 평균임금 기간으로, 근속연수도 퇴직일까지로 센다 */
+  var exitMs = endMs ? endMs + SV_DAY : 0;
+  var autoPeriod = exitMs ? Math.round((exitMs - svAddMonths(exitMs, -3)) / SV_DAY) : 0;
   var days = periodInput > 0 ? periodInput : (autoPeriod > 0 ? autoPeriod : 90);
 
   var wage3m = pay3m + bonus * 3 / 12 + annual * 3 / 12;
   var dailyWage = days > 0 ? wage3m / days : 0;
   var totalSeverance = Math.round(dailyWage * 30 * (serviceDays / 365));
 
-  var years = svServiceYears(startMs, endMs);
-  var months = svServiceMonths(startMs, endMs);
-  if (!years && serviceDays > 0) years = Math.max(1, Math.ceil(serviceDays / 365));
+  var years = svServiceYears(startMs, exitMs);
+  var months = svServiceMonths(startMs, exitMs);
+  /* 일수만 넣은 경우: 윤년(366일)도 1년으로 보도록 365.2425일 기준, 1년 미만은 1년 */
+  if (!years && serviceDays > 0) years = Math.max(1, Math.ceil((serviceDays - 1) / 365.2425));
   // 법정 퇴직금 1년 판정: 날짜가 있으면 달력상 1년(윤년 포함), 없으면 365일
-  var eligible = (startMs && endMs && endMs >= startMs) ? (svAddMonths(startMs, 12) <= endMs + SV_DAY) : serviceDays >= 365;
+  var eligible = (startMs && endMs && endMs >= startMs) ? (svAnniv(startMs, 12) <= endMs + SV_DAY) : serviceDays >= 365;
 
   var serviceDeduction = Math.min(totalSeverance, Math.round(svServiceDeduction(years)));
-  var converted = years > 0 ? Math.round((totalSeverance - serviceDeduction) / years * 12) : 0;
-  var convertedDeduction = Math.round(Math.min(converted, svConvertedDeduction(converted)));
-  var taxBase = Math.max(0, converted - convertedDeduction);
+  /* 환산급여·환산급여공제는 중간에 반올림하지 않고, 과세표준에서 원 미만을 버린다(1e-7은 소수점 오차 보정) */
+  var convertedRaw = years > 0 ? (totalSeverance - serviceDeduction) / years * 12 : 0;
+  var converted = Math.floor(convertedRaw + 1e-7);
+  var taxBase = Math.max(0, Math.floor(convertedRaw - Math.min(convertedRaw, svConvertedDeduction(convertedRaw)) + 1e-7));
+  var convertedDeduction = Math.max(0, converted - taxBase);
   var convertedTax = Math.floor(svBasicTax(taxBase));
-  var incomeTax = Math.floor(convertedTax / 12 * years);
-  var localTax = Math.floor(incomeTax * 0.1);
+  /* 국세·지방세 각각 10원 미만 버림(국고금 관리법 제47조), 소득세 1,000원 미만은 징수하지 않음(소득세법 제86조) */
+  var incomeTax = Math.floor(convertedTax / 12 * years / 10 + 1e-7) * 10;
+  if (incomeTax < 1000) incomeTax = 0;
+  var localTax = Math.floor(incomeTax * 0.1 / 10 + 1e-7) * 10;
   var taxTotal = incomeTax + localTax;
 
   return {
@@ -667,8 +685,8 @@ function svEvaluate(cfg){
   };
 }
 function svPensionTax(incomeTax, localTax, keepRate){
-  var t = Math.floor(incomeTax * keepRate);
-  var l = Math.floor(t * 0.1);
+  var t = Math.floor(incomeTax * keepRate / 10 + 1e-7) * 10;
+  var l = Math.floor(t * 0.1 / 10 + 1e-7) * 10;
   return { incomeTax: t, localTax: l, total: t + l };
 }
 function svComma(n){
