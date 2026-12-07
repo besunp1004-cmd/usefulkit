@@ -114,6 +114,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "대출·주거",
+      "item": "https://usefulkit.kr/#cat-loan"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "청년·신혼·출산 가구 정책대출 판독기",
+      "item": "https://usefulkit.kr/policy-loan-check.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -123,6 +149,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -147,6 +174,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-loan">대출·주거</a></li>
+        <li><span aria-current="page">청년·신혼·출산 가구 정책대출 판독기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">정책대출</span>
       <h1>청년·신혼·출산 가구 정책대출 판독기</h1>
@@ -155,6 +190,7 @@
         <span>2026년 11월 기준</span>
         <span>주택도시기금·보금자리론</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -173,6 +209,7 @@
         <li><a href="#read-result">결과 읽는 법</a></li>
         <li><a href="#examples">사례</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -439,15 +476,21 @@
         </details>
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>주택도시기금 상품 안내(2026.11) — 신생아 특례 디딤돌·버팀목, 신혼부부 전용, 버팀목, 청년 버팀목</li>
-        <li>한국주택금융공사 보금자리론 안내(2026.11.9 공시) — 소득 요건·한도·금리 5.00~5.30%(아낌e 기준)</li>
-        <li>주택도시기금 기금e든든 신청 안내 — 소득·자산 심사, 필요 서류</li>
-        <li>금융위원회·국토교통부 2026.8 부동산 시장 안정 금융 종합대책 — 신혼부부 소득 선택제</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 주택도시기금·한국주택금융공사 상품 안내 · 금리와 한도는 신청 시점 공시 확인</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://nhuf.molit.go.kr/" target="_blank" rel="noopener">주택도시기금</a> 상품 안내(2026.11) — 신생아 특례 디딤돌·버팀목, 신혼부부 전용, 버팀목, 청년 버팀목</li>
+        <li><a href="https://www.hf.go.kr/" target="_blank" rel="noopener">한국주택금융공사</a> 보금자리론 안내(2026.11.9 공시) — 소득 요건·한도·금리 5.00~5.30%(아낌e 기준)</li>
+        <li>주택도시기금 <a href="https://enhuf.molit.go.kr/" target="_blank" rel="noopener">기금e든든</a> 신청 안내 — 소득·자산 심사, 필요 서류</li>
+        <li><a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a>·<a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a> 2026.8 부동산 시장 안정 금융 종합대책 — 신혼부부 소득 선택제</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 특정 상품을 추천하지 않습니다. 신청 전 기금e든든과 수탁은행에서 조건을 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="dsr-limit.html">
@@ -461,6 +504,10 @@
       <a href="guide-jeonse-loan.html">
         <b>전세 이사·대출 갈아타기</b>
         <span>1주택자의 전세대출 이동과 반환 조건을 정리했습니다.</span>
+      </a>
+      <a href="jeonse-vs-wolse.html">
+        <b>전세 vs 월세 주거비 손익 계산기</b>
+        <span>정책 전세대출 금리를 넣어 전세와 월세 중 덜 드는 쪽을 비교해 보세요.</span>
       </a>
     </div>
 

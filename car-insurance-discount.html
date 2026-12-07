@@ -114,6 +114,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "생활금융",
+      "item": "https://usefulkit.kr/#cat-life"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "자동차보험 할인 특약·마일리지 계산기",
+      "item": "https://usefulkit.kr/car-insurance-discount.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -123,6 +149,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -147,6 +174,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-life">생활금융</a></li>
+        <li><span aria-current="page">자동차보험 할인 특약·마일리지 계산기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">자동차보험</span>
       <h1>자동차보험 할인 특약·마일리지 계산기</h1>
@@ -155,6 +190,7 @@
         <span>2026년 11월 기준</span>
         <span>다이렉트 할인 특약</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -173,6 +209,7 @@
         <li><a href="#read-result">결과 읽는 법</a></li>
         <li><a href="#examples">사례</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -456,15 +493,21 @@
         </details>
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>손해보험협회 소비자포털 — 마일리지특약의 정의와 주행거리 증빙 안내</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 할인율은 보험사 다이렉트 상품 안내 범위 · 실제 할인율은 보험사별로 다름</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://consumer.knia.or.kr/" target="_blank" rel="noopener">손해보험협회 소비자포털</a> — 마일리지특약의 정의와 주행거리 증빙 안내</li>
         <li>보험사 다이렉트 상품 안내(2026년) — 주행거리·블랙박스·커넥티드·자녀·첨단안전장치 할인율 범위</li>
         <li>보험신보(2025.1) — 대중교통 이용 할인특약, 첨단안정장치 할인 확대 보도</li>
-        <li>자동차손해배상 보장법 및 보험업감독규정 — 특약 운영 기준</li>
+        <li><a href="https://www.law.go.kr/법령/자동차손해배상보장법" target="_blank" rel="noopener">자동차손해배상 보장법</a> 및 보험업감독규정(<a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>) — 특약 운영 기준</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 특정 보험사나 상품을 추천하지 않습니다. 가입 전 보험사 상품설명서와 특약 약관을 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="guide-insurance-check.html">
@@ -478,6 +521,10 @@
       <a href="guide-car-insurance.html">
         <b>자동차보험 갱신 전 10분 점검표</b>
         <span>특약과 할인 항목을 빠르게 점검합니다.</span>
+      </a>
+      <a href="costco-break-even.html">
+        <b>코스트코 멤버십 손익분기 계산기</b>
+        <span>연회비를 내고도 남는지 한 해 장보기 금액으로 계산합니다.</span>
       </a>
     </div>
 

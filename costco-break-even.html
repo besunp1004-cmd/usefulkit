@@ -152,6 +152,32 @@
     }
   ]
 }</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "생활금융",
+      "item": "https://usefulkit.kr/#cat-life"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "코스트코 이그제큐티브 vs 골드스타 손익분기 계산기",
+      "item": "https://usefulkit.kr/costco-break-even.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -161,6 +187,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -185,6 +212,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#cat-life">생활금융</a></li>
+        <li><span aria-current="page">코스트코 이그제큐티브 vs 골드스타 손익분기 계산기</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">멤버십 판단</span>
       <h1>코스트코 이그제큐티브 vs 골드스타 손익분기 계산기</h1>
@@ -193,6 +228,7 @@
         <span>2026년 11월 기준</span>
         <span>연회비 86,000원 / 43,000원</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -213,6 +249,7 @@
         <li><a href="#how-to">결과 읽는 법</a></li>
         <li><a href="#downgrade">다운그레이드 기준</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -554,14 +591,20 @@
 <!-- GROWTH:FAQ-END -->
       </div>
 
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>코스트코 코리아 이용약관(시행일 2025년 5월 1일) 제11조 이그제큐티브 멤버십 — 연회비, 2% 리워드 계산·한도(연 1,200,000원)·사용 조건</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 연회비 86,000원 / 43,000원 · 코스트코 코리아 이용약관(2025년 5월 1일 시행)</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.costco.co.kr/" target="_blank" rel="noopener">코스트코 코리아</a> 이용약관(시행일 2025년 5월 1일) 제11조 이그제큐티브 멤버십 — 연회비, 2% 리워드 계산·한도(연 1,200,000원)·사용 조건</li>
         <li>코스트코 코리아 FAQ(이그제큐티브 멤버십) — 온라인몰 적립, 리워드 사용·잔액 환급</li>
-        <li>현대카드 코스트코 리워드 현대카드 가이드북(2026년 3월 기준) — 매장 2%·온라인몰 3%, 전월 50만원 기준, 연 50만 포인트 한도, 바우처 발행·사용</li>
+        <li><a href="https://www.hyundaicard.com/" target="_blank" rel="noopener">현대카드</a> 코스트코 리워드 현대카드 가이드북(2026년 3월 기준) — 매장 2%·온라인몰 3%, 전월 50만원 기준, 연 50만 포인트 한도, 바우처 발행·사용</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 코스트코·현대카드와 제휴하거나 후원받지 않았습니다. 회원권 조건은 바뀔 수 있으니 공식 약관을 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
 
     <div class="next-tools">
       <a href="guide-hidden-money.html">
@@ -575,6 +618,10 @@
       <a href="deposit-interest.html">
         <b>예·적금 이자 계산기</b>
         <span>단리·월복리와 이자소득세를 반영한 실수령 이자를 계산합니다.</span>
+      </a>
+      <a href="car-insurance-discount.html">
+        <b>자동차보험 할인 특약·마일리지 계산기</b>
+        <span>고정지출을 더 줄이려면 자동차보험 할인 특약도 계산해 보세요.</span>
       </a>
     </div>
 
