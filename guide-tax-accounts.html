@@ -115,6 +115,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실용 가이드",
+      "item": "https://usefulkit.kr/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "직장인 절세 계좌 3종 비교 — ISA·연금저축·IRP",
+      "item": "https://usefulkit.kr/guide-tax-accounts.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -124,6 +150,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -148,6 +175,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#guides">실용 가이드</a></li>
+        <li><span aria-current="page">직장인 절세 계좌 3종 비교 — ISA·연금저축·IRP</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">실용 가이드 · 절세</span>
       <h1>직장인 절세 계좌 3종 비교 — ISA·연금저축·IRP</h1>
@@ -156,6 +191,7 @@
         <span>2026년 11월 기준</span>
         <span>세액공제·비과세 비교</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
     <figure class="article-hero-illu">
@@ -175,6 +211,7 @@
         <li><a href="#exit">중도인출·해지</a></li>
         <li><a href="#calc-link">계산기로 확인</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -317,16 +354,23 @@
     </section>
 
     <section class="prose">
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>소득세법 제59조의3 — 연금계좌 세액공제(연금저축 600만원, 합산 900만원, 공제율 12%·15%)</li>
-        <li>소득세법 제59조의3 제3항·제4항 — ISA 만기 자금의 연금계좌 전환 시 추가 공제(10%, 300만원 한도)</li>
-        <li>조세특례제한법 — 개인종합자산관리계좌(ISA) 비과세 한도와 분리과세</li>
-        <li>근로자퇴직급여 보장법 — IRP 중도인출 사유, 위험자산 투자한도</li>
-        <li>기획재정부 2026년 세제개편안 — 생산적금융 ISA 신설·일반 ISA 정비(국회 심의 중)</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 2026년 납입분 세액공제 · 세제개편안은 국회 통과 전 내용</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제59조의3 — 연금계좌 세액공제(연금저축 600만원, 합산 900만원, 공제율 12%·15%)</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제59조의3 제3항·제4항 — ISA 만기 자금의 연금계좌 전환 시 추가 공제(10%, 300만원 한도)</li>
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법</a> — 개인종합자산관리계좌(ISA) 비과세 한도와 분리과세</li>
+        <li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener">근로자퇴직급여 보장법</a> — IRP 중도인출 사유, 위험자산 투자한도</li>
+        <li><a href="https://www.moef.go.kr/" target="_blank" rel="noopener">기획재정부</a> 2026년 세제개편안 — 생산적금융 ISA 신설·일반 ISA 정비(국회 심의 중)</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 금융·세무 자문이 아닙니다. 상품별 조건과 한도는 가입 전 약관으로 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
+
     <div class="next-tools">
       <a href="salary-net.html">
         <b>연봉 실수령액 계산기</b>

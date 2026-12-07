@@ -107,6 +107,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실용 가이드",
+      "item": "https://usefulkit.kr/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "자동차보험 · 실손보험 갱신 전 체크리스트",
+      "item": "https://usefulkit.kr/guide-insurance-check.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -116,6 +142,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -140,6 +167,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#guides">실용 가이드</a></li>
+        <li><span aria-current="page">자동차보험 · 실손보험 갱신 전 체크리스트</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">실용 가이드 · 보험</span>
       <h1>자동차보험 · 실손보험 갱신 전 체크리스트</h1>
@@ -148,6 +183,7 @@
         <span>2026년 11월 기준</span>
         <span>갱신 한 달 전 점검</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -166,6 +202,7 @@
         <li><a href="#silson">실손보험</a></li>
         <li><a href="#checklist">체크리스트</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -293,14 +330,21 @@
     </section>
 
     <section class="prose">
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>보험업감독규정 — 실손의료보험 표준약관(세대별 자기부담률·갱신 주기)</li>
-        <li>금융감독원 소비자 안내 — 자동차보험 특약(주행거리·블랙박스·자녀 할인), 부가서비스 조건</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 실손의료보험 표준약관과 자동차보험 특약 안내 · 상품별 조건은 보험사 확인</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li>보험업감독규정 — 실손의료보험 표준약관(<a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>)(세대별 자기부담률·갱신 주기)</li>
+        <li><a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a> 소비자 안내 — 자동차보험 특약(주행거리·블랙박스·자녀 할인), 부가서비스 조건</li>
         <li>각 보험사 상품설명서 — 담보 한도, 자기부담금, 갱신 조건</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 특정 보험사·상품과 제휴하지 않았습니다. 가입 전 상품설명서와 약관을 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
+
     <div class="next-tools">
       <a href="silson-switch.html">
         <b>실손보험 전환 손익 계산기</b>

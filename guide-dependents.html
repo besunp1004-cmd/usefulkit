@@ -115,6 +115,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실용 가이드",
+      "item": "https://usefulkit.kr/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "13월의 월급 전 필수 확인 — 부양가족·인적공제",
+      "item": "https://usefulkit.kr/guide-dependents.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -124,6 +150,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -148,6 +175,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#guides">실용 가이드</a></li>
+        <li><span aria-current="page">13월의 월급 전 필수 확인 — 부양가족·인적공제</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">실용 가이드 · 연말정산</span>
       <h1>13월의 월급 전 필수 확인 — 부양가족·인적공제</h1>
@@ -156,6 +191,7 @@
         <span>2026년 11월 기준</span>
         <span>기본공제·맞벌이 귀속</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
     <figure class="article-hero-illu">
@@ -175,6 +211,7 @@
         <li><a href="#checklist">제출 전 점검</a></li>
         <li><a href="#calc-link">계산기로 확인</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -312,15 +349,22 @@
     </section>
 
     <section class="prose">
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>소득세법 제50조 — 기본공제(1명당 150만원, 나이 및 소득요건)</li>
-        <li>소득세법 제51조 — 추가공제(경로우대·장애인·부녀자·한부모)</li>
-        <li>소득세법 시행령 제107조 — 직계존속·비속·형제자매의 범위와 나이 요건</li>
-        <li>국세청 연말정산 간소화 서비스 — 자료제공동의와 부양가족 공제 안내</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 2026년 귀속 연말정산(2027년 1~2월 정산) · 소득세법 인적공제</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제50조 — 기본공제(1명당 150만원, 나이 및 소득요건)</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제51조 — 추가공제(경로우대·장애인·부녀자·한부모)</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법시행령" target="_blank" rel="noopener">소득세법 시행령</a> 제107조 — 직계존속·비속·형제자매의 범위와 나이 요건</li>
+        <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">연말정산 간소화 서비스</a> — 자료제공동의와 부양가족 공제 안내</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 세무 자문이 아닙니다. 개별 공제 가능 여부는 국세청 홈택스와 세무 전문가의 안내로 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
+
     <div class="next-tools">
       <a href="medical-tax.html">
         <b>부부 의료비 몰아주기</b>

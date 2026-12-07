@@ -107,6 +107,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실용 가이드",
+      "item": "https://usefulkit.kr/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "연말정산 누락 점검·경정청구 셀프 체크리스트",
+      "item": "https://usefulkit.kr/guide-tax-refund.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -116,6 +142,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -140,6 +167,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#guides">실용 가이드</a></li>
+        <li><span aria-current="page">연말정산 누락 점검·경정청구 셀프 체크리스트</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">실용 가이드 · 연말정산</span>
       <h1>연말정산 누락 점검·경정청구 셀프 체크리스트</h1>
@@ -148,6 +183,7 @@
         <span>2026년 11월 기준</span>
         <span>경정청구 5년 기한</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
 
@@ -166,6 +202,7 @@
         <li><a href="#howto">경정청구 절차</a></li>
         <li><a href="#calc-link">계산기로 확인</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -259,14 +296,21 @@
     </section>
 
     <section class="prose">
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>국세기본법 제45조의2 — 경정청구 기한(법정신고기한 후 5년), 처리 기간</li>
-        <li>소득세법 제59조의4 — 의료비·교육비 세액공제, 연금계좌 세액공제 한도</li>
-        <li>국세청 연말정산 안내 — 자녀 자료제공동의 절차, 간소화 서비스 이용 방법</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 국세기본법 경정청구 5년 기한 · 공제 요건은 귀속 연도 세법 기준</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/국세기본법" target="_blank" rel="noopener">국세기본법</a> 제45조의2 — 경정청구 기한(법정신고기한 후 5년), 처리 기간</li>
+        <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제59조의4 — 의료비·교육비 세액공제, 연금계좌 세액공제 한도</li>
+        <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 연말정산 안내 — 자녀 자료제공동의 절차, 간소화 서비스 이용 방법</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 세무 자문이 아닙니다. 공제 요건과 기한은 개정될 수 있으니 신청 전 홈택스 안내를 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
+
     <div class="next-tools">
       <a href="card-tax.html">
         <b>카드 공제 문턱 계산기</b>

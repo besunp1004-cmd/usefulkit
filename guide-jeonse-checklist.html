@@ -115,6 +115,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실용 가이드",
+      "item": "https://usefulkit.kr/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "전세 계약 전·후 필수 체크리스트",
+      "item": "https://usefulkit.kr/guide-jeonse-checklist.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -124,6 +150,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -148,6 +175,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#guides">실용 가이드</a></li>
+        <li><span aria-current="page">전세 계약 전·후 필수 체크리스트</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">실용 가이드 · 주거</span>
       <h1>전세 계약 전·후 필수 체크리스트</h1>
@@ -156,6 +191,7 @@
         <span>2026년 11월 기준</span>
         <span>등기부등본·확정일자·보증보험</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
     <figure class="article-hero-illu">
@@ -174,6 +210,7 @@
         <li><a href="#guarantee">보증보험 3기관</a></li>
         <li><a href="#calc-link">계산기로 확인</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -349,16 +386,23 @@
     </section>
 
     <section class="prose">
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>주택임대차보호법 제3조(대항력), 제3조의2(보증금의 우선변제), 시행령의 지역별 최우선변제 금액</li>
-        <li>주택도시보증공사(HUG) 전세반환보증 상품개요 — 보증한도·선순위채권·보증료율·보증조건(2026년 11월 확인)</li>
-        <li>한국주택금융공사(HF) 일반전세지킴보증 — 보증대상·보증한도·보증료율(2026년 11월 확인)</li>
-        <li>SGI서울보증 전세금보장신용보험 안내 — 보증금 상한·요율(KB국민은행 안내 기준)</li>
-        <li>부동산 거래신고 등에 관한 법률 제6조의2·시행령 제4조의3 — 보증금 6,000만원 초과 또는 월세 30만원 초과 계약의 30일 내 신고</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 주택임대차보호법과 보증기관 상품 안내(2026년 11월 확인)</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/주택임대차보호법" target="_blank" rel="noopener">주택임대차보호법</a> 제3조(대항력), 제3조의2(보증금의 우선변제), 시행령의 지역별 최우선변제 금액</li>
+        <li><a href="https://www.khug.or.kr/" target="_blank" rel="noopener">주택도시보증공사(HUG)</a> 전세반환보증 상품개요 — 보증한도·선순위채권·보증료율·보증조건(2026년 11월 확인)</li>
+        <li><a href="https://www.hf.go.kr/" target="_blank" rel="noopener">한국주택금융공사(HF)</a> 일반전세지킴보증 — 보증대상·보증한도·보증료율(2026년 11월 확인)</li>
+        <li><a href="https://www.sgic.co.kr/" target="_blank" rel="noopener">SGI서울보증</a> 전세금보장신용보험 안내 — 보증금 상한·요율(KB국민은행 안내 기준)</li>
+        <li><a href="https://www.law.go.kr/법령/부동산거래신고등에관한법률" target="_blank" rel="noopener">부동산 거래신고 등에 관한 법률</a> 제6조의2·시행령 제4조의3 — 보증금 6,000만원 초과 또는 월세 30만원 초과 계약의 30일 내 신고</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 부동산·금융·법률 자문이 아닙니다. 계약 전 등기부등본과 보증기관의 최신 안내를 직접 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
+
     <div class="next-tools">
       <a href="jeonse-vs-wolse.html">
         <b>전세 vs 월세 손익 계산기</b>

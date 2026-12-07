@@ -115,6 +115,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://usefulkit.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실용 가이드",
+      "item": "https://usefulkit.kr/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "자동차보험 갱신 전 10분 점검표",
+      "item": "https://usefulkit.kr/guide-car-insurance.html"
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJC17GTT1C"></script>
 <script>
@@ -124,6 +150,7 @@
   gtag('config', 'G-RJC17GTT1C');
 </script>
 <script src="assets/tracking.js" defer></script>
+<script src="assets/page-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -148,6 +175,14 @@
 <main id="main">
   <div class="read">
 
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="index.html#guides">실용 가이드</a></li>
+        <li><span aria-current="page">자동차보험 갱신 전 10분 점검표</span></li>
+      </ol>
+    </nav>
+
     <div class="page-head">
       <span class="eyebrow">실용 가이드 · 자동차보험</span>
       <h1>자동차보험 갱신 전 10분 점검표</h1>
@@ -156,6 +191,7 @@
         <span>2026년 11월 기준</span>
         <span>특약·할인·할증 점검</span>
         <span>개인정보 저장 없음</span>
+        <span>출처 확인 2026.12.07</span>
       </div>
     </div>
     <figure class="article-hero-illu">
@@ -174,6 +210,7 @@
         <li><a href="#malus">사고할증 기준</a></li>
         <li><a href="#calc-link">계산기로 확인</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">자료 출처</a></li>
       </ol>
     </nav>
 
@@ -291,15 +328,22 @@
     </section>
 
     <section class="prose">
-      <h2>참고한 기준</h2>
-      <ul>
-        <li>자동차손해배상 보장법 — 의무보험 가입 의무와 무보험 운전의 책임</li>
-        <li>보험개발원 할인할증 등급 및 사고 점수 산정 방식</li>
+      <h2 id="sources">자료 출처</h2>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 특약 할인율은 보험사 상품 안내 범위 · 실제 할인율은 보험사별로 다름</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <ul class="source-list">
+        <li><a href="https://www.law.go.kr/법령/자동차손해배상보장법" target="_blank" rel="noopener">자동차손해배상 보장법</a> — 의무보험 가입 의무와 무보험 운전의 책임</li>
+        <li><a href="https://www.kidi.or.kr/" target="_blank" rel="noopener">보험개발원</a> 할인할증 등급 및 사고 점수 산정 방식</li>
         <li>각 손해보험사의 마일리지·블랙박스·안전운전·자녀·첨단안전장치 특약 안내(2026년 11월 확인)</li>
-        <li>자동차보험 표준약관 — 자기부담금과 물적할증 기준</li>
+        <li>자동차보험 표준약관(<a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>) — 자기부담금과 물적할증 기준</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 보험·법률 자문이 아닙니다. 실제 가입 조건과 할인율은 보험사 상품설명서와 약관으로 확인하세요.</p>
     </section>
+
+    <div class="share-row">
+      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
+    </div>
+
     <div class="next-tools">
       <a href="car-insurance-discount.html">
         <b>자동차보험 할인 계산기</b>
