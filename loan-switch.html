@@ -249,7 +249,7 @@
             <tr>
               <td>인지세</td>
               <td>대출약정서에 붙는 국세. 5천만원 이하는 비과세, 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원, 10억원 초과 35만원이고 <b>은행과 차주가 절반씩</b> 부담합니다.</td>
-              <td>기타비용에 포함(차주 부담: 1억원 이하 3만 5천원, 1억원 초과~10억원 이하 7만 5천원, 10억원 초과 17만 5천원)</td>
+              <td>기타비용에 포함(차주 부담: 5천만원 초과~1억원 이하 3만 5천원, 1억원 초과~10억원 이하 7만 5천원, 10억원 초과 17만 5천원)</td>
             </tr>
             <tr>
               <td>근저당 설정·말소, 감정평가, 보증료 차액</td>
@@ -405,7 +405,7 @@
         <div style="margin-top:12px;">
           <p><b>계산 방식</b> — 잔액에 대해 선택한 상환 방식으로 매달 이자를 계산해 <b>만기까지 시뮬레이션</b>합니다. 원리금균등은 매달 납입액을 원 단위로 반올림하며, 마지막 달에 잔액을 정리합니다.</p>
           <p><b>중도상환수수료</b> — 잔액 × 수수료율 × 적용 비율로 계산합니다. 실제 산식은 <b>중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간)</b>이고, 대출기간이 3년을 초과하면 3년째 되는 날을 만기로 간주합니다(2025년 1월 제도개선 이후 은행 공시 기준).</p>
-          <p><b>포함하지 않은 것</b> — 기존과 새 대출의 상환 방식이 다른 경우(두 대출에 같은 방식을 적용합니다), 금리 변동, 중도 일부 상환, 거치기간, 대출 부대수수료(취급수수료), 보증료의 연도별 변동, 세금 효과(이자비용 필요경비)는 반영하지 않았습니다. 실제 조건은 은행 상품설명서를 기준으로 확인하세요.</p>
+          <p><b>포함하지 않은 것</b> — 기존과 새 대출의 상환 방식이 다른 경우(두 대출에 같은 방식을 적용합니다), 금리 변동, 중도 일부 상환, 거치기간, 보증료의 연도별 변동, 세금 효과(이자비용 필요경비)는 반영하지 않았습니다. 취급수수료·인지세·설정비처럼 한 번 내는 비용은 기타비용에 넣으면 순절감에 반영됩니다. 실제 조건은 은행 상품설명서를 기준으로 확인하세요.</p>
           <p><b>주의</b> — 이 계산기는 참고용이며 금융 자문이 아닙니다. 대출 실행 전 은행의 <b>실질유효금리</b>와 총 부대비용 안내를 확인하시기 바랍니다.</p>
         </div>
       </details>
@@ -425,8 +425,8 @@
           <tbody>
             <tr><td><b>갈아타는 게 유리</b></td><td>순절감 &gt; 0, 손익분기 ≤ 남은 기간의 60%</td><td>비용을 회수하고도 남는 기간이 충분합니다. 대체로 진행할 만합니다.</td></tr>
             <tr><td><b>아슬아슬</b></td><td>순절감 &gt; 0, 손익분기 &gt; 남은 기간의 60%</td><td>이득은 맞지만 여유가 적습니다. 금리 변동·중도 상환 계획이 생기면 이득이 사라질 수 있습니다.</td></tr>
-            <tr><td><b>회수 못 함</b></td><td>순절감 &gt; 0이지만 손익분기 &gt; 남은 기간</td><td>만기까지 갚아도 비용을 다 못 건집니다. 기간을 늘려 회수 기간을 확보할 수 있는지 검토하세요.</td></tr>
-            <tr><td><b>손해 / 이득 없음</b></td><td>순절감 ≤ 0 (금리가 같거나 높아도 기간을 줄여 순절감이 생기면 위 판정을 따르고, 월 부담이 늘어난다고 함께 안내)</td><td>지금 대출을 그대로 두는 편이 낫습니다. 금리가 더 낮아지거나 수수료 면제 시점이 오면 다시 계산하세요.</td></tr>
+            <tr><td><b>본전</b></td><td>금리는 내려가지만 순절감 = 0원</td><td>이자 차이와 비용이 서로 상쇄됩니다. 월 납입액·대출 조건 차이로 고르세요.</td></tr>
+            <tr><td><b>손해 / 이득 없음</b></td><td>순절감 &lt; 0 (금리가 같거나 높으면 순절감 0원도 '이득 없음'. 금리가 같거나 높아도 기간 단축이나 비용 감소로 순절감이 생기면 위 판정을 따르고, 월 부담이 늘어나면 함께 안내)</td><td>지금 대출을 그대로 두는 편이 낫습니다. 금리가 더 낮아지거나 수수료 면제 시점이 오면 다시 계산하세요.</td></tr>
           </tbody>
         </table>
       </div>
@@ -689,6 +689,8 @@ function lnEvaluate(cfg){
   cfg = cfg || {};
   var balance = Math.max(0, Math.round(cfg.balance || 0));
   var oldRate = Math.max(0, cfg.oldRate || 0);
+  /* 새 금리: 빈칸(null)은 입력 대기, 직접 넣은 0%는 0%로 계산 */
+  var newRateBlank = cfg.newRate === null || cfg.newRate === undefined || cfg.newRate === '';
   var newRate = Math.max(0, cfg.newRate || 0);
   var nOld = Math.max(0, Math.round(cfg.months || 0));
   var nNew = Math.max(0, Math.round(cfg.newMonths || 0)) || nOld;
@@ -699,6 +701,7 @@ function lnEvaluate(cfg){
   var out = {
     balance: balance, oldRate: oldRate, newRate: newRate,
     rateGap: Math.round((oldRate - newRate) * 100) / 100,
+    rawGap: oldRate - newRate,
     months: nOld, newMonths: nNew, method: method,
     fee: 0, otherCost: 0, cost: 0,
     interestSaving: 0, net: 0, monthlyDiff: 0,
@@ -707,7 +710,7 @@ function lnEvaluate(cfg){
     oldSchedule: null, newSchedule: null
   };
   /* 새 금리를 비우면 0%로 계산하지 않고 입력 대기 */
-  if (balance <= 0 || nOld <= 0 || oldRate <= 0 || !(newRate > 0)) return out;
+  if (balance <= 0 || nOld <= 0 || oldRate <= 0 || newRateBlank) return out;
 
   out.oldSchedule = lnSchedule(balance, oldRate, nOld, method);
   out.newSchedule = lnSchedule(balance, newRate, nNew, method);
@@ -732,10 +735,11 @@ function lnEvaluate(cfg){
   out.paymentUp = out.newSchedule.monthly > out.oldSchedule.monthly;
 
   /* 금리가 같거나 높아도 기간을 줄여 순절감이 생기면 이득 쪽 판정(월 부담 증가는 따로 안내) */
-  if (out.rateGap <= 0 && out.net <= 0) out.verdict = 'worse';
-  else if (out.net <= 0) out.verdict = 'loss';
+  if (out.rawGap <= 0 && out.net <= 0) out.verdict = 'worse';
+  else if (out.net < 0) out.verdict = 'loss';
+  else if (out.net === 0) out.verdict = 'even';
   else if (out.breakeven === null) out.verdict = 'paymentUp';
-  else if (out.breakeven > nOld) out.verdict = 'late';
+  /* 기존 만기 뒤에는 기존 납입액이 0이라 누적 차이가 늘 수 없으므로 손익분기는 늘 남은 기간 안('회수 못 함' 판정 없음) */
   else if (out.breakeven > nOld * 0.6) out.verdict = 'tight';
   else out.verdict = 'good';
   return out;
@@ -767,7 +771,7 @@ function lnEvaluate(cfg){
       oldRate: num(el.oldRate.value),
       months: Math.round(num(el.months.value)),
       method: el.method.value || 'annuity',
-      newRate: num(el.newRate.value),
+      newRate: (function(v){ var s = String(v).trim(); if (s === '') return null; var n = parseFloat(s); return isFinite(n) && n >= 0 ? n : null; })(el.newRate.value),
       newMonths: Math.round(num(el.newMonths.value)),
       feeRate: num(el.feeRate.value),
       feeWaived: el.feeWaived.checked,
@@ -800,7 +804,7 @@ function lnEvaluate(cfg){
   var VERDICT = {
     good: ['is-good', '이득', '갈아타는 게 유리합니다', '비용을 회수하고도 남는 기간이 충분합니다.'],
     tight: ['is-tight', '아슬아슬', '이득이지만 여유가 적습니다', '남은 기간의 60%를 넘게 비용 회수에 써야 합니다. 중도 상환 계획이 있다면 다시 생각해 보세요.'],
-    late: ['is-bad', '회수 못 함', '남은 기간 안에 비용을 못 건집니다', '기간을 늘리거나 수수료 면제 시점까지 기다리는 편이 낫습니다.'],
+    even: ['is-tight', '본전', '순절감이 0원입니다', '이자 차이와 갈아타는 비용이 서로 상쇄됩니다. 월 납입액과 대출 조건 차이로 판단하세요.'],
     loss: ['is-bad', '손해', '지금 대출을 두는 게 낫습니다', '아끼는 이자보다 갈아타는 비용이 큽니다.'],
     worse: ['is-bad', '이득 없음', '갈아탈 금리가 더 높거나 같습니다', '금리 조건을 다시 확인하세요.'],
     paymentUp: ['is-tight', '월 부담 증가', '총이자는 줄지만 매달 내는 돈이 늘어납니다', '기간을 줄여 갈아타는 경우입니다. 현금흐름이 감당되는지 확인하세요.']
@@ -817,9 +821,17 @@ function lnEvaluate(cfg){
     var v = VERDICT[r.verdict] || VERDICT.loss;
     var desc = v[3];
     if (r.verdict === 'good' || r.verdict === 'tight'){
-      desc += r.breakeven === 0 ? ' 갈아타는 비용이 없어 첫 달부터 이득입니다.' : ' 손익분기 ' + r.breakeven + '개월(약 ' + r.breakevenYears + '년)';
+      if (r.breakeven === 0){
+        var costTxt = r.cost < 0 ? ' 갈아타면 비용이 오히려 ' + lnWon(-r.cost) + ' 줄어' : ' 갈아타는 비용이 없어';
+        desc += r.paymentUp ? costTxt + ' 손익분기는 바로지만, 월 납입액이 늘어 이득은 총액(이자 + 비용) 기준입니다.' : costTxt + ' 첫 달부터 이득입니다.';
+      }
+      else desc += ' 손익분기 ' + r.breakeven + '개월(약 ' + r.breakevenYears + '년)';
     }
-    if (r.net > 0 && r.rateGap <= 0) desc += ' 금리는 같거나 높지만 기간을 줄여 총이자가 줄어드는 경우입니다.';
+    if (r.net > 0 && r.rawGap <= 0){
+      if (r.interestSaving > 0) desc += ' 금리는 같거나 높지만 ' + (r.newMonths < r.months ? '기간을 줄여 ' : '') + '총이자가 ' + lnWon(r.interestSaving) + ' 줄어드는 경우입니다.';
+      else desc += ' 금리는 같거나 높아 총이자는 ' + (r.interestSaving < 0 ? lnWon(-r.interestSaving) + ' 늘지만' : '그대로지만') + ', 기타비용 감소(보증료 절감 등)로 순절감이 생기는 경우입니다.';
+    }
+    if (r.method === 'bullet' && r.newMonths < r.months) desc += ' 다만 만기일시 상환이라 새 대출은 ' + lnMonthsText(r.newMonths) + ' 뒤 원금 ' + lnWon(r.balance) + '을 한꺼번에 갚아야 합니다. 기존보다 ' + lnMonthsText(r.months - r.newMonths) + ' 일찍 원금을 마련할 수 있는지 확인하세요.';
     if (r.net > 0 && r.paymentUp) desc += ' 다만 첫 달 납입액이 ' + lnWon(r.newSchedule.monthly - r.oldSchedule.monthly) + ' 늘어나니 현금흐름을 확인하세요.';
     el.verdict.className = 'calc-verdict ' + v[0];
     el.verdict.innerHTML = '<span class="v-tag">' + v[1] + '</span><span class="v-title">' + v[2] + '</span><span class="v-desc">' + desc + '</span>';

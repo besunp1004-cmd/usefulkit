@@ -256,7 +256,7 @@
     <section class="prose" id="guide-top" style="margin-top:18px;">
       <h2>코스트코 회원권은 두 종류, 차이는 사실상 하나</h2>
       <p>코스트코 코리아의 개인 회원권은 <b>골드스타(연회비 43,000원)</b>와 <b>이그제큐티브(연회비 86,000원)</b>로 나뉩니다. 물건을 살 수 있는 권리와 가족회원 1인 추가(같은 세대에 사는 만 19세 이상)는 두 회원권이 같습니다. 실질적인 차이는 <strong>연간 구매액의 2% 리워드가 붙는지</strong> 하나입니다.</p>
-      <p>그래서 판단은 산수 하나로 끝납니다. <strong>1년에 쌓이는 2% 리워드가 43,000원을 넘는가.</strong> 넘으면 이그제큐티브가 이득이고, 못 넘으면 43,000원을 더 낸 셈이 됩니다.</p>
+      <p>그래서 판단은 산수 하나로 끝납니다. <strong>1년에 쌓이는 2% 리워드가 43,000원을 넘는가.</strong> 넘으면 이그제큐티브가 이득이고, 못 넘으면 43,000원에서 받은 리워드를 뺀 만큼 더 낸 셈이 됩니다.</p>
       <div class="table-wrap">
         <table>
           <caption>코스트코 코리아 회원권 비교(2026년 11월 확인 기준)</caption>
@@ -340,7 +340,7 @@
         <span class="callout-title">제휴카드와 일반 현대카드는 포인트가 섞이지 않습니다</span>
         코스트코 리워드 현대카드로 결제하면 <b>코스트코 리워드 포인트</b>로만 적립되고 M포인트·H-Coin 같은 일반 현대카드 포인트는 쌓이지 않습니다(코스트코 FAQ). 반대로 일반 현대카드로 결제하면 그 카드의 포인트·할인만 쌓이고 코스트코 리워드 포인트는 없습니다. 두 카드를 함께 쓰는 경우 어디에 얼마를 쓸지가 1년 혜택을 가릅니다.
       </div>
-      <p>온라인몰은 사정이 조금 다릅니다. 신용카드는 현대카드만 되고, 그 외에 실시간 계좌이체·삼성페이·페이코가 안내되어 있습니다. 온라인몰에서는 제휴카드 적립률이 3%로 매장(2%)보다 높으니, 큰 주문은 온라인몰로 돌리는 편이 유리할 수 있습니다. 아래 계산기에서 결제 수단을 고르면 카드 혜택까지 함께 계산합니다.</p>
+      <p>온라인몰은 사정이 조금 다릅니다. 신용카드는 현대카드만 되고, 그 외에 실시간 계좌이체·삼성페이·페이코가 안내되어 있습니다. 온라인몰에서는 제휴카드 적립률이 3%로 매장(2%)보다 높으니(전월 실적 미달이면 매장·온라인몰 모두 1%로 같음), 큰 주문은 온라인몰로 돌리는 편이 유리할 수 있습니다. 아래 계산기에서 결제 수단을 고르면 카드 혜택까지 함께 계산합니다.</p>
     </section>
 
     <!-- ================= 계산기 ================= -->
@@ -370,7 +370,7 @@
         <div class="calc-field">
           <label class="calc-label" for="cc-monthly">월 평균 코스트코 구매액</label>
           <div class="calc-input"><input id="cc-monthly" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="calc-unit">만원</span></div>
-          <p class="calc-tip">적립 제외 품목(주류·골드바·푸드코트·상품권 등)은 빼고 넣으면 더 정확합니다.</p>
+          <p class="calc-tip">적립 제외 품목(주류·골드바·푸드코트·상품권 등)은 빼고 넣으면 더 정확합니다. 다만 이런 품목이 카드 적립 대상이라면 빼고 넣은 만큼 카드 혜택이 실제보다 작게 나옵니다(상품권 등은 카드 적립에서도 빠질 수 있으니 카드 약관 확인). 부가세 제외 금액으로 넣을 때도 카드 혜택은 실제 결제액보다 작게 계산됩니다.</p>
         </div>
         <div class="calc-row">
           <label class="calc-check"><input type="checkbox" id="cc-vat" checked><span class="calc-box"></span>
@@ -408,7 +408,7 @@
           <div class="calc-field" style="margin-top:12px;">
             <label class="calc-label" for="cc-onlineShare">온라인몰 결제 비중</label>
             <div class="calc-input calc-input-sm"><input id="cc-onlineShare" type="number" inputmode="numeric" min="0" max="100" step="5" placeholder="0"><span class="calc-unit">%</span></div>
-            <p class="calc-tip">코스트코 온라인몰은 매장보다 적립률이 높습니다. 대부분 매장에서 산다면 0으로 두세요.</p>
+            <p class="calc-tip">코스트코 온라인몰은 제휴카드 전월 실적을 채웠을 때 매장보다 적립률이 높습니다(실적 미달이면 둘 다 1%). 대부분 매장에서 산다면 0으로 두세요.</p>
           </div>
         </div>
       </section>
@@ -446,7 +446,7 @@
       <section class="calc-card">
         <h2 class="calc-h2">이그제큐티브를 고민할 때 체크할 것</h2>
         <ul class="calc-notes">
-          <li><b>①</b><span>본전 기준은 <b>연 215만원(부가세 제외)</b>입니다. 월 18만원 안팎을 꾸준히 쓴다면 유지, 그 아래라면 43,000원을 더 내는 셈입니다.</span></li>
+          <li><b>①</b><span>본전 기준은 <b>연 215만원(부가세 제외)</b>입니다. 월 18만원 안팎을 꾸준히 쓴다면 유지, 그 아래라면 43,000원에서 받은 리워드를 뺀 만큼 더 내는 셈입니다.</span></li>
           <li><b>②</b><span>리워드는 <b>1년 단위로 발행</b>됩니다. 이사·출산·식단 변화로 지출이 줄 것 같으면, 지난해 실적보다 <b>앞으로 12개월</b>을 기준으로 보세요.</span></li>
           <li><b>③</b><span>중간에 다운그레이드하면 <b>적립 중인 리워드가 소멸</b>됩니다. 발행된 리워드는 유지되지만, 쌓이고 있는 금액은 사라지고 다시 올려도 복구되지 않습니다.</span></li>
           <li><b>④</b><span>카드 혜택과 코스트코 2% 리워드는 <b>서로 다른 제도</b>입니다. 하나가 다른 하나를 대체하지 않습니다.</span></li>
@@ -478,7 +478,7 @@
         <table>
           <caption>골드스타 43,000원 · 이그제큐티브 86,000원 · 2% 리워드(부가세 제외 구매액) 기준</caption>
           <thead>
-            <tr><th>월 구매액</th><th class="num">연 구매액(부가세 제외)</th><th class="num">1년 리워드</th><th class="num">연회비 차액</th><th class="num">순이익</th><th class="num">판정</th></tr>
+            <tr><th>월 구매액(영수증 금액, 부가세 포함)</th><th class="num">연 구매액(부가세 제외)</th><th class="num">1년 리워드</th><th class="num">연회비 차액</th><th class="num">순이익</th><th class="num">판정</th></tr>
           </thead>
           <tbody>
             <tr><td>15만원</td><td class="num">1,636,364원</td><td class="num">32,728원</td><td class="num">43,000원</td><td class="num">−10,272원</td><td class="num">거의 본전</td></tr>
@@ -504,8 +504,8 @@
           <tbody>
             <tr><td><b>여유 있게 이득</b></td><td>리워드 ≥ 86,000원</td><td>연회비 차액의 두 배 이상을 리워드로 받습니다. 이그제큐티브가 확실히 유리합니다.</td></tr>
             <tr><td><b>본전 넘김</b></td><td>43,000원 &lt; 리워드 &lt; 86,000원 (정확히 43,000원이면 '본전')</td><td>차액은 회수했습니다. 지출이 유지될 가능성이 높다면 유지할 만합니다.</td></tr>
-            <tr><td><b>조금 못 미침</b></td><td>21,500원 ≤ 리워드 &lt; 43,000원</td><td>골드스타보다 손해지만 그 폭이 연 21,500원 미만입니다. 지출이 조금만 늘거나 줄어도 결론이 뒤집힙니다.</td></tr>
-            <tr><td><b>손해</b></td><td>리워드 &lt; 21,500원</td><td>43,000원을 더 내고 리워드는 절반도 못 받습니다. 골드스타가 낫습니다.</td></tr>
+            <tr><td><b>조금 못 미침</b></td><td>21,500원 ≤ 리워드 &lt; 43,000원</td><td>골드스타보다 손해지만 그 폭이 연 21,500원 이하입니다. 지출이 조금만 늘거나 줄어도 결론이 뒤집힙니다.</td></tr>
+            <tr><td><b>손해</b></td><td>리워드 &lt; 21,500원</td><td>43,000원을 더 내고 리워드는 절반도 못 받아, 손해가 21,500원을 넘습니다. 골드스타가 낫습니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -515,7 +515,7 @@
       </div>
 
       <h2 id="downgrade">다운그레이드할까, 유지할까</h2>
-      <p>이미 이그제큐티브를 쓰고 있다면 판단 시점이 따로 있습니다. 리워드는 <b>회원권 만료 3개월 전까지 쌓인 금액</b>으로 발행되므로, 그 시점에 쌓인 금액이 43,000원을 넘는지가 기준입니다. 넘으면 유지, 못 넘으면 만료 전에 정리하는 편이 낫습니다.</p>
+      <p>이미 이그제큐티브를 쓰고 있다면 판단 시점이 따로 있습니다. 리워드는 <b>회원권 만료 3개월 전까지 쌓인 금액</b>으로 발행되므로, 다운그레이드로 <b>돌려받을 금액</b>(1년 전체를 올렸다면 43,000원, 중간에 올렸다면 비례로 낸 금액)과 <b>포기하게 될 쌓인 리워드</b>를 비교하세요. 쌓인 리워드가 돌려받을 금액보다 크면 유지, 작으면 정리하는 편이 낫습니다. 남은 기간 동안 더 쌓일 리워드도 함께 보세요.</p>
       <ul>
         <li><b>다운그레이드하면</b> 업그레이드할 때 낸 차액(회원 기간 중간에 올렸다면 남은 기간만큼 비례로 낸 금액, 예: 6개월 남기고 올렸다면 21,500원)은 환불되지만, <b>아직 발행되지 않은 적립 리워드는 소멸</b>합니다. 다시 올려도 복구되지 않습니다.</li>
         <li><b>이미 발행된 리워드</b>는 등급과 무관하게 유지되고, 매장에서 쓸 수 있습니다. 다운그레이드 전에 먼저 쓰는 편이 안전합니다.</li>
@@ -523,7 +523,7 @@
       </ul>
       <div class="callout warn">
         <span class="callout-title">정리 시점을 달력에 적어 두세요</span>
-        리워드 발행 기준일은 <b>회원권 만료 3개월 전</b>입니다. 만료일이 10월 31일이라면 7월 말까지 쌓인 금액이 기준이 됩니다. 그 전에 "지금까지 쌓인 리워드 vs 43,000원"을 비교하면 판단이 흔들리지 않습니다.
+        리워드 발행 기준일은 <b>회원권 만료 3개월 전</b>입니다. 만료일이 10월 31일이라면 7월 말까지 쌓인 금액이 기준이 됩니다. 그 전에 "지금까지 쌓인 리워드 vs 다운그레이드로 돌려받을 금액"을 비교하면 판단이 흔들리지 않습니다.
       </div>
 
       <h2 id="faq">자주 묻는 질문</h2>
@@ -933,13 +933,13 @@ function ccEvaluate(cfg){
     el.resCard.innerHTML = '<div class="r-head">카드 혜택 · 연간' + (r.card.capped ? ' · 한도 도달' : '') + '</div><dl>'
       + '<div><dt>혜택</dt><dd class="big' + (r.card.amount > 0 ? ' pos' : '') + '">' + (r.card.amount > 0 ? '+' : '') + cardText(r) + '</dd></div>'
       + '<div><dt>적립률</dt><dd>' + (r.method === 'cash' ? '—' : rateText(r.card.rate)) + '</dd></div>'
-      + '<div><dt>결제액 기준</dt><dd>' + ccWon(r.annualGross) + '</dd></div>'
+      + '<div><dt>' + (r.vatIncluded ? '결제액 기준' : '입력액 기준(과세품이 섞여 있으면 실제 결제액보다 작음)') + '</dt><dd>' + ccWon(r.annualGross) + '</dd></div>'
       + '</dl><div class="r-method">' + cardNote(r, cfg) + '</div>';
 
     var netCls = r.net >= 0 ? 'pos' : 'neg';
     var sum = '';
     sum += '<div><dt>연 구매액 (부가세 제외)</dt><dd>' + ccWon(r.annualBase) + '</dd></div>';
-    sum += '<div><dt>연 구매액 (영수증 기준)</dt><dd>' + ccWon(r.annualGross) + '</dd></div>';
+    if (r.vatIncluded) sum += '<div><dt>연 구매액 (영수증 기준)</dt><dd>' + ccWon(r.annualGross) + '</dd></div>';
     sum += '<div><dt>1년 2% 리워드</dt><dd class="pos">+' + ccWon(r.reward) + '</dd></div>';
     sum += '<div><dt>카드 혜택 (' + r.card.label + ')</dt><dd class="' + (r.card.amount > 0 ? 'pos' : '') + '">'
       + (r.method === 'cash' ? '—' : '+' + cardText(r)) + '</dd></div>';
@@ -953,7 +953,7 @@ function ccEvaluate(cfg){
     tb += '<tr><td>2% 리워드</td><td>0원</td><td>+' + ccWon(r.reward) + '</td></tr>';
     tb += '<tr><td>카드 혜택<br>(' + r.card.label + ')</td><td>' + cardCell + '</td><td>' + cardCell + '</td></tr>';
     tb += '<tr><td><b>연간 총혜택</b></td><td><b>' + (r.goldTotal >= 0 ? '+' : '−') + ccWon(Math.abs(r.goldTotal)) + '</b></td><td><b>' + (r.execTotal >= 0 ? '+' : '−') + ccWon(Math.abs(r.execTotal)) + '</b></td></tr>';
-    tb += '<tr><td>차이</td><td colspan="2"><b>' + (r.net >= 0 ? '이그제큐티브 +' : '골드스타 +') + ccWon(Math.abs(r.net)) + '</b></td></tr>';
+    tb += '<tr><td>차이</td><td colspan="2"><b>' + (r.net === 0 ? '차이 없음(본전)' : (r.net > 0 ? '이그제큐티브 +' : '골드스타 +') + ccWon(Math.abs(r.net))) + '</b></td></tr>';
     tb += '</tbody></table>';
     el.totalBody.innerHTML = tb;
 

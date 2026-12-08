@@ -84,7 +84,7 @@
       "name": "대출 금리와 예금 금리가 같으면 어느 쪽이 유리한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "중도상환 수수료가 없다면 중도상환이 유리합니다. 대출 이자 절감에는 세금이 없고 예금 이자에는 15.4%가 붙기 때문입니다. 대출 3.5%라면 세전 예금 금리가 약 4.14%는 되어야 본전입니다. 다만 수수료가 남아 있고 비교 기간이 짧으면(예: 1년 안) 수수료가 이자 절감을 넘어 예치가 나을 수 있습니다. 위 계산기에 실제 적용 수수료율과 기간을 넣어 확인하세요."
+        "text": "중도상환 수수료가 없다면 중도상환이 유리합니다. 대출 이자 절감에는 세금이 없고 예금 이자에는 15.4%가 붙기 때문입니다. 대출 3.5%라면 중도상환수수료 0원·일반과세 기준으로 세전 예금 금리가 약 4.14%는 되어야 본전입니다(비과세면 3.5%). 다만 수수료가 남아 있고 비교 기간이 짧으면(예: 1년 안) 수수료가 이자 절감을 넘어 예치가 나을 수 있습니다. 위 계산기에 실제 적용 수수료율과 기간을 넣어 확인하세요."
       }
     },
     {
@@ -228,7 +228,7 @@
           </tbody>
         </table>
       </div>
-      <p>즉 예금으로 본전을 맞추려면 <b>대출 금리 ÷ (1 − 세율)</b>만큼의 금리가 필요합니다. 3.5%라면 3.5 ÷ 0.846 = <b>4.14%</b>입니다. 이 계산기가 보여 주는 '손익분기 예금금리'가 바로 이 값입니다.</p>
+      <p>즉 예금으로 본전을 맞추려면 <b>대출 금리 ÷ (1 − 세율)</b>만큼의 금리가 필요합니다. 3.5%라면 3.5 ÷ 0.846 = <b>4.14%</b>입니다(중도상환수수료 0원·일반과세 15.4%일 때). 이 계산기가 보여 주는 '손익분기 예금금리'가 바로 이 값입니다.</p>
 
       <h2>중도상환수수료를 빼고 비교해야 합니다</h2>
       <p>대출을 중간에 갚으면 수수료가 붙습니다. 실제 부담액은 <b>상환원금 × 수수료율 × (잔존일수 ÷ 대출기간)</b>입니다. 대출기간이 3년을 넘으면 3년째 되는 날을 만기로 보고 계산하는 것이 일반적이라, 계약 후 3년이 지난 대출은 대개 면제됩니다.</p>
@@ -299,21 +299,21 @@
         <div class="calc-grid2">
           <div class="calc-field">
             <label class="calc-label" for="pp-yield">예·적금 금리 (연)</label>
-            <div class="calc-input calc-input-sm"><input id="pp-yield" type="number" inputmode="decimal" min="0" max="30" step="0.01" placeholder="0"><span class="calc-unit">%</span></div>
+            <div class="calc-input calc-input-sm"><input id="pp-yield" type="number" inputmode="decimal" min="-30" max="30" step="0.01" placeholder="0"><span class="calc-unit">%</span></div>
           </div>
           <div class="calc-field">
             <label class="calc-label" for="pp-tax">이자 과세</label>
             <div class="calc-input calc-input-sm"><select id="pp-tax">
               <option value="normal" selected>일반과세 15.4%</option>
-              <option value="prefer">세금우대 9.5%</option>
-              <option value="union14">조합 예탁금 1.4% (2025년까지 가입, 또는 2028년까지 가입한 총급여 7천만원 이하 등)</option>
-              <option value="union59">조합 예탁금 5.9% (2026년 가입, 소득 기준 넘는 경우)</option>
-              <option value="union95">조합 예탁금 9.5% (2027년 이후 가입, 소득 기준 넘는 경우)</option>
+              <option value="prefer">세금우대 9.5% (2014년 말까지 가입한 세금우대종합저축만)</option>
+              <option value="union14">조합 예탁금 1.4% (2025년까지 가입, 또는 2028년까지 가입한 농어민 조합원·총급여 7천만원 이하 등)</option>
+              <option value="union59">조합 예탁금 5.9% (2026년 가입, 1.4% 특례 대상이 아닌 경우)</option>
+              <option value="union95">조합 예탁금 9.5% (2027년 이후 가입, 1.4% 특례 대상이 아닌 경우)</option>
               <option value="none">비과세 0%</option>
             </select></div>
           </div>
         </div>
-        <p class="calc-tip">조합 예탁금은 1인 3,000만원, 비과세종합저축은 5,000만원까지만 낮은 세율이고 넘는 몫은 15.4%로 계산합니다(세율 기준은 예적금 이자 계산기와 같습니다). 예금처럼 처음에 한 번에 넣는 경우 기준이라, 매달 붓는 적금이면 이자가 거의 절반으로 줄어듭니다. 투자와 비교하려면 기대수익률을 넣되, 손실 가능성과 과세 방식이 다르다는 점을 감안하세요.</p>
+        <p class="calc-tip">조합 예탁금은 1인 3,000만원, 비과세종합저축은 5,000만원까지만 낮은 세율이고 넘는 몫은 15.4%로 계산합니다(세율 기준은 예적금 이자 계산기와 같습니다). 다른 통장에서 이미 쓴 한도가 있으면 남은 한도만큼만 낮은 세율이니, 넘는 금액은 일반과세로 다시 계산해 보세요. 세금우대 9.5%는 2014년 말까지 가입한 세금우대종합저축에만 해당하고, 가입 한도를 넘는 몫은 15.4%입니다(이 계산기는 세금우대 한도를 따로 보지 않습니다). 예금처럼 처음에 한 번에 넣는 경우 기준이라, 매달 붓는 적금이면 이자가 거의 절반으로 줄어듭니다. 투자와 비교하려면 기대수익률을 넣되, 손실 가능성과 과세 방식이 다르다는 점을 감안하세요.</p>
       </section>
 
       <section class="calc-card calc-card-result">
@@ -353,10 +353,10 @@
       <details class="calc-card calc-basis">
         <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#191F28;">계산 기준·한계</summary>
         <div style="margin-top:12px;">
-          <p><b>계산 방식</b> — 중도상환 순이익 = 여유자금 × 대출금리 × 기간 − 여유자금 × 수수료율 × 적용 비율. 예치 순이익 = 여유자금 × 예금금리 × 기간 × (1 − 이자소득세율). 기간은 비교 기간과 대출 잔여기간 중 짧은 쪽입니다.</p>
-          <p><b>손익분기 예금금리</b> — 두 순이익이 같아지는 세전 예금금리입니다. 수수료가 클수록 갚는 쪽 이득이 줄어 손익분기 금리는 <b>내려가고</b>, 세율이 높을수록 올라갑니다. 수수료가 아끼는 이자보다 크면 손익분기 금리는 없습니다(어떤 예금금리여도 예치가 낫습니다).</p>
-          <p><b>포함하지 않은 것</b> — 분할상환 대출의 이자 감소 체감(이자 절감은 만기일시상환처럼 단리로 계산해, 원리금균등·원금균등이면 실제 절감이 이보다 작습니다), 금리 변동, 적금처럼 나눠 넣는 경우, 비교 기간보다 짧은 예금의 중도해지 금리, 주택담보대출 이자 소득공제(이자가 줄면 공제도 줄어 실질 절감이 작아질 수 있음), 금융소득종합과세, 인출·재예치 비용은 반영하지 않았습니다.</p>
-          <p><b>주의</b> — 대출 이자 절감은 단리 근사로 계산했습니다. 원리금균등·원금균등 대출을 일부 상환하면 남은 기간 동안 원금이 줄어드는 만큼 실제 절감액은 이보다 작아지고(예: 잔액 3,000만원·4.2%·36개월에서 1,000만원 상환 시 단리 126만원, 원리금균등·만기 유지 약 66만원), 상환 방식에 따라 크게 달라집니다.</p>
+          <p><b>계산 방식</b> — 중도상환 순이익 = 여유자금 × 대출금리 × 기간 − 여유자금 × 수수료율 × 적용 비율. 예치 순이익 = 여유자금 × 예금금리 × 기간 × (1 − 이자소득세율). 기간은 비교 기간과 대출 잔여기간 중 짧은 쪽입니다(잔여기간을 비우면 비교 기간 전체). 기대수익률에 음수를 넣으면 손실로 계산합니다(손실에는 세금 없음).</p>
+          <p><b>손익분기 예금금리</b> — 두 순이익이 같아지는 세전 예금금리입니다. 수수료가 클수록 갚는 쪽 이득이 줄어 손익분기 금리는 <b>내려가고</b>, 세율이 높을수록 올라갑니다. 수수료가 아끼는 이자보다 크면 손익분기 금리는 마이너스가 됩니다(예금처럼 0% 이상이면 예치가 낫고, 손실이 날 수 있는 투자라면 그 손실이 상환 쪽 손해보다 작아야 예치가 낫습니다). 둘이 같으면 0%입니다.</p>
+          <p><b>포함하지 않은 것</b> — 분할상환 대출의 이자 감소 체감(이자 절감은 만기일시상환처럼 단리로 계산합니다. 원리금균등·원금균등에서 만기를 유지하면 실제 절감이 이보다 작고, 월 납입액을 유지해 만기를 줄이면 더 클 수도 있습니다), 금리 변동, 적금처럼 나눠 넣는 경우, 비교 기간보다 짧은 예금의 중도해지 금리, 주택담보대출 이자 소득공제(이자가 줄면 공제도 줄어 실질 절감이 작아질 수 있음), 금융소득종합과세, 인출·재예치 비용은 반영하지 않았습니다.</p>
+          <p><b>주의</b> — 대출 이자 절감은 단리 근사로 계산했습니다. 원리금균등·원금균등 대출을 일부 상환하면 남은 기간 동안 원금이 줄어드는 만큼 실제 절감액은 이보다 작아지고(예: 잔액 3,000만원·4.2%·36개월에서 1,000만원 상환 시 단리 126만원, 원리금균등·만기 유지 약 66만원), 상환 방식에 따라 크게 달라집니다. 반대로 월 납입액을 유지하고 만기를 줄이면 실제 절감이 단리보다 클 수도 있습니다(같은 대출에서 100만원 상환 시 단리 126,000원, 만기 단축 약 133,176원).</p>
         </div>
       </details>
 
@@ -373,7 +373,7 @@
           <tbody>
             <tr><td><b>중도상환이 유리</b></td><td>상환 순이익 &gt; 예치 순이익</td><td>여유자금으로 상환. 수수료 면제 시점이 가까우면 그때까지 기다리는 것도 방법입니다.</td></tr>
             <tr><td><b>예치가 유리</b></td><td>예치 순이익 &gt; 상환 순이익</td><td>예금·적금 유지. 대출 금리가 낮은 우대 상품이라면 특히 그렇습니다.</td></tr>
-            <tr><td><b>차이 없음</b></td><td>1만원 미만 차이</td><td>비상자금 확보와 심리적 부담으로 결정하세요.</td></tr>
+            <tr><td><b>차이 없음</b></td><td>두 순이익 차이가 1만원 미만(그래서 예금금리가 손익분기를 조금 넘어도 '차이 없음'일 수 있습니다. 예: 아래 사례는 4.14%가 손익분기지만 4.18%부터 '예치가 유리')</td><td>비상자금 확보와 심리적 부담으로 결정하세요.</td></tr>
             <tr><td><b>입력 대기</b></td><td>여유자금 미입력</td><td>금액을 넣어야 계산이 시작됩니다.</td></tr>
           </tbody>
         </table>
@@ -401,7 +401,7 @@
           </tbody>
         </table>
       </div>
-      <p>중도상환이 21만원가량 유리합니다. 손익분기 예금금리는 <b>4.14%</b>로, 시중 예금 금리(3.3%)보다 높습니다. 예금으로 이 조건을 이기려면 4.14% 이상의 확정 금리 상품이 필요합니다.</p>
+      <p>중도상환이 21만원가량 유리합니다. 손익분기 예금금리는 <b>4.14%</b>로, 시중 예금 금리(3.3%)보다 높습니다. 예금으로 이 조건을 이기려면 4.14%를 넘는 확정 금리 상품이 필요합니다(계산기는 차이가 1만원 이상일 때만 '예치가 유리'로 판정해, 이 사례에서는 4.18%부터 그렇게 표시합니다).</p>
       <p>반대로 같은 조건에서 예금이 <b>비과세</b>라면 예치 순이익은 990,000원으로 늘어 차이가 6만원 수준으로 줄고, 대출 금리가 3.0%대로 낮다면 예치가 유리해질 수 있습니다.</p>
     </section>
 
@@ -417,7 +417,7 @@
         <details>
           <summary><span class="q">Q</span>대출 금리와 예금 금리가 같으면 어느 쪽이 유리한가요?<span class="chev">▾</span></summary>
           <div class="a">
-            <p>중도상환 수수료가 없다면 중도상환이 유리합니다. 대출 이자 절감에는 세금이 없고 예금 이자에는 15.4%가 붙기 때문입니다. 대출 3.5%라면 세전 예금 금리가 약 4.14%는 되어야 본전입니다. 다만 수수료가 남아 있고 비교 기간이 짧으면(예: 1년 안) 수수료가 이자 절감을 넘어 예치가 나을 수 있습니다. 위 계산기에 실제 적용 수수료율과 기간을 넣어 확인하세요.</p>
+            <p>중도상환 수수료가 없다면 중도상환이 유리합니다. 대출 이자 절감에는 세금이 없고 예금 이자에는 15.4%가 붙기 때문입니다. 대출 3.5%라면 중도상환수수료 0원·일반과세 기준으로 세전 예금 금리가 약 4.14%는 되어야 본전입니다(비과세면 3.5%). 다만 수수료가 남아 있고 비교 기간이 짧으면(예: 1년 안) 수수료가 이자 절감을 넘어 예치가 나을 수 있습니다. 위 계산기에 실제 적용 수수료율과 기간을 넣어 확인하세요.</p>
           </div>
         </details>
         <details>
@@ -555,8 +555,11 @@ function ppEvaluate(cfg){
   var fund = Math.max(0, Math.round(cfg.fund || 0));
   var loanRate = Math.max(0, cfg.loanRate || 0);
   var feeRate = Math.max(0, cfg.feeRate || 0);
+  /* 잔여기간: 빈칸(null)이면 비교 기간 전체, 직접 넣은 0개월은 0개월 */
+  var monthsSet = cfg.months !== null && cfg.months !== undefined && cfg.months !== '';
   var months = Math.max(0, Math.round(cfg.months || 0));
-  var yieldRate = Math.max(0, cfg.yieldRate || 0);
+  /* 기대수익률은 음수(손실)도 받음 */
+  var yieldRate = Math.max(-100, cfg.yieldRate || 0);
   var taxKey = PP_TAX.hasOwnProperty(cfg.tax) ? cfg.tax : 'normal';
   var limit = PP_TAX_LIMIT[taxKey] || 0;
   var share = limit > 0 && fund > limit ? limit / fund : 1;
@@ -565,29 +568,33 @@ function ppEvaluate(cfg){
   var feeRatio = cfg.feeRatio === undefined || cfg.feeRatio === null || cfg.feeRatio === '' ? 100 : Math.min(100, Math.max(0, cfg.feeRatio));
   var years = Math.max(0.5, cfg.years || 1);
 
-  var usableYears = months > 0 ? Math.min(years, months / 12) : years;
+  var usableYears = monthsSet ? Math.min(years, months / 12) : years;
   var capped = usableYears < years - 1e-9;
 
   var fee = fund * feeRate / 100 * feeRatio / 100;
   var interestSaved = fund * loanRate / 100 * usableYears;
   var prepayNet = interestSaved - fee;
-  var investGross = fund * yieldRate / 100 * usableYears;
-  var investTax = investGross * taxRate;
+  /* 손실은 원금(여유자금)까지만 */
+  var investGross = Math.max(-fund, fund * yieldRate / 100 * usableYears);
+  var investTax = Math.max(0, investGross) * taxRate;
   var investNet = investGross - investTax;
   var diff = investNet - prepayNet;
-  /* 갚는 쪽 순이익이 0 이하면 손익분기 금리 없음(음수 금리로 표시하지 않음) */
-  var beYield = usableYears > 0 && taxRate < 1 && prepayNet > 0
-    ? (loanRate * usableYears - feeRate * feeRatio / 100) / (usableYears * (1 - taxRate))
-    : null;
+  /* 손익분기 세전 금리: 갚는 쪽 순이익이 0 이상이면 세후로 맞추고, 마이너스면 손실(세금 없음)로 맞춤 */
+  var beYield = null;
+  if (usableYears > 0 && taxRate < 1){
+    var beBase = (loanRate * usableYears - feeRate * feeRatio / 100);
+    beYield = prepayNet >= 0 ? beBase / (usableYears * (1 - taxRate)) : beBase / usableYears;
+    if (beYield * usableYears < -100) beYield = null;
+  }
 
   var out = {
     fund: fund, loanRate: loanRate, feeRate: feeRate, feeRatio: feeRatio, months: months, yieldRate: yieldRate,
     taxRate: taxRate, taxKey: taxKey, taxShare: share, years: years, usableYears: usableYears, capped: capped,
     fee: fee, interestSaved: interestSaved, prepayNet: prepayNet,
     investGross: investGross, investTax: investTax, investNet: investNet,
-    diff: diff, beYield: beYield, verdict: 'empty'
+    diff: diff, beYield: beYield, verdict: 'empty', zeroTerm: monthsSet && months === 0
   };
-  if (fund <= 0) return out;
+  if (fund <= 0 || out.zeroTerm) return out;
   if (Math.abs(diff) < 10000) out.verdict = 'even';
   else out.verdict = diff > 0 ? 'invest' : 'prepay';
   return out;
@@ -634,9 +641,9 @@ function ppMan(n){
       loanRate: num(el.loanRate.value),
       feeRate: num(el.feeRate.value),
       feeRatio: String(el.feeRatio.value).trim() === '' ? 100 : num(el.feeRatio.value),
-      months: Math.round(num(el.months.value)),
+      months: String(el.months.value).trim() === '' ? null : Math.round(num(el.months.value)),
       years: parseFloat(el.years.value) || 1,
-      yieldRate: num(el.yield.value),
+      yieldRate: (function(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; })(el.yield.value),
       tax: el.tax.value
     };
   }
@@ -654,14 +661,14 @@ function ppMan(n){
 
     el.verdict.className = 'calc-verdict ' + VERDICT[r.verdict][0];
     if (r.verdict === 'empty'){
-      el.verdict.innerHTML = '<span class="v-tag">' + VERDICT.empty[1] + '</span><span class="v-title">' + VERDICT.empty[2] +
-        '</span><span class="v-desc">여유자금과 대출·예금 조건을 넣으면 어느 쪽이 유리한지 계산됩니다.</span>';
+      el.verdict.innerHTML = '<span class="v-tag">' + VERDICT.empty[1] + '</span><span class="v-title">' + (r.zeroTerm && r.fund > 0 ? '잔여기간이 0개월입니다' : VERDICT.empty[2]) +
+        '</span><span class="v-desc">' + (r.zeroTerm && r.fund > 0 ? '대출 잔여기간이 0개월이면 아낄 이자가 없습니다. 남은 개월 수를 넣거나, 모르면 칸을 비워 두세요(비교 기간 전체로 계산).' : '여유자금과 대출·예금 조건을 넣으면 어느 쪽이 유리한지 계산됩니다.') + '</span>';
       el.resPrepay.className = 'calc-res';
       el.resPrepay.innerHTML = '<div class="r-head">중도상환 순이익</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
       el.resInvest.className = 'calc-res';
       el.resInvest.innerHTML = '<div class="r-head">예치 세후 이자</div><dl><div><dt>—</dt><dd>—</dd></div></dl>';
       el.summary.innerHTML = '<div><dt>비교 기간</dt><dd>' + cfg.years + '년</dd></div><div class="total"><dt>유리한 쪽</dt><dd>—</dd></div>';
-      el.termBody.innerHTML = '<table class="calc-table"><tbody><tr><td>금액을 입력하면 기간별 비교가 만들어집니다.</td></tr></tbody></table>';
+      el.termBody.innerHTML = '<table class="calc-table"><tbody><tr><td>' + (r.zeroTerm && r.fund > 0 ? '대출 잔여기간이 0개월이라 비교할 기간이 없습니다.' : '금액을 입력하면 기간별 비교가 만들어집니다.') + '</td></tr></tbody></table>';
       return;
     }
 
@@ -672,7 +679,7 @@ function ppMan(n){
         : '중도상환이 ' + ppWon(-r.diff) + ' 더 유리합니다.');
     el.verdict.innerHTML = '<span class="v-tag">' + VERDICT[r.verdict][1] + '</span><span class="v-title">' + VERDICT[r.verdict][2] +
       '</span><span class="v-desc">' + gapText + ' ' + r.usableYears.toFixed(2) + '년 기준이며, ' +
-      (r.beYield !== null ? '손익분기 예금금리는 ' + r.beYield.toFixed(2) + '%입니다' : (r.prepayNet <= 0 ? '중도상환수수료가 아끼는 이자보다 커서 손익분기 금리가 없습니다' : '손익분기 금리는 계산할 수 없습니다')) +
+      (r.beYield !== null ? '손익분기 예금금리는 ' + r.beYield.toFixed(2) + '%입니다' + (r.beYield < 0 ? '(중도상환수수료가 아끼는 이자보다 커서 마이너스)' : (r.prepayNet === 0 ? '(수수료와 아끼는 이자가 같음)' : '')) : '손익분기 금리는 계산할 수 없습니다') +
       '. 현재 예금금리는 ' + r.yieldRate.toFixed(2) + '%입니다.' + (r.taxShare < 1 ? ' 낮은 세율 한도를 넘는 몫은 15.4%로 계산했습니다.' : '') +
       (r.capped ? ' 대출 잔여기간이 짧아 그 기간까지만 반영했습니다.' : '') + '</span>';
 
@@ -686,7 +693,7 @@ function ppMan(n){
 
     el.resInvest.className = 'calc-res';
     el.resInvest.innerHTML = '<div class="r-head">예치 세후 이자</div><dl>'
-      + '<div><dt>세전 이자</dt><dd>+' + ppWon(r.investGross) + '</dd></div>'
+      + '<div><dt>세전 이자</dt><dd>' + (r.investGross >= 0 ? '+' : '') + ppWon(r.investGross) + '</dd></div>'
       + '<div><dt>이자소득세</dt><dd class="neg">−' + ppWon(r.investTax) + '</dd></div>'
       + '<div><dt>세후 이자</dt><dd class="big">' + ppWon(r.investNet) + '</dd></div>'
       + '<div><dt>세후 수익률</dt><dd>' + (r.fund > 0 ? (r.investNet / r.fund * 100 / r.usableYears).toFixed(2) : '0.00') + '%</dd></div>'
@@ -708,7 +715,7 @@ function ppMan(n){
       tb += '<tr><td>' + yr + '년' + (s.capped ? ' (잔여 ' + s.usableYears.toFixed(1) + '년)' : '') + '</td><td>' + ppWon(s.prepayNet) + '</td><td>'
         + ppWon(s.investNet) + '</td><td>' + win + '</td></tr>';
     });
-    tb += '<tr><td>손익분기 예금금리</td><td colspan="3"><b>' + (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '없음(수수료가 더 큼)') + '</b> (현재 ' + r.yieldRate.toFixed(2) + '%)</td></tr>';
+    tb += '<tr><td>손익분기 예금금리</td><td colspan="3"><b>' + (r.beYield !== null ? r.beYield.toFixed(2) + '%' : '계산 불가') + '</b> (현재 ' + r.yieldRate.toFixed(2) + '%)</td></tr>';
     tb += '</tbody></table>';
     el.termBody.innerHTML = tb;
   }
@@ -731,6 +738,7 @@ function ppMan(n){
     el.years.value = '1';
     el.yield.value = '3.3';
     el.tax.value = 'normal';
+    el.feeRatio.value = '';
     render();
   });
   $('pp-reset').addEventListener('click', function(){
@@ -741,7 +749,7 @@ function ppMan(n){
   });
   $('pp-copy').addEventListener('click', function(){
     var r = ppEvaluate(readCfg());
-    if (r.verdict === 'empty'){ toast('금액을 먼저 입력하세요'); return; }
+    if (r.verdict === 'empty'){ toast(r.zeroTerm && r.fund > 0 ? '잔여기간을 넣어 주세요' : '금액을 먼저 입력하세요'); return; }
     var text = '중도상환 vs 예치 비교 (' + r.usableYears.toFixed(2) + '년)\n'
       + '· 여유자금 ' + ppWon(r.fund) + ', 대출 ' + r.loanRate.toFixed(2) + '% (수수료 ' + r.feeRate.toFixed(2) + '%)\n'
       + '· 중도상환: 이자 절감 ' + ppWon(r.interestSaved) + ' − 수수료 ' + ppWon(r.fee) + ' = ' + ppWon(r.prepayNet) + '\n'
