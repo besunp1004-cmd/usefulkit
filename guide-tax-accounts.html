@@ -37,7 +37,7 @@
   "description": "ISA 중개형·연금저축·IRP의 납입한도와 세액공제율, 비과세 한도, 의무가입기간과 중도인출·해지 불이익을 한 표로 비교하고, 여유자금이 정해졌을 때의 납입 우선순위를 정리했습니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-11-21",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-11",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://usefulkit.kr/guide-tax-accounts.html"
@@ -300,6 +300,21 @@
         <li><span class="n">4</span><span class="t"><b>IRP 300만원</b>을 더해 합산 900만원을 채웁니다. IRP 하나로 900만원을 넣어도 결과는 같습니다.</span></li>
         <li><span class="n">5</span><span class="t"><b>ISA</b>에 중간에 꺼낼 수 있어야 하는 돈을 넣습니다. 연금 한도를 넘는 여유자금도 ISA로 갑니다.</span></li>
       </ol>
+      <div class="table-wrap">
+        <table>
+          <caption>같은 돈을 어디에 넣느냐에 따른 세액공제(지방세 포함)</caption>
+          <thead>
+            <tr><th>납입 조합</th><th class="num">공제 대상</th><th class="num">16.5%(총급여 5,500만원 이하)</th><th class="num">13.2%(5,500만원 초과)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>① 연금저축 600만원만</td><td class="num">600만원</td><td class="num">990,000원</td><td class="num">792,000원</td></tr>
+            <tr><td>② 연금저축 300만원 + IRP 300만원</td><td class="num">600만원</td><td class="num">990,000원</td><td class="num">792,000원</td></tr>
+            <tr><td>③ 연금저축 600만원 + IRP 300만원</td><td class="num">900만원</td><td class="num">1,485,000원</td><td class="num">1,188,000원</td></tr>
+            <tr><td>④ ISA 600만원만</td><td class="num">0원</td><td class="num">0원</td><td class="num">0원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>①과 ②는 계좌가 달라도 공제 대상 합계가 600만원으로 같아 환급액도 같습니다. 13.2% 기준 792,000원은 900만원 납입 시 1,188,000원의 600/900과도 일치합니다. ④의 ISA는 세액공제가 없고, 만기 때 이익에 비과세·분리과세 혜택을 받는 계좌라 따로 따져야 합니다.</p>
       <p>12월에 여유자금이 생겼다면 <b>12월 31일까지 넣은 금액</b>이 그해 몫입니다. 다만 다음 해 1월에 넣으면 그해 공제로 넘어가므로, 두 해에 나눠 넣는 것이 유리한 경우도 있습니다. 총급여 5,500만원 경계에 있다면 12월 급여·상여까지 넣은 그해 예상 총급여로 판단하세요(연말정산 결과는 납입 기한인 12월 31일 뒤에 나옵니다).</p>
     </section>
 
@@ -359,19 +374,20 @@
 
     <section class="prose">
       <h2 id="sources">자료 출처</h2>
-      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 2026년 납입분 세액공제 · 세제개편안은 국회 통과 전 내용</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 2026년 납입분 세액공제 · 세제개편안은 국회 통과 전 내용</span><span><b>출처 확인일</b> 2026년 12월 7일</span><span><b>최근 검토</b> 2026년 12월 11일</span></p>
+      <p class="source-meta"><span><b>정정 내역</b> 2026-12-06 연금계좌·ISA 해지 시 과세 표현 정정(연금 외 인출 시 공제받은 원금+수익 16.5%, ISA 3년 안 해지 시 감면 세액 추징)</span></p>
       <ul class="source-list">
         <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제59조의3 — 연금계좌 세액공제(연금저축 600만원, 합산 900만원, 공제율 12%·15%)</li>
         <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제59조의3 제3항·제4항 — ISA 만기 자금의 연금계좌 전환 시 추가 공제(10%, 300만원 한도)</li>
         <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법</a> — 개인종합자산관리계좌(ISA) 비과세 한도와 분리과세</li>
         <li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener">근로자퇴직급여 보장법</a> — IRP 중도인출 사유, 위험자산 투자한도(세부 70% 기준과 적격 TDF 예외는 「퇴직연금감독규정」)</li>
-        <li><a href="https://www.moef.go.kr/" target="_blank" rel="noopener">기획재정부</a> 2026년 세제개편안 — 생산적금융 ISA 신설·일반 ISA 정비(국회 심의 중)</li>
+        <li>기획재정부 2026년 세제개편안 — 생산적금융 ISA 신설·일반 ISA 정비(국회 심의 중)</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 금융·세무 자문이 아닙니다. 상품별 조건과 한도는 가입 전 약관으로 확인하세요.</p>
     </section>
 
     <div class="share-row">
-      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <p>가족이나 동료와 함께 점검하려면 아래 버튼으로 이 가이드 링크를 보내 주세요.</p>
       <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
     </div>
 

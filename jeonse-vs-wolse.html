@@ -48,7 +48,7 @@
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
   "datePublished": "2026-11-20",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-11",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -278,7 +278,7 @@
         <h2 class="calc-title">전세 vs 월세 손익 계산기</h2>
         <p class="calc-lead">두 조건의 보증금·대출·월세를 넣으면 <b>연 실질 주거비</b>, 월 환산 차이, <b>손익분기 월세와 전환율</b>을 계산합니다. 결과 아래 <b>슬라이더</b>로 금리·대출 비중·기회비용을 밀면 숫자를 다시 넣지 않아도 결론이 바로 바뀝니다.</p>
       </div>
-      <noscript><p style="margin:0 0 12px;padding:12px 14px;background:#FFF7E6;border:1px solid #F5E3BC;color:#7A5200;border-radius:12px;font-size:13.5px;line-height:1.65;">이 계산기는 브라우저의 JavaScript를 사용합니다. JavaScript를 켜면 바로 계산됩니다. (입력값은 서버로 전송되지 않습니다)</p></noscript>
+      <noscript><p style="margin:0 0 12px;padding:12px 14px;background:#FFF7E6;border:1px solid #F5E3BC;color:#7A5200;border-radius:12px;font-size:13.5px;line-height:1.65;">이 계산기는 브라우저의 JavaScript를 사용합니다. JavaScript를 켜면 바로 계산됩니다.</p></noscript>
 
       <!-- GROWTH:PRESET-START -->
       <div class="calc-preset">
@@ -435,18 +435,6 @@
         </div>
         <div class="calc-toast" id="jw-toast">복사됨</div>
 
-        <!-- DEMAND:BUTTON-START -->
-        <!-- 애드센스 심사 기간에는 숨김(K-093). 다시 보이려면 hidden 속성만 지우면 됨 -->
-        <div class="calc-demand" id="jw-demand" hidden>
-          <button type="button" class="calc-btn calc-demand-btn" id="jw-demand-btn"
-                  data-uk-interest="jeonse-vs-wolse" aria-controls="jw-demand-note" aria-expanded="false">
-            내 조건 24개월 주거 이동 상세 비교 리포트(PDF) · 준비 중
-          </button>
-          <p class="calc-demand-note" id="jw-demand-note" role="status" hidden>
-            아직 무료로 제작을 검토 중인 기능이에요! 관심 클릭이 모이면 바로 만들어 올릴게요.
-          </p>
-        </div>
-        <!-- DEMAND:BUTTON-END -->
       </section>
 
       <section class="calc-card">
@@ -533,6 +521,7 @@
           </tbody>
         </table>
       </div>
+      <p>표는 월세 보증금을 전세의 10%로 가정한 값입니다. 위 결과 예시(4.20%)는 월세 보증금 1,000만원 기준이라 월세로 돌리는 보증금이 커져 전환율이 조금 낮게 나옵니다.</p>
       <p>손익분기 월세보다 실제 월세가 낮으면 월세가, 높으면 전세가 유리합니다. 전환율은 (월세 × 12) ÷ (전세 보증금 − 월세 보증금)으로 계산합니다. 지역·주택 유형·계약 시점에 따라 시장 전환율이 다르니, 같은 지역·같은 유형 매물의 전환율과 비교하세요. 법정 상한은 연 10%와 한국은행 기준금리 + 연 2% 중 낮은 값입니다.</p>
     </section>
 <!-- GROWTH:SCENARIO-END -->
@@ -636,13 +625,13 @@
         <li><a href="https://www.law.go.kr/법령/주택임대차보호법/제7조의2" target="_blank" rel="noopener">주택임대차보호법 제7조의2</a> 및 <a href="https://www.law.go.kr/법령/주택임대차보호법시행령/제9조" target="_blank" rel="noopener">같은 법 시행령 제9조</a> — 전월세 전환율과 상한(한국은행 기준금리 + 연 2%)</li>
         <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643" target="_blank" rel="noopener">한국은행 기준금리 추이</a> — 전환율 상한 계산에 쓰는 현재 기준금리</li>
         <li><a href="https://nhuf.molit.go.kr/" target="_blank" rel="noopener">주택도시기금</a>·<a href="https://www.hf.go.kr/" target="_blank" rel="noopener">한국주택금융공사</a> 전세자금대출 안내 — 상환 방식(만기일시)과 금리 구조</li>
-        <li>금융위원회·<a href="https://www.kfb.or.kr/" target="_blank" rel="noopener">은행연합회</a> 소비자 안내 — 예금 이자 과세(15.4%) 기준 기회비용 환산</li>
+        <li>금융위원회·은행연합회 소비자 안내 — 예금 이자 과세(15.4%) 기준 기회비용 환산</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 부동산·금융 자문이 아닙니다. 계약 전 등기부등본·보증보험 가입 가능 여부·대출 조건을 직접 확인하세요.</p>
     </section>
 
     <div class="share-row">
-      <p>필요한 분께 보내거나 나중에 다시 쓰려면 이 계산기 주소를 복사해 두세요.</p>
+      <p>은행 상담이나 계약 전에 숫자를 다시 맞춰 보려면 이 계산기 링크를 남겨 두세요.</p>
       <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
     </div>
 
@@ -1201,16 +1190,6 @@ function jwManExact(n){
     simReset();
     render();
   });
-  /* 유료 수요 측정 — 결제창은 열지 않고 준비 중 안내만 보여 준다(GA4 집계는 assets/tracking.js). */
-  (function(){
-    var btn = $('jw-demand-btn'), note = $('jw-demand-note');
-    if (!btn || !note) return;
-    btn.addEventListener('click', function(){
-      note.hidden = false;
-      btn.setAttribute('aria-expanded', 'true');
-    });
-  })();
-
 $('jw-copy').addEventListener('click', function(){
     var cfg = simCfg();
     var r = jwEvaluate(cfg);

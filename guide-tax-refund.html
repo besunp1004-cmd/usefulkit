@@ -37,7 +37,7 @@
   "description": "연말정산에서 자주 빠지는 공제 항목과 경정청구로 5년치를 돌려받는 방법을 단계별로 정리했습니다. 미성년 자녀 자료제공동의, 교육비, 부부 의료비 몰아주기 주의점까지.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-11",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://usefulkit.kr/guide-tax-refund.html"
@@ -261,7 +261,21 @@
         경정청구는 <b>덜 받은 세금</b>을 돌려받는 절차입니다. 반대로 이미 과다하게 공제받은 사실을 알았다면 5월 종합소득세 신고 기간에 바로잡는(정기신고) 편이 안전합니다. 그 기간이 지나 수정신고하면 덜 낸 세액의 10%(과소신고가산세, 감면·부정 여부에 따라 다름)와 납부지연 가산세가 붙을 수 있습니다.
       </div>
       <h2>얼마나 돌려받을 수 있나</h2>
-      <p>공제 항목 1개가 빠졌을 때 환급액은 대략 소득공제 항목이면 <b>공제액 × 소득세율 × 1.1</b>, 세액공제 항목이면 <b>공제 대상액 × 공제율 × 1.1</b>입니다. 카드 소득공제 100만원이 빠졌다면 소득세 15% 구간에서 약 16만 5,000원, 의료비는 총급여 3%를 넘는 공제 대상액 200만원이 빠졌다면 공제율 15%로 약 33만원 수준입니다. <b>3년치를 합치면 50만~100만원</b>이 되는 경우도 흔합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>공제 항목 1개가 빠졌을 때 예상 환급액(소득세 15% 구간 기준)</caption>
+          <thead>
+            <tr><th>빠진 항목</th><th class="num">공제 대상액</th><th>계산</th><th class="num">환급액(예상)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>카드 소득공제 누락</td><td class="num">100만원</td><td>100만원 × 소득세율 15% × 1.1</td><td class="num">약 16만 5,000원</td></tr>
+            <tr><td>의료비(총급여 3% 초과분)</td><td class="num">200만원</td><td>200만원 × 공제율 15% × 1.1</td><td class="num">약 33만원</td></tr>
+            <tr><td>취학 전 아동 교육비</td><td class="num">300만원(1명 한도)</td><td>300만원 × 공제율 15% × 1.1</td><td class="num">약 49만 5,000원</td></tr>
+            <tr><td>연금저축 납입 누락</td><td class="num">600만원</td><td>600만원 × 공제율 15% × 1.1(총급여 5,500만원 이하)</td><td class="num">약 99만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>소득공제 항목은 <b>공제액 × 소득세율 × 1.1</b>, 세액공제 항목은 <b>공제 대상액 × 공제율 × 1.1</b>로 어림한 값입니다(1.1은 지방소득세). 연금저축은 총급여 5,500만원 초과면 공제율 12%라 약 79만 2,000원입니다. <b>3년치를 합치면 50만~100만원</b>이 되는 경우도 흔합니다.</p>
       <p>정확한 금액은 <a href="medical-tax.html">부부 의료비 몰아주기 계산기</a>와 <a href="card-tax.html">카드 공제 문턱 계산기</a>로 항목별 공제액을 먼저 계산한 뒤, 소득공제 항목(카드)은 본인 소득세율, 세액공제 항목(의료비 등)은 그 항목의 공제율을 곱해 추정하세요.</p>
     </section>
 
@@ -301,18 +315,19 @@
 
     <section class="prose">
       <h2 id="sources">자료 출처</h2>
-      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 국세기본법 경정청구 5년 기한 · 공제 요건은 귀속 연도 세법 기준</span><span><b>출처 확인일</b> 2026년 12월 7일</span></p>
+      <p class="source-meta"><span><b>적용 기준</b> 2026년 11월 기준 · 국세기본법 경정청구 5년 기한 · 공제 요건은 귀속 연도 세법 기준</span><span><b>출처 확인일</b> 2026년 12월 7일</span><span><b>최근 검토</b> 2026년 12월 11일</span></p>
+      <p class="source-meta"><span><b>정정 내역</b> 2026-12-06 경정청구 기산일(연말정산 세액 납부기한, 보통 다음 해 3월 10일), 월세 17% 조건, 의료비 환급 예시(3% 초과 대상액 × 15%) 정정</span></p>
       <ul class="source-list">
         <li><a href="https://www.law.go.kr/법령/국세기본법" target="_blank" rel="noopener">국세기본법</a> 제45조의2 — 경정청구 기한(법정신고기한 후 5년), 처리 기간</li>
         <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제59조의3 — 연금계좌 세액공제 한도, 제59조의4 제2항·제3항 — 의료비·교육비 세액공제</li>
         <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법</a> 제95조의2 — 월세액 세액공제</li>
-        <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 연말정산 안내 — 자녀 자료제공동의 절차, 간소화 서비스 이용 방법</li>
+        <li><a href="https://call.nts.go.kr/call/taxInfo/selectTaxInfo.do?mi=1317" target="_blank" rel="noopener">국세청 국세상담센터 「연말정산」</a> 안내 — 자녀 자료제공동의 절차, 간소화 서비스 이용 방법</li>
       </ul>
       <p style="margin-top:12px;font-size:13.5px;color:#6B7684;">※ 이 페이지는 일반적인 정보이며 세무 자문이 아닙니다. 공제 요건과 기한은 개정될 수 있으니 신청 전 홈택스 안내를 확인하세요.</p>
     </section>
 
     <div class="share-row">
-      <p>필요한 분께 보내거나 나중에 다시 보려면 이 가이드 주소를 복사해 두세요.</p>
+      <p>가족이나 동료와 함께 점검하려면 아래 버튼으로 이 가이드 링크를 보내 주세요.</p>
       <button type="button" class="share-btn" data-share-page>이 페이지 링크 복사</button>
     </div>
 
